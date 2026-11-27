@@ -26,6 +26,10 @@ class StrategyConfig(BaseModel):
     amount: float = 100.0       # $ per contribution
     weekday: int = 0            # 0=Mon, 1=Tue, 2=Wed, 3=Thu, 4=Fri
     trailing_stop_pct: float = 0.0  # 0 = Never Sell; >0 = sell lot when it drops X% from post-buy max price
+    stale_months: int = 0           # 0 = Disabled; >0 = sell lot if held >= X months and within stale_bracket_pct
+    stale_bracket_pct: float = 5.0  # Flat bracket (+/- B% return) for stale exit
+    exclude_tickers: str = ""       # Comma-separated tickers to exclude completely (e.g. "ENPH, TSLA")
+    never_sell_tickers: str = ""    # Comma-separated tickers never sold even on TSL/Stale exit
     start_date: str | None = None   # Optional YYYY-MM-DD
     end_date: str | None = None     # Optional YYYY-MM-DD
     selection_model: str = "all"    # "all", "low_vol_50", "low_vol_20"
@@ -147,9 +151,15 @@ def _run_sim(cfg: StrategyConfig, collect_trades: bool = False):
     daily_cash_rate = 1.03 ** (1.0 / 252.0)
     lots_sold = 0
     use_trailing = cfg.trailing_stop_pct > 0
-    track_lots = use_trailing or collect_trades
+    use_stale = cfg.stale_months > 0
+    stale_days = int(round(cfg.stale_months * 21)) if use_stale else 0
+    track_lots = use_trailing or use_stale or collect_trades
     sl_frac = cfg.trailing_stop_pct / 100.0
-    # Each lot: [ticker_idx, shares, max_price, buy_date_str, buy_price]
+    excl_set = {s.strip().upper() for s in cfg.exclude_tickers.split(",") if s.strip()}
+    never_sell_set = {s.strip().upper() for s in cfg.never_sell_tickers.split(",") if s.strip()}
+    allowed_mask = np.array([str(t).upper() not in excl_set for t in TICKERS], dtype=bool)
+    never_sell_idx = {i for i, t in enumerate(TICKERS) if str(t).upper() in never_sell_set}
+    # Each lot: [ticker_idx, shares, max_price, buy_date_str, buy_price, buy_t]
     lots = []
     transactions = []
     closed_lots = []
@@ -162,41 +172,77 @@ def _run_sim(cfg: StrategyConfig, collect_trades: bool = False):
         if spare_cash > 0:
             spare_cash *= daily_cash_rate
 
-        # Check trailing stop-loss from post-buy max price
-        if use_trailing and lots:
+        # Check trailing stop-loss and stale-share rotation
+        if (use_trailing or use_stale) and lots:
             running_holdings = sum(l[1] * p_t[l[0]] for l in lots) if collect_trades else 0.0
             remaining_lots = []
+            stale_proceeds = 0.0
             for lot in lots:
-                t_idx, lot_shares, max_p, b_date, b_price = lot
+                t_idx, lot_shares, max_p, b_date, b_price, b_t = lot
                 curr_p = p_t[t_idx]
                 if curr_p > 0:
                     if curr_p > max_p:
                         max_p = curr_p
-                    if curr_p <= max_p * (1.0 - sl_frac):
+                    sell_reason = None
+                    if t_idx not in never_sell_idx:
+                        if use_trailing and curr_p <= max_p * (1.0 - sl_frac):
+                            sell_reason = "tsl"
+                        elif use_stale and (t - b_t) >= stale_days and b_price > 0:
+                            ret_pct = (curr_p - b_price) / b_price * 100.0
+                            if (ret_pct <= 0.0) if cfg.stale_bracket_pct == 0 else (abs(ret_pct) <= cfg.stale_bracket_pct):
+                                sell_reason = "stale"
+                    if sell_reason:
                         proceeds = lot_shares * curr_p
-                        spare_cash += proceeds
+                        if sell_reason == "stale":
+                            stale_proceeds += proceeds
+                        else:
+                            spare_cash += proceeds
                         running_holdings -= proceeds
                         lots_sold += 1
                         if collect_trades:
                             appr = (curr_p - b_price) / b_price * 100.0 if b_price > 0 else 0.0
                             ticker = str(TICKERS[t_idx])
-                            transactions.append([d_str, ticker, "Sold", round(float(lot_shares), 6), round(float(curr_p), 2), round(float(proceeds), 2), round(float(running_holdings + spare_cash), 2)])
+                            action_lbl = "Sold (Stale)" if sell_reason == "stale" else "Sold"
+                            transactions.append([d_str, ticker, action_lbl, round(float(lot_shares), 6), round(float(curr_p), 2), round(float(proceeds), 2), round(float(running_holdings + spare_cash + stale_proceeds), 2)])
                             closed_lots.append([b_date, ticker, round(float(lot_shares), 6), round(float(b_price), 2), round(float(curr_p), 2), round(float(appr), 2), "SOLD", d_str])
                         continue
-                remaining_lots.append([t_idx, lot_shares, max_p, b_date, b_price])
+                remaining_lots.append([t_idx, lot_shares, max_p, b_date, b_price, b_t])
             lots = remaining_lots
+
+            # Reinvest stale proceeds equally into Top 5 S&P 500 gainers over the last stale_days
+            if stale_proceeds > 0:
+                lb_t = max(0, t - stale_days)
+                p_now = prices[t]
+                p_lb = prices[lb_t]
+                valid_s = ~np.isnan(p_now) & ~np.isnan(p_lb) & (p_lb > 0) & (p_now > 0) & allowed_mask
+                if np.any(valid_s):
+                    rets_s = np.where(valid_s, (p_now - p_lb) / p_lb, np.nan)
+                    v_idx = np.where(valid_s)[0]
+                    k_s = min(5, len(v_idx))
+                    chosen_s = v_idx[np.argpartition(rets_s[v_idx], -k_s)[-k_s:]]
+                    alloc_s = stale_proceeds / k_s
+                    running_val = (sum(l[1] * p_t[l[0]] for l in lots) + spare_cash) if collect_trades else 0.0
+                    for idx in chosen_s:
+                        sh = alloc_s / p_now[idx]
+                        lots.append([int(idx), sh, p_now[idx], d_str, p_now[idx], t])
+                        if collect_trades:
+                            trade_val = sh * p_now[idx]
+                            running_val += trade_val
+                            transactions.append([d_str, str(TICKERS[idx]), "Reinvested (Top 5)", round(float(sh), 6), round(float(p_now[idx]), 2), round(float(trade_val), 2), round(float(running_val), 2)])
+                else:
+                    spare_cash += stale_proceeds
 
         if contrib_mask[t]:
             p_now = prices[t]
             if cfg.direction == "benchmark":
-                valid = ~np.isnan(p_now) & (p_now > 0)
+                valid = ~np.isnan(p_now) & (p_now > 0) & allowed_mask
                 if np.any(valid):
                     alloc = cfg.amount / np.sum(valid)
                     if track_lots:
                         running_val = (sum(l[1] * p_t[l[0]] for l in lots) + spare_cash) if collect_trades else 0.0
                         for idx in np.where(valid)[0]:
                             sh = alloc / p_now[idx]
-                            lots.append([int(idx), sh, p_now[idx], d_str, p_now[idx]])
+                            lots.append([int(idx), sh, p_now[idx], d_str, p_now[idx], t])
                             if collect_trades:
                                 trade_val = sh * p_now[idx]
                                 running_val += trade_val
@@ -206,7 +252,7 @@ def _run_sim(cfg: StrategyConfig, collect_trades: bool = False):
                     contributed += cfg.amount
             else:
                 p_prev = prices[t - lookback]
-                valid = ~np.isnan(p_now) & ~np.isnan(p_prev) & (p_prev > 0) & (p_now > 0)
+                valid = ~np.isnan(p_now) & ~np.isnan(p_prev) & (p_prev > 0) & (p_now > 0) & allowed_mask
                 if np.any(valid):
                     rets = np.where(valid, (p_now - p_prev) / p_prev, np.nan)
                     valid_idx = np.where(valid)[0]
@@ -231,7 +277,7 @@ def _run_sim(cfg: StrategyConfig, collect_trades: bool = False):
                         running_val = (sum(l[1] * p_t[l[0]] for l in lots) + spare_cash) if collect_trades else 0.0
                         for idx in chosen:
                             sh = alloc / p_now[idx]
-                            lots.append([int(idx), sh, p_now[idx], d_str, p_now[idx]])
+                            lots.append([int(idx), sh, p_now[idx], d_str, p_now[idx], t])
                             if collect_trades:
                                 trade_val = sh * p_now[idx]
                                 running_val += trade_val
@@ -289,7 +335,7 @@ def _run_sim(cfg: StrategyConfig, collect_trades: bool = False):
         p_last = np.nan_to_num(prices[-1], nan=0.0)
         all_lots = list(closed_lots)
         for lot in lots:
-            t_idx, lot_shares, _, b_date, b_price = lot
+            t_idx, lot_shares, _, b_date, b_price, _ = lot
             curr_p = p_last[t_idx]
             appr = (curr_p - b_price) / b_price * 100.0 if b_price > 0 else 0.0
             all_lots.append([b_date, str(TICKERS[t_idx]), round(float(lot_shares), 6), round(float(b_price), 2), round(float(curr_p), 2), round(float(appr), 2), "OPEN", ""])
