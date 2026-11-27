@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Weekly Portfolio — Top 5 + Bottom 5 (60% TSL)</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #0f172a; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+        .nav a { text-decoration: none; color: #0284c7; font-weight: 600; margin-left: 16px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .card { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .card .lbl { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+        .card .val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+        .panel { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; font-weight: 600; color: #334155; }
+        .pos { color: #16a34a; font-weight: 600; }
+        .neg { color: #e11d48; font-weight: 600; }
+        .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+        .open { background: #dcfce7; color: #166534; }
+        .sold { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h2 style="margin:0;">Live Weekly Portfolio</h2>
+            <div style="color:#64748b; font-size:13px;">Weekly Monday Top 5 + Bottom 5 (All S&amp;P 500, 60% Trailing Stop-Loss)</div>
+        </div>
+        <div class="nav">
+            <a href="/">← Strategy Lab</a>
+            <a href="/sell-strategy">Sell Strategy</a>
+        </div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="panel">
+        <h3 style="margin-top:0;">Holdings &amp; Closed Lots</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Buy Date</th><th>Bucket</th><th>Ticker</th><th>Shares</th>
+                    <th>Buy Price</th><th>Peak Price</th><th>Current / Sell</th><th>Value ($)</th>
+                    <th>% Appreciation</th><th>Status</th><th>Sell Date</th>
+                </tr>
+            </thead>
+            <tbody id="lots-body"></tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <h3 style="margin-top:0;">Transactions Ledger</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th><th>Bucket</th><th>Ticker</th><th>Action</th>
+                    <th>Shares</th><th>Price</th><th>Total Value</th>
+                </tr>
+            </thead>
+            <tbody id="tx-body"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadPortfolio() {
+            const res = await fetch('/api/portfolio');
+            const data = await res.json();
+            const s = data.summary;
+            document.getElementById('cards').innerHTML = `
+                <div class="card"><div class="lbl">Total Invested</div><div class="val">$${s.total_invested.toLocaleString()}</div></div>
+                <div class="card"><div class="lbl">Portfolio Value</div><div class="val">$${s.current_value.toLocaleString()}</div></div>
+                <div class="card"><div class="lbl">Net Profit</div><div class="val ${s.profit >= 0 ? 'pos' : 'neg'}">$${s.profit.toLocaleString()} (${s.roi_pct}%)</div></div>
+                <div class="card"><div class="lbl">Open / Sold Lots</div><div class="val">${s.open_count} / ${s.sold_count}</div></div>
+            `;
+            document.getElementById('lots-body').innerHTML = data.lots.map(l => `
+                <tr>
+                    <td>${l.buy_date}</td>
+                    <td>${l.bucket}</td>
+                    <td><strong>${l.ticker}</strong></td>
+                    <td>${Number(l.shares).toFixed(6)}</td>
+                    <td>$${Number(l.buy_price).toFixed(2)}</td>
+                    <td>$${Number(l.max_price).toFixed(2)}</td>
+                    <td>$${Number(l.status === 'SOLD' ? l.sell_price : l.current_price).toFixed(2)}</td>
+                    <td><strong>$${(Number(l.shares) * Number(l.status === 'SOLD' ? l.sell_price : l.current_price)).toFixed(2)}</strong></td>
+                    <td class="${l.appreciation_pct >= 0 ? 'pos' : 'neg'}">${Number(l.appreciation_pct).toFixed(2)}%</td>
+                    <td><span class="badge ${l.status === 'OPEN' ? 'open' : 'sold'}">${l.status}</span></td>
+                    <td>${l.sell_date || ''}</td>
+                </tr>
+            `).join('');
+            document.getElementById('tx-body').innerHTML = data.transactions.map(t => `
+                <tr>
+                    <td>${t.tx_date}</td>
+                    <td>${t.bucket}</td>
+                    <td><strong>${t.ticker}</strong></td>
+                    <td><span class="badge ${t.action === 'BUY' ? 'open' : 'sold'}">${t.action}</span></td>
+                    <td>${Number(t.shares).toFixed(6)}</td>
+                    <td>$${Number(t.price).toFixed(2)}</td>
+                    <td>$${Number(t.total_value).toFixed(2)}</td>
+                </tr>
+            `).join('');
+        }
+        window.onload = loadPortfolio;
+    </script>
+</body>
+</html>
