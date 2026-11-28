@@ -1,1 +1,1 @@
-{"state": "running", "current_wave": 6, "current_sim": 142, "current_focus": "Wave 6: PyTorch WIC Variable-Selection GRN Neural Nets", "current_regime": "PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)", "target_runs": 1000, "elapsed_min": 7.3, "rate_per_hour": 1165}
+{"state": "running", "current_wave": 6, "current_sim": 156, "current_focus": "Wave 6: PyTorch WIC Variable-Selection GRN Neural Nets", "current_regime": "PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)", "target_runs": 1000, "elapsed_min": 9.3, "rate_per_hour": 998}
