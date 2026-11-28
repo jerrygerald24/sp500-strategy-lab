@@ -209,7 +209,7 @@ def api_lab_state(since_id: int = 0):
         "family_counts": family_counts,
         "experiments": compact,
         "champions": champions,
-        "notebook": list(reversed(notes[-50:])),
+        "notebook": list(reversed(notes)),
     }
 
 
@@ -219,6 +219,17 @@ def api_lab_experiment(sim_id: int):
         if int(e.get("sim_id", -1)) == sim_id:
             return e
     raise HTTPException(status_code=404, detail=f"Simulation #{sim_id} not found")
+
+
+@app.get("/api/lab/predictions")
+def api_lab_predictions():
+    pred_path = BASE_DIR / "results" / "model_predictions_2026.json"
+    if not pred_path.exists():
+        return {}
+    try:
+        return json.loads(pred_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
 
 
 class StrategyExportItem(BaseModel):
