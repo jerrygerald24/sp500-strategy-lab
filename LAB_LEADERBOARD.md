@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:17:03
+- **Updated:** 2026-11-28 01:17:36
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 350
+- **Total Simulations Completed:** 360
 - **#1 Anomaly-Proof Champion:** Sim #298 — **PIT-NeuralGRN W12.1: d=16 [downside_safe_60d, k=12, Stale=12m]** (Score `57.761`, Val Ex-Top2 `35.5%` [Raw `53.59%`], Vault Ex-Top2 `24.77%` [Raw `47.98%`], 5-Yr Win `68.2%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -29,8 +29,8 @@
 
 | Sim # | Mistake / Anti-Pattern | Score | Val Ex-Top2 (Raw) | Vault Ex-Top2 (Raw) | Worst DD | 5-Yr Win % |
 |---:|---|---:|---:|---:|---:|---:|
+| #358 | 💀 Capital Destroyer W14: Active Weekly Wild-20% Chaser (k=3, 1.5x) | **-120.75** | -74.67% (-37.68%) | -89.02% (-17.36%) | -63.5% | 0.0% |
 | #231 | 💀 Leveraged 1.6x Weekly Wild-20% FOMO Chaser (k=2) | **-119.51** | -100.0% (32.4%) | -76.67% (-54.39%) | -69.3% | 27.3% |
 | #233 | 💀 Leveraged 1.5x Falling-Knife Catcher (k=3, >20% Below SMA200) | **-106.15** | -72.07% (-28.73%) | -37.79% (-11.82%) | -94.6% | 59.1% |
 | #283 | 💀 Capital Destroyer W11: Active Weekly Wild-20% Chaser (k=2, 1.0x) | **-103.92** | -77.11% (-39.1%) | -30.89% (19.98%) | -88.7% | 45.5% |
 | #333 | 💀 Capital Destroyer W13: Active Weekly Wild-20% Chaser (k=3, 1.0x) | **-100.97** | -71.88% (-51.86%) | -62.83% (-31.85%) | -52.4% | 0.0% |
-| #237 | 💀 Leveraged 1.75x Unhedged High-Vol Momentum Through Crashes (k=3) | **-74.12** | -11.33% (83.18%) | -100.0% (15.05%) | -65.6% | 45.5% |
