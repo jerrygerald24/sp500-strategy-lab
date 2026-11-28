@@ -412,13 +412,13 @@
             if (key === lastChampKey) return;
             lastChampKey = key;
 
-            const palette = ['#38bdf8', '#22c55e', '#facc15', '#a855f7', '#f43f5e', '#94a3b8', '#475569'];
+            const palette = ['#38bdf8', '#22c55e', '#facc15', '#a855f7', '#ec4899'];
             const ds = champData.series.map((s, idx) => ({
                 label: s.label,
                 data: s.values.map(v => Math.max(v, 100)),
-                borderColor: s.is_benchmark ? '#94a3b8' : (s.is_cash ? '#475569' : palette[idx % 5]),
-                borderDash: s.is_cash ? [5, 5] : (s.is_benchmark ? [3, 3] : []),
-                borderWidth: s.is_benchmark || s.is_cash ? 1.8 : 2.4,
+                borderColor: s.is_loser ? '#ef4444' : (s.is_benchmark ? '#94a3b8' : (s.is_cash ? '#cbd5e1' : palette[idx % 5])),
+                borderDash: s.is_loser ? [6, 3] : (s.is_cash ? [5, 5] : (s.is_benchmark ? [2, 3] : [])),
+                borderWidth: s.is_loser ? 2.2 : (s.is_benchmark || s.is_cash ? 1.8 : 2.5),
                 pointRadius: 0,
                 tension: 0.1
             }));
