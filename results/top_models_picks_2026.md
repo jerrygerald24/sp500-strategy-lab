@@ -1,19 +1,19 @@
 # Saved Model Predictions & Current 2026 Stock Picks
 
-- **Generated:** 2026-11-28 00:17:15
+- **Generated:** 2026-11-28 00:26:18
 - **Data Through:** `2026-11-13` | **Regime:** Broad Bull Tape (VIX 17.7, Breadth>200d 60%)
-- **Simulations Audited:** 743
+- **Simulations Audited:** 844
+
+## Sim #844: Sci05: Router [VIX<28.5 & B200>37%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%) (`regime_switch`)
+- **Score:** `229.501` | **Val 17–22:** `451.35%` | **Vault 23–26:** `63.17%` | **5-Yr Win Rate:** `100.0%`
+- **Latest Picks (2026-11-09):** `INTC, WBD, HPE` (Cash Reserve: `0.0%`)
+
+## Sim #843: Sci05: Router [VIX<27.5 & B200>39%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%) (`regime_switch`)
+- **Score:** `228.21` | **Val 17–22:** `447.16%` | **Vault 23–26:** `63.56%` | **5-Yr Win Rate:** `100.0%`
+- **Latest Picks (2026-11-09):** `INTC, WBD, HPE` (Cash Reserve: `0.0%`)
 
 ## Sim #648: Sci04: Stable/Volatile Router [VIX<26 & B200>42%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%) (`regime_switch`)
 - **Score:** `225.37` | **Val 17–22:** `437.7%` | **Vault 23–26:** `64.07%` | **5-Yr Win Rate:** `100.0%`
-- **Latest Picks (2026-11-09):** `INTC, WBD, HPE` (Cash Reserve: `0.0%`)
-
-## Sim #645: Sci04: Stable/Volatile Router [VIX<24 & B200>48%: Mom3 | Else: LGBM+GRN] + 9m Stale(±22%) (`regime_switch`)
-- **Score:** `218.349` | **Val 17–22:** `421.46%` | **Vault 23–26:** `61.09%` | **5-Yr Win Rate:** `100.0%`
-- **Latest Picks (2026-11-09):** `INTC, WBD, HPE` (Cash Reserve: `0.0%`)
-
-## Sim #394: Sci03: 12-1 Mom Top-3 + 9m WideStale(±22%) (`heuristic`)
-- **Score:** `218.058` | **Val 17–22:** `467.08%` | **Vault 23–26:** `67.44%` | **5-Yr Win Rate:** `72.7%`
 - **Latest Picks (2026-11-09):** `INTC, WBD, HPE` (Cash Reserve: `0.0%`)
 
 ## Sim #641: Sci04: PyTorch RegimeMetaNet [Soft + BullBias0.50, k=3] + 9m Stale(±24%) (`neural_grn`)
