@@ -1,9 +1,9 @@
 # Anomaly-Proof Clean S&P 500 Model Predictions & 2026 Stock Picks
 
-- **Generated:** 2026-11-28 01:57:01
+- **Generated:** 2026-11-28 02:05:43
 - **Universe:** `304` Verified Point-in-Time S&P 500 Constituents (`$12` floor; pre-inclusion microcaps & ETFs/ADRs/SPACs purged)
 - **Data Through:** `2026-11-13` | **Regime:** PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)
-- **Simulations Audited:** 889
+- **Simulations Audited:** 1001
 
 ## Sim #632: Evo-W26.3: #565 [W, k=3, Stale=6m] (`gbdt_ml`)
 - **Score:** `109.059` | **Full 26-Yr ROI:** `307505.56%` | **Val Ex-Top2:** `37.4%` (Raw `113.16%`) | **Vault 23–26 Ex-Top2:** `57.37%` (Raw `161.85%`) | **5-Yr Win Rate:** `95.5%`
@@ -25,11 +25,11 @@
 - **Score:** `50.023` | **Full 26-Yr ROI:** `323.27%` | **Val Ex-Top2:** `21.26%` (Raw `27.42%`) | **Vault 23–26 Ex-Top2:** `27.5%` (Raw `38.58%`) | **5-Yr Win Rate:** `95.5%`
 - **Latest Clean S&P 500 Picks (2026-11-09):** `ROST, FDX, BEN, EXPD, CVX, STT, XOM, MRK` (Rebalance: `0d`, Cash Shield: `0.0%`)
 
+## Sim #1001: PIT04 6-Era Macro-Similarity Specialist Ensemble [2000-05..2010-16, k=6, 42d, TSL25%] (`wic_macro`)
+- **Score:** `46.134` | **Full 26-Yr ROI:** `655.74%` | **Val Ex-Top2:** `28.05%` (Raw `36.46%`) | **Vault 23–26 Ex-Top2:** `8.71%` (Raw `23.2%`) | **5-Yr Win Rate:** `77.3%`
+- **Latest Clean S&P 500 Picks (2026-11-09):** `K, WRK, CMA, FLT, ATVI, MTD` (Rebalance: `42d`, Cash Shield: `0.0%`)
+
 ## Sim #89: RegimeRouter v6 [VIX<23/B200>40%, k=5, Stale=12m] (`regime_switch`)
 - **Score:** `39.854` | **Full 26-Yr ROI:** `321.93%` | **Val Ex-Top2:** `16.32%` (Raw `24.11%`) | **Vault 23–26 Ex-Top2:** `14.07%` (Raw `27.22%`) | **5-Yr Win Rate:** `81.8%`
 - **Latest Clean S&P 500 Picks (2026-11-09):** `HPE, MRK, TGT, VLO, WBD` (Rebalance: `0d`, Cash Shield: `0.0%`)
-
-## Sim #79: WIC Factor Blend v5 (k=6, Stale=0m ±15%) (`wic_macro`)
-- **Score:** `39.432` | **Full 26-Yr ROI:** `271.65%` | **Val Ex-Top2:** `20.06%` (Raw `26.91%`) | **Vault 23–26 Ex-Top2:** `23.69%` (Raw `32.23%`) | **5-Yr Win Rate:** `68.2%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `CVX, EXPD, MET, HST, KO, TRV` (Rebalance: `0d`, Cash Shield: `0.0%`)
 
