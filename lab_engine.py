@@ -376,6 +376,12 @@ def _sim_interval(
     n_span = end_t - start_t + 1
     eq_curve = np.zeros(n_span, dtype=np.float64) if record_curve else None
     co_curve = np.zeros(n_span, dtype=np.float64) if record_curve else None
+    daily_cash_rate = 1.0
+    use_lots = (tsl_pct > 0.0) or (stale_months > 0)
+    contributed = 0.0
+    spare_cash = 0.0
+    running_max = 0.0
+    max_dd = 0.0
 
     if rebalance_days > 0:
         shares = np.zeros(n_stocks, dtype=np.float64)
@@ -483,15 +489,7 @@ def _sim_interval(
                 co_curve[t - start_t] = contributed
 
         final_val = max(0.0, float(np.dot(shares, prices_clean[end_t])) + cash - debt)
-    else:
-        daily_cash_rate = 1.0  # 0% idle cash rate so stopped-out cash doesn't get artificial free alpha
-        use_lots = (tsl_pct > 0.0) or (stale_months > 0)
-        contributed = 0.0
-        spare_cash = 0.0
-        running_max = 0.0
-        max_dd = 0.0
-
-    if not use_lots:
+    elif not use_lots:
         shares = np.zeros(n_stocks, dtype=np.float64)
         cost_basis = np.zeros(n_stocks, dtype=np.float64)
         for t in range(start_t, end_t + 1):
