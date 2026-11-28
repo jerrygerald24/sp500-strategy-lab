@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:48:19
+- **Updated:** 2026-11-28 01:48:54
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 774
+- **Total Simulations Completed:** 780
 - **#1 Anomaly-Proof Champion:** Sim #632 — **Evo-W26.3: #565 [W, k=3, Stale=6m]** (Score `109.059`, Val Ex-Top2 `37.4%` [Raw `113.16%`], Vault Ex-Top2 `57.37%` [Raw `161.85%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -22,8 +22,8 @@
 | 11 | #743 | PIT-NeuralGRN W30.1: d=32 [fwd_60d_rank, k=6, Stale=12m] | `neural_grn` | **72.68** | **77.77%** (109.56%) | **42.03%** (60.87%) | -30.7% | 54.5% |
 | 12 | #634 | Evo-W26.5: #541 [W, k=4, Stale=0m] | `gbdt_ml` | **72.12** | **40.5%** (64.5%) | **50.5%** (70.57%) | -35.2% | 81.8% |
 | 13 | #451 | PIT-NeuralGRN W18.4: d=32 [fwd_60d_rank, k=8, Stale=12m] | `neural_grn` | **64.80** | **82.8%** (112.96%) | **35.28%** (49.83%) | -37.6% | 54.5% |
-| 14 | #664 | PIT-ML W27.2: LIGHTGBM [fwd_60d_rank, k=8, Stale=0m] | `gbdt_ml` | **62.41** | **23.48%** (39.58%) | **45.97%** (76.77%) | -43.8% | 90.9% |
-| 15 | #746 | PIT-NeuralGRN W30.4: d=24 [fwd_60d_rank, k=12, Stale=12m] | `neural_grn` | **61.84** | **84.75%** (111.16%) | **-6.83%** (16.46%) | -39.3% | 90.9% |
+| 14 | #779 | Evo-W32.5: #637 [W, k=5, Stale=6m] | `gbdt_ml` | **64.17** | **54.28%** (96.12%) | **14.55%** (47.96%) | -21.9% | 86.4% |
+| 15 | #664 | PIT-ML W27.2: LIGHTGBM [fwd_60d_rank, k=8, Stale=0m] | `gbdt_ml` | **62.41** | **23.48%** (39.58%) | **45.97%** (76.77%) | -43.8% | 90.9% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
