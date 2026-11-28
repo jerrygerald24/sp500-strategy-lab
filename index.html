@@ -21,16 +21,33 @@
         th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #f1f5f9; }
         th { background: #f8fafc; color: #475569; font-weight: 600; }
         .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+        .help-tip { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin-left: 4px; border-radius: 50%; background: #e2e8f0; color: #475569; font-size: 10px; font-weight: 700; cursor: help; vertical-align: middle; }
+        .help-tip:hover { background: #0284c7; color: #fff; }
+        .help-tip .help-text { visibility: hidden; opacity: 0; position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%); width: 220px; background: #0f172a; color: #f8fafc; font-size: 11px; font-weight: 400; line-height: 1.4; padding: 8px 10px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); z-index: 100; pointer-events: none; transition: opacity 0.15s; text-align: left; }
+        .help-tip:hover .help-text, .help-tip:focus .help-text { visibility: visible; opacity: 1; }
     </style>
 </head>
 <body>
-    <h1>S&P 500 Strategy Lab (10-Year Backtest POC)</h1>
-    <div class="sub">2013-09-29 to 2023-09-29 | Python-powered simulation engine</div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+            <h1>S&amp;P 500 Strategy Lab (2000–2026 Full Market Engine)</h1>
+            <div class="sub" style="margin-bottom:0;">2000-01-03 to 2026-11-13 (409 S&amp;P 500 Stocks) | Vectorized Python + ML Backtester</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; background:#fff; padding:8px 12px; border:1px solid #cbd5e1; border-radius:10px;">
+            <label style="margin:0; white-space:nowrap; font-size:12px; color:#0f172a;">Program View:</label>
+            <select onchange="if(this.value) window.location.href=this.value" style="width:auto; min-width:270px; font-weight:600; border-color:#0284c7; background:#f0f9ff; color:#0369a1;">
+                <option value="/" selected>📊 Interactive Strategy Simulator (2000–2026)</option>
+                <option value="/lab">🔬 Autonomous 1,000-Sim Research Lab (Live)</option>
+                <option value="/portfolio">💼 Weekly Live Portfolio Tracker</option>
+                <option value="/sell-strategy">🛡️ Stop-Loss &amp; Exit Research</option>
+            </select>
+        </div>
+    </div>
 
     <div class="panel">
         <div class="controls">
             <div>
-                <label>Invest Frequency</label>
+                <label>Invest Frequency <span class="help-tip" tabindex="0">?<span class="help-text">How often new capital is invested: Daily, Weekly (on the chosen Weekly Day), or Monthly.</span></span></label>
                 <select id="cadence" onchange="autoPopulateAmount()">
                     <option value="daily">Daily</option>
                     <option value="weekly" selected>Weekly</option>
@@ -38,7 +55,7 @@
                 </select>
             </div>
             <div>
-                <label>Weekly Day</label>
+                <label>Weekly Day <span class="help-tip" tabindex="0">?<span class="help-text">Day of the week to execute buys when Invest Frequency is set to Weekly.</span></span></label>
                 <select id="weekday">
                     <option value="0">Monday</option>
                     <option value="1">Tuesday</option>
@@ -48,35 +65,35 @@
                 </select>
             </div>
             <div>
-                <label>Trailing Stop-Loss (X% from Max)</label>
+                <label>Trailing Stop-Loss (X% from Max) <span class="help-tip" tabindex="0">?<span class="help-text">0 = Never sell. If &gt; 0, sells a lot when its price drops X% below its highest price since purchase.</span></span></label>
                 <input type="number" id="trailing_stop_pct" value="0" min="0" max="95" step="5" title="0 = Never Sell; >0 = sell when lot drops X% from post-buy max price" />
             </div>
             <div>
-                <label>Stale Exit (X Months)</label>
+                <label>Stale Exit (X Months) <span class="help-tip" tabindex="0">?<span class="help-text">0 = Disabled. If &gt; 0, sells a lot if its return is still flat (within ±B%) after X months and reinvests in Top 5.</span></span></label>
                 <input type="number" id="stale_months" value="0" min="0" max="60" step="1" title="0 = Disabled; >0 = sell lot if flat after X months & reinvest in Top 5" />
             </div>
             <div>
-                <label>Stale Flat Bracket (±B%)</label>
+                <label>Stale Flat Bracket (±B%) <span class="help-tip" tabindex="0">?<span class="help-text">Defines "flat" for Stale Exit: sells if return is within ±B% (or ≤ 0% if set to 0) after X months.</span></span></label>
                 <input type="number" id="stale_bracket_pct" value="5" min="0" max="50" step="5" title="Sell if return is within ±B% (or <=0% if 0) after X months" />
             </div>
             <div>
-                <label>Exclude Anomalies (Tickers)</label>
+                <label>Exclude Anomalies (Tickers) <span class="help-tip" tabindex="0">?<span class="help-text">Comma-separated tickers (e.g. ENPH, TSLA) to completely exclude from the simulation.</span></span></label>
                 <input type="text" id="exclude_tickers" placeholder="e.g. ENPH, TSLA" title="Comma-separated tickers to exclude from the entire challenge" />
             </div>
             <div>
-                <label>Never-Sell Tickers</label>
+                <label>Never-Sell Tickers <span class="help-tip" tabindex="0">?<span class="help-text">Comma-separated tickers that are held forever and never sold by Trailing Stop-Loss or Stale Exit.</span></span></label>
                 <input type="text" id="never_sell_tickers" placeholder="e.g. ENPH, TSLA" title="Comma-separated tickers never sold even on TSL or Stale exit" />
             </div>
             <div>
-                <label>Selection Rule</label>
+                <label>Selection Rule <span class="help-tip" tabindex="0">?<span class="help-text">How stocks are picked: Top Gainers (momentum), Top Losers (dip-buying), or S&amp;P 500 Equal-Weight Benchmark.</span></span></label>
                 <select id="direction">
                     <option value="top">Top Gainers (Momentum)</option>
                     <option value="bottom">Top Losers (Dip-Buying)</option>
-                    <option value="benchmark">S&P 500 Equal-Weight Benchmark</option>
+                    <option value="benchmark">S&amp;P 500 Equal-Weight Benchmark</option>
                 </select>
             </div>
             <div>
-                <label>Basket Size (Top N)</label>
+                <label>Basket Size (Top N) <span class="help-tip" tabindex="0">?<span class="help-text">Number of stocks to split each investment across (Top 1, Top 5, or Top 10).</span></span></label>
                 <select id="top_n">
                     <option value="1">Top 1 ($100)</option>
                     <option value="5" selected>Top 5 ($20 each)</option>
@@ -84,27 +101,19 @@
                 </select>
             </div>
             <div>
-                <label>Ranking Lookback</label>
-                <select id="lookback" onchange="autoPopulateAmount()">
-                    <option value="1">1 Trading Day</option>
-                    <option value="5">5 Trading Days (1 Wk)</option>
-                    <option value="20">20 Trading Days (1 Mo)</option>
-                </select>
-            </div>
-            <div>
-                <label>Amount ($)</label>
+                <label>Amount ($) <span class="help-tip" tabindex="0">?<span class="help-text">Dollar amount invested per cadence period (auto-adjusts when frequency changes, or set manually).</span></span></label>
                 <input type="number" id="amount" value="100" min="10" step="10">
             </div>
             <div>
-                <label>Start Date</label>
+                <label>Start Date <span class="help-tip" tabindex="0">?<span class="help-text">First date of the backtest window.</span></span></label>
                 <input type="date" id="startDate">
             </div>
             <div>
-                <label>End Date</label>
+                <label>End Date <span class="help-tip" tabindex="0">?<span class="help-text">Last date of the backtest window.</span></span></label>
                 <input type="date" id="endDate">
             </div>
             <div>
-                <label>Selection Model</label>
+                <label>Selection Model <span class="help-tip" tabindex="0">?<span class="help-text">Universe filter before ranking: All S&amp;P 500, Calmest 50% (12-month low volatility), or Calmest 20% (~100 stocks).</span></span></label>
                 <select id="selectionModel">
                     <option value="all" selected>All S&amp;P 500</option>
                     <option value="low_vol_50">Calmest 50% (12m Low-Vol)</option>
@@ -112,7 +121,7 @@
                 </select>
             </div>
             <div>
-                <button class="btn-add" onclick="addStrategy()">+ Plot Strategy</button>
+                <button class="btn-add" id="btnAddStrategy" onclick="addStrategy()">+ Plot Strategy</button>
             </div>
             <div>
                 <button class="btn-clear" onclick="clearAll()">Clear All</button>
@@ -124,6 +133,16 @@
                 <button class="btn-clear" onclick="downloadCSV()">Download Summary (CSV)</button>
             </div>
         </div>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <strong style="font-size:12px; color:#475569;">Saved Sets:</strong>
+            <select id="savedSetsSelect" style="width:auto; min-width:180px; padding:6px 10px; font-size:13px;"></select>
+            <button class="btn-clear" style="padding:6px 12px; font-size:13px;" onclick="loadSavedSet()">Load Set</button>
+            <button class="btn-clear" style="padding:6px 12px; font-size:13px;" onclick="saveCurrentSet()">Save Set</button>
+            <button class="btn-clear" style="padding:6px 12px; font-size:13px;" onclick="deleteSavedSet()">Delete Set</button>
+            <button class="btn-clear" style="padding:6px 12px; font-size:13px;" onclick="exportSetJSON()">Export JSON</button>
+            <button class="btn-clear" style="padding:6px 12px; font-size:13px;" onclick="document.getElementById('importSetFile').click()">Import JSON</button>
+            <input type="file" id="importSetFile" accept=".json" style="display:none;" onchange="importSetJSON(event)" />
+        </div>
     </div>
 
     <div class="panel">
@@ -131,29 +150,23 @@
     </div>
 
     <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
             <h3 style="margin:0;">Strategy Comparison</h3>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <div style="position:relative;">
+                    <button class="btn-clear" style="padding:6px 12px; font-size:13px;" onclick="toggleColPicker()">Columns ▾</button>
+                    <div id="colPicker" style="display:none; position:absolute; right:0; top:36px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; box-shadow:0 4px 12px rgba(0,0,0,0.12); z-index:50; min-width:200px;"></div>
+                </div>
                 <button onclick="downloadTradeCSV('/api/export/transactions', 'transactions.csv')" style="background:#1f6feb; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:13px;">Download Transactions CSV</button>
                 <button onclick="downloadTradeCSV('/api/export/lots', 'lots_performance.csv')" style="background:#238636; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:13px;">Download Lots Performance CSV</button>
             </div>
         </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Strategy</th>
-                    <th>Total Invested</th>
-                    <th>Final Value</th>
-                    <th>Spare Cash (3% YoY)</th>
-                    <th>Lots Sold</th>
-                    <th>Net Profit</th>
-                    <th>ROI %</th>
-                    <th>CAGR %</th>
-                    <th>Max Drawdown</th>
-                </tr>
-            </thead>
-            <tbody id="summary-body"></tbody>
-        </table>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead id="summary-head"></thead>
+                <tbody id="summary-body"></tbody>
+            </table>
+        </div>
     </div>
 
     <script>
@@ -203,11 +216,16 @@
         }
 
         function addStrategy() {
+            const btn = document.getElementById('btnAddStrategy');
+            btn.disabled = true;
+            btn.textContent = 'Simulating...';
+            const cadence = document.getElementById('cadence').value;
+            const lookbackMap = { daily: 1, weekly: 5, monthly: 20 };
             const cfg = {
-                cadence: document.getElementById('cadence').value,
+                cadence: cadence,
                 direction: document.getElementById('direction').value,
                 top_n: parseInt(document.getElementById('top_n').value),
-                lookback: parseInt(document.getElementById('lookback').value),
+                lookback: lookbackMap[cadence] || 5,
                 amount: parseFloat(document.getElementById('amount').value) || 100,
                 weekday: parseInt(document.getElementById('weekday').value) || 0,
                 trailing_stop_pct: parseFloat(document.getElementById('trailing_stop_pct').value) || 0,
@@ -229,7 +247,10 @@
             const dirLabel = cfg.direction === 'benchmark' ? 'S&P 500 Benchmark' : `${cfg.direction === 'top' ? 'Top' : 'Bottom'} ${cfg.top_n} (${cfg.lookback}d)`;
             const label = `${cfg.cadence.toUpperCase()}${dayTag} $${cfg.amount} | ${dirLabel}${selTag}${slTag}${staleTag}${exclTag}${holdTag}`;
             const color = COLORS[rows.length % COLORS.length];
-            runSim(cfg, label, color);
+            runSim(cfg, label, color).finally(() => {
+                btn.disabled = false;
+                btn.textContent = '+ Plot Strategy';
+            });
         }
 
         function clearAll() {
@@ -271,6 +292,134 @@
             link.click();
         }
 
+        const ALL_COLUMNS = [
+            { key: 'total_contributed', label: 'Total Invested', help: 'Total cash contributed across all buy periods.', defaultOn: true, render: r => `$${r.m.total_contributed.toLocaleString()}` },
+            { key: 'final_value', label: 'Final Value', help: 'Total portfolio value at end date (holdings + spare cash).', defaultOn: true, render: r => `<strong>$${r.m.final_value.toLocaleString()}</strong>` },
+            { key: 'holdings_value', label: 'Holdings Value', help: 'Market value of open stock holdings at end date.', defaultOn: false, render: r => `$${(r.m.holdings_value ?? r.m.final_value).toLocaleString()}` },
+            { key: 'spare_cash', label: 'Spare Cash (3% YoY)', help: 'Cash from trailing stop-loss sales earning 3% annual interest.', defaultOn: true, render: r => `<span style="color:#0284c7"><strong>$${(r.m.spare_cash ?? 0).toLocaleString()}</strong></span>` },
+            { key: 'lots_sold', label: 'Lots Sold', help: 'Number of individual stock lots exited via TSL or Stale Exit.', defaultOn: true, render: r => (r.m.lots_sold ?? 0).toLocaleString() },
+            { key: 'profit', label: 'Net Profit', help: 'Final Value minus Total Invested.', defaultOn: true, render: r => `<span style="color:${r.m.profit >= 0 ? '#16a34a' : '#e11d48'}">$${r.m.profit.toLocaleString()}</span>` },
+            { key: 'roi_pct', label: 'ROI %', help: 'Total return on invested capital ((Final - Invested) / Invested).', defaultOn: true, render: r => `${r.m.roi_pct}%` },
+            { key: 'cagr_pct', label: 'CAGR %', help: 'Compound Annual Growth Rate over the backtest window.', defaultOn: true, render: r => `${r.m.cagr_pct}%` },
+            { key: 'max_drawdown_pct', label: 'Max Drawdown', help: 'Largest peak-to-trough percentage drop during the backtest.', defaultOn: true, render: r => `<span style="color:#e11d48">${r.m.max_drawdown_pct}%</span>` },
+            { key: 'cadence', label: 'Frequency', help: 'Buy cadence (Daily, Weekly, or Monthly).', defaultOn: false, render: r => (r.cfg?.cadence || 'weekly').toUpperCase() },
+            { key: 'tsl', label: 'TSL %', help: 'Trailing Stop-Loss percentage.', defaultOn: false, render: r => r.cfg?.trailing_stop_pct ? `${r.cfg.trailing_stop_pct}%` : 'Off' },
+            { key: 'stale', label: 'Stale Exit', help: 'Stale Exit months and flat bracket.', defaultOn: false, render: r => r.cfg?.stale_months ? `${r.cfg.stale_months}m ±${r.cfg.stale_bracket_pct ?? 5}%` : 'Off' },
+            { key: 'model', label: 'Selection Model', help: 'Universe filter (All, Calm 50%, Calm 20%).', defaultOn: false, render: r => r.cfg?.selection_model || 'all' }
+        ];
+
+        function getVisibleCols() {
+            const saved = localStorage.getItem('sp500_visible_cols');
+            if (saved) {
+                try { return new Set(JSON.parse(saved)); } catch {}
+            }
+            return new Set(ALL_COLUMNS.filter(c => c.defaultOn).map(c => c.key));
+        }
+
+        function toggleColPicker() {
+            const el = document.getElementById('colPicker');
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+            if (el.style.display === 'block') {
+                const vis = getVisibleCols();
+                el.innerHTML = ALL_COLUMNS.map(c => `
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:500; margin-bottom:6px; cursor:pointer;">
+                        <input type="checkbox" style="width:auto;" ${vis.has(c.key) ? 'checked' : ''} onchange="toggleCol('${c.key}', this.checked)">
+                        ${c.label}
+                    </label>
+                `).join('');
+            }
+        }
+
+        function toggleCol(key, checked) {
+            const vis = getVisibleCols();
+            if (checked) vis.add(key); else vis.delete(key);
+            localStorage.setItem('sp500_visible_cols', JSON.stringify([...vis]));
+            render();
+        }
+
+        function removeStrategy(idx) {
+            rows.splice(idx, 1);
+            // datasets[0] is Cash Contributed, followed by 1 dataset per row
+            datasets.splice(idx + 1, 1);
+            if (rows.length === 0) {
+                datasets = [];
+                commonDates = [];
+            }
+            render();
+        }
+
+        function refreshSavedSetsDropdown() {
+            const sel = document.getElementById('savedSetsSelect');
+            const sets = JSON.parse(localStorage.getItem('sp500_saved_sets') || '{}');
+            const names = Object.keys(sets);
+            sel.innerHTML = names.length
+                ? names.map(n => `<option value="${n}">${n} (${sets[n].length})</option>`).join('')
+                : '<option value="">-- No saved sets --</option>';
+        }
+
+        function saveCurrentSet() {
+            if (rows.length === 0) { alert('Plot at least one strategy first.'); return; }
+            const name = prompt('Name this comparison set:');
+            if (!name || !name.trim()) return;
+            const sets = JSON.parse(localStorage.getItem('sp500_saved_sets') || '{}');
+            sets[name.trim()] = rows.map(r => ({ label: r.label, cfg: r.cfg }));
+            localStorage.setItem('sp500_saved_sets', JSON.stringify(sets));
+            refreshSavedSetsDropdown();
+            document.getElementById('savedSetsSelect').value = name.trim();
+        }
+
+        async function loadSavedSet() {
+            const name = document.getElementById('savedSetsSelect').value;
+            if (!name) return;
+            const sets = JSON.parse(localStorage.getItem('sp500_saved_sets') || '{}');
+            const items = sets[name];
+            if (!items || !items.length) return;
+            clearAll();
+            for (let i = 0; i < items.length; i++) {
+                await runSim(items[i].cfg, items[i].label, COLORS[i % COLORS.length]);
+            }
+        }
+
+        function deleteSavedSet() {
+            const name = document.getElementById('savedSetsSelect').value;
+            if (!name) return;
+            const sets = JSON.parse(localStorage.getItem('sp500_saved_sets') || '{}');
+            delete sets[name];
+            localStorage.setItem('sp500_saved_sets', JSON.stringify(sets));
+            refreshSavedSetsDropdown();
+        }
+
+        function exportSetJSON() {
+            if (rows.length === 0) { alert('Plot at least one strategy first.'); return; }
+            const payload = { exported_at: new Date().toISOString(), strategies: rows.map(r => ({ label: r.label, cfg: r.cfg })) };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'sp500_strategy_set.json';
+            a.click();
+        }
+
+        function importSetJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    const items = Array.isArray(data) ? data : (data.strategies || []);
+                    if (!items.length) { alert('No strategies found in JSON.'); return; }
+                    clearAll();
+                    for (let i = 0; i < items.length; i++) {
+                        await runSim(items[i].cfg, items[i].label, COLORS[i % COLORS.length]);
+                    }
+                } catch (err) {
+                    alert('Invalid JSON file.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
         function render() {
             if (chart) chart.destroy();
             chart = new Chart(document.getElementById('growthChart').getContext('2d'), {
@@ -283,18 +432,22 @@
                 }
             });
 
+            const vis = getVisibleCols();
+            const activeCols = ALL_COLUMNS.filter(c => vis.has(c.key));
+            document.getElementById('summary-head').innerHTML = `
+                <tr>
+                    <th>Strategy <span class="help-tip" tabindex="0">?<span class="help-text">Configured strategy parameters.</span></span></th>
+                    ${activeCols.map(c => `<th>${c.label} <span class="help-tip" tabindex="0">?<span class="help-text">${c.help}</span></span></th>`).join('')}
+                    <th>Action</th>
+                </tr>
+            `;
+
             const tbody = document.getElementById('summary-body');
-            tbody.innerHTML = rows.map(r => `
+            tbody.innerHTML = rows.map((r, idx) => `
                 <tr>
                     <td><span class="dot" style="background:${r.color}"></span><strong>${r.label}</strong></td>
-                    <td>$${r.m.total_contributed.toLocaleString()}</td>
-                    <td><strong>$${r.m.final_value.toLocaleString()}</strong></td>
-                    <td style="color:#0284c7"><strong>$${(r.m.spare_cash ?? 0).toLocaleString()}</strong></td>
-                    <td>${(r.m.lots_sold ?? 0).toLocaleString()}</td>
-                    <td style="color:${r.m.profit >= 0 ? '#16a34a' : '#e11d48'}">$${r.m.profit.toLocaleString()}</td>
-                    <td>${r.m.roi_pct}%</td>
-                    <td>${r.m.cagr_pct}%</td>
-                    <td style="color:#e11d48">${r.m.max_drawdown_pct}%</td>
+                    ${activeCols.map(c => `<td>${c.render(r)}</td>`).join('')}
+                    <td><button class="btn-clear" style="padding:4px 8px; font-size:12px; color:#e11d48;" onclick="removeStrategy(${idx})">Remove</button></td>
                 </tr>
             `).join('');
         }
@@ -325,6 +478,7 @@
 
         // Load initial comparison on startup: Weekly Top 5 Gainers vs Bottom 5 Losers
         window.onload = async () => {
+            refreshSavedSetsDropdown();
             await runSim({cadence:'weekly', weekday:0, direction:'top', top_n:5, lookback:5, amount:500}, 'WEEKLY $500 | Top 5 Gainers (Mon)', COLORS[0]);
             await runSim({cadence:'weekly', weekday:0, direction:'bottom', top_n:5, lookback:5, amount:500}, 'WEEKLY $500 | Bottom 5 Losers (Mon)', COLORS[1]);
         };
