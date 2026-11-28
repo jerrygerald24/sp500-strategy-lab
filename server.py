@@ -9,15 +9,26 @@ from pydantic import BaseModel
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+FRESH_PKL = BASE_DIR / "data" / "sp500_pit_500_fresh.pkl"
 CLEAN_PKL = BASE_DIR / "data" / "sp500_pit_clean_matrix.pkl"
 FULL_PKL = BASE_DIR / "data" / "sp500_full_matrix.pkl"
 TEN_YR_PKL = BASE_DIR / "data" / "sp500_10yr_matrix.pkl"
-MATRIX_PKL = CLEAN_PKL if CLEAN_PKL.exists() else (FULL_PKL if FULL_PKL.exists() else TEN_YR_PKL)
+MATRIX_PKL = FRESH_PKL if FRESH_PKL.exists() else (CLEAN_PKL if CLEAN_PKL.exists() else (FULL_PKL if FULL_PKL.exists() else TEN_YR_PKL))
 
-LAB_EXP_PATH = BASE_DIR / "data" / "lab_experiments.jsonl"
-LAB_CHAMP_PATH = BASE_DIR / "data" / "lab_champions.json"
-LAB_NOTES_PATH = BASE_DIR / "data" / "lab_notebook.jsonl"
-LAB_STATUS_PATH = BASE_DIR / "data" / "lab_status.json"
+
+def _resolve_lab_path(filename: str) -> Path:
+    data_p = BASE_DIR / "data" / filename
+    res_p = BASE_DIR / "results" / filename
+    return data_p if data_p.exists() else res_p
+
+
+LAB_EXP_PATH = _resolve_lab_path("lab_experiments.jsonl")
+LAB_CHAMP_PATH = _resolve_lab_path("lab_champions.json")
+LAB_NOTES_PATH = _resolve_lab_path("lab_notebook.jsonl")
+LAB_STATUS_PATH = _resolve_lab_path("lab_status.json")
+RAMP_STUDY_PATH = BASE_DIR / "results" / "ramp_50_to_500_study.json"
+MONDAY_PLAN_PATH = BASE_DIR / "results" / "monday_500_live_plan.json"
+FORWARD_LEDGER_PATH = BASE_DIR / "results" / "live_forward_ledger.jsonl"
 
 app = FastAPI(title="S&P 500 Strategy Lab & Autonomous Research Engine")
 
@@ -230,6 +241,29 @@ def api_lab_predictions():
         return json.loads(pred_path.read_text(encoding="utf-8"))
     except Exception:
         return {}
+
+
+@app.get("/api/lab/ramp-study")
+def api_lab_ramp_study():
+    runs = []
+    monday_plan = {}
+    ledger = _read_jsonl(FORWARD_LEDGER_PATH)
+    if RAMP_STUDY_PATH.exists():
+        try:
+            runs = json.loads(RAMP_STUDY_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            runs = []
+    if MONDAY_PLAN_PATH.exists():
+        try:
+            monday_plan = json.loads(MONDAY_PLAN_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            monday_plan = {}
+    return {
+        "total_phase3_runs": len(runs),
+        "runs": runs,
+        "monday_plan": monday_plan,
+        "forward_ledger": ledger,
+    }
 
 
 class StrategyExportItem(BaseModel):
