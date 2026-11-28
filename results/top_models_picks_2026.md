@@ -1,8 +1,8 @@
 # Saved Model Predictions & Current 2026 Stock Picks
 
-- **Generated:** 2026-11-27 23:33:25
+- **Generated:** 2026-11-27 23:42:13
 - **Data Through:** `2026-11-13` | **Regime:** Broad Bull Tape (VIX 17.7, Breadth>200d 60%)
-- **Simulations Audited:** 231
+- **Simulations Audited:** 334
 
 ## Sim #151: Sci02: 12-1 Mom Top-4 + 9m WideStale(±20%) (`heuristic`)
 - **Score:** `209.161` | **Val 17–22:** `442.08%` | **Vault 23–26:** `68.64%` | **5-Yr Win Rate:** `72.7%`
@@ -28,6 +28,6 @@
 - **Score:** `156.455` | **Val 17–22:** `315.84%` | **Vault 23–26:** `58.32%` | **5-Yr Win Rate:** `77.3%`
 - **Latest Picks (2026-11-09):** `WNC, VLO, ILMN, HPE, WBD` (Cash Reserve: `0.0%`)
 
-## Sim #183: Evo-W9.2: Protected mom_12_1 + Quality Gate (k=10) (`wic_macro`)
-- **Score:** `67.783` | **Val 17–22:** `93.88%` | **Vault 23–26:** `33.31%` | **5-Yr Win Rate:** `86.4%`
+## Sim #334: Evo-W16.1: Protected mom_12_1 + Quality Gate (k=4) (`wic_macro`)
+- **Score:** `109.516` | **Val 17–22:** `197.01%` | **Vault 23–26:** `38.09%` | **5-Yr Win Rate:** `95.5%`
 
