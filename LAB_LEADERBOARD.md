@@ -1,29 +1,29 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:37:54
+- **Updated:** 2026-11-28 01:38:04
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 630
-- **#1 Anomaly-Proof Champion:** Sim #416 — **Evo-W17.7: #336 [D, k=2, Stale=0m]** (Score `103.562`, Val Ex-Top2 `126.15%` [Raw `189.72%`], Vault Ex-Top2 `44.6%` [Raw `84.23%`], 5-Yr Win `86.4%`)
+- **Total Simulations Completed:** 632
+- **#1 Anomaly-Proof Champion:** Sim #632 — **Evo-W26.3: #565 [W, k=3, Stale=6m]** (Score `109.059`, Val Ex-Top2 `37.4%` [Raw `113.16%`], Vault Ex-Top2 `57.37%` [Raw `161.85%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
 
 | Rank | Sim # | Strategy / ML Model | Family | Score | Val Ex-Top2 (Raw) | Vault Ex-Top2 (Raw) | Worst DD | 5-Yr Win % |
 |---:|---:|---|---|---:|---:|---:|---:|---:|
-| 1 | #416 | Evo-W17.7: #336 [D, k=2, Stale=0m] | `neural_grn` | **103.56** | **126.15%** (189.72%) | **44.6%** (84.23%) | -29.2% | 86.4% |
-| 2 | #376 | PIT-NeuralGRN W15.4: d=32 [downside_safe_60d, k=6, Stale=12m] | `neural_grn` | **79.54** | **83.84%** (112.63%) | **42.69%** (74.7%) | -37.9% | 77.3% |
-| 3 | #541 | PIT-ML W22.4: LIGHTGBM [fwd_60d_rank, k=10, Stale=0m] | `gbdt_ml` | **78.87** | **46.79%** (71.28%) | **19.44%** (47.52%) | -30.6% | 90.9% |
-| 4 | #565 | PIT-ML W23.3: LIGHTGBM [downside_safe_60d, k=10, Stale=0m] | `gbdt_ml` | **76.23** | **48.87%** (62.32%) | **30.84%** (60.23%) | -32.1% | 81.8% |
-| 5 | #451 | PIT-NeuralGRN W18.4: d=32 [fwd_60d_rank, k=8, Stale=12m] | `neural_grn` | **64.80** | **82.8%** (112.96%) | **35.28%** (49.83%) | -37.6% | 54.5% |
-| 6 | #590 | PIT-ML W24.3: LIGHTGBM [fwd_20d_rank, k=12, Stale=0m] | `gbdt_ml` | **60.75** | **45.72%** (61.71%) | **12.87%** (25.23%) | -34.9% | 90.9% |
-| 7 | #501 | PIT-NeuralGRN W20.4: d=48 [fwd_60d_rank, k=10, Stale=9m] | `neural_grn` | **60.01** | **67.74%** (84.35%) | **25.24%** (36.16%) | -36.0% | 68.2% |
-| 8 | #488 | Evo-W20.4: #342 [W, k=8, Stale=12m] | `neural_grn` | **59.05** | **109.57%** (149.42%) | **-12.82%** (14.29%) | -40.9% | 81.8% |
-| 9 | #471 | PIT-ML W19.4: LIGHTGBM [fwd_60d_rank, k=10, Stale=0m] | `gbdt_ml` | **58.26** | **51.31%** (75.11%) | **12.1%** (23.7%) | -43.8% | 95.5% |
-| 10 | #298 | PIT-NeuralGRN W12.1: d=16 [downside_safe_60d, k=12, Stale=12m] | `neural_grn` | **57.76** | **35.5%** (53.59%) | **24.77%** (47.98%) | -29.2% | 68.2% |
-| 11 | #607 | Evo-W25.3: #541 [W, k=10, Stale=18m] | `gbdt_ml` | **56.73** | **22.64%** (79.39%) | **18.9%** (47.51%) | -25.8% | 100.0% |
-| 12 | #537 | Evo-W22.8: #337 [W, k=5, Stale=12m] | `gbdt_ml` | **56.60** | **52.19%** (109.41%) | **10.04%** (25.47%) | -23.8% | 95.5% |
-| 13 | #323 | PIT-NeuralGRN W13.1: d=24 [downside_safe_60d, k=6, Stale=12m] | `neural_grn` | **56.21** | **20.86%** (35.16%) | **34.99%** (55.03%) | -36.1% | 86.4% |
-| 14 | #415 | Evo-W17.6: #267 [M, k=4, Stale=18m] | `gbdt_ml` | **53.50** | **11.67%** (30.56%) | **16.22%** (31.4%) | -23.3% | 77.3% |
-| 15 | #336 | Evo-W14.2: #323 [W, k=3, Stale=12m] | `neural_grn` | **53.39** | **21.13%** (56.41%) | **24.89%** (65.79%) | -27.6% | 86.4% |
+| 1 | #632 | Evo-W26.3: #565 [W, k=3, Stale=6m] | `gbdt_ml` | **109.06** | **37.4%** (113.16%) | **57.37%** (161.85%) | -41.2% | 95.5% |
+| 2 | #416 | Evo-W17.7: #336 [D, k=2, Stale=0m] | `neural_grn` | **103.56** | **126.15%** (189.72%) | **44.6%** (84.23%) | -29.2% | 86.4% |
+| 3 | #376 | PIT-NeuralGRN W15.4: d=32 [downside_safe_60d, k=6, Stale=12m] | `neural_grn` | **79.54** | **83.84%** (112.63%) | **42.69%** (74.7%) | -37.9% | 77.3% |
+| 4 | #541 | PIT-ML W22.4: LIGHTGBM [fwd_60d_rank, k=10, Stale=0m] | `gbdt_ml` | **78.87** | **46.79%** (71.28%) | **19.44%** (47.52%) | -30.6% | 90.9% |
+| 5 | #565 | PIT-ML W23.3: LIGHTGBM [downside_safe_60d, k=10, Stale=0m] | `gbdt_ml` | **76.23** | **48.87%** (62.32%) | **30.84%** (60.23%) | -32.1% | 81.8% |
+| 6 | #451 | PIT-NeuralGRN W18.4: d=32 [fwd_60d_rank, k=8, Stale=12m] | `neural_grn` | **64.80** | **82.8%** (112.96%) | **35.28%** (49.83%) | -37.6% | 54.5% |
+| 7 | #590 | PIT-ML W24.3: LIGHTGBM [fwd_20d_rank, k=12, Stale=0m] | `gbdt_ml` | **60.75** | **45.72%** (61.71%) | **12.87%** (25.23%) | -34.9% | 90.9% |
+| 8 | #501 | PIT-NeuralGRN W20.4: d=48 [fwd_60d_rank, k=10, Stale=9m] | `neural_grn` | **60.01** | **67.74%** (84.35%) | **25.24%** (36.16%) | -36.0% | 68.2% |
+| 9 | #488 | Evo-W20.4: #342 [W, k=8, Stale=12m] | `neural_grn` | **59.05** | **109.57%** (149.42%) | **-12.82%** (14.29%) | -40.9% | 81.8% |
+| 10 | #471 | PIT-ML W19.4: LIGHTGBM [fwd_60d_rank, k=10, Stale=0m] | `gbdt_ml` | **58.26** | **51.31%** (75.11%) | **12.1%** (23.7%) | -43.8% | 95.5% |
+| 11 | #298 | PIT-NeuralGRN W12.1: d=16 [downside_safe_60d, k=12, Stale=12m] | `neural_grn` | **57.76** | **35.5%** (53.59%) | **24.77%** (47.98%) | -29.2% | 68.2% |
+| 12 | #607 | Evo-W25.3: #541 [W, k=10, Stale=18m] | `gbdt_ml` | **56.73** | **22.64%** (79.39%) | **18.9%** (47.51%) | -25.8% | 100.0% |
+| 13 | #537 | Evo-W22.8: #337 [W, k=5, Stale=12m] | `gbdt_ml` | **56.60** | **52.19%** (109.41%) | **10.04%** (25.47%) | -23.8% | 95.5% |
+| 14 | #323 | PIT-NeuralGRN W13.1: d=24 [downside_safe_60d, k=6, Stale=12m] | `neural_grn` | **56.21** | **20.86%** (35.16%) | **34.99%** (55.03%) | -36.1% | 86.4% |
+| 15 | #415 | Evo-W17.6: #267 [M, k=4, Stale=18m] | `gbdt_ml` | **53.50** | **11.67%** (30.56%) | **16.22%** (31.4%) | -23.3% | 77.3% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
