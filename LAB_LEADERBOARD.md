@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 02:11:56
+- **Updated:** 2026-11-28 02:13:58
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 1030
+- **Total Simulations Completed:** 1040
 - **#1 Anomaly-Proof Champion:** Sim #632 — **Evo-W26.3: #565 [W, k=3, Stale=6m]** (Score `109.059`, Val Ex-Top2 `37.4%` [Raw `113.16%`], Vault Ex-Top2 `57.37%` [Raw `161.85%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -20,10 +20,10 @@
 | 9 | #763 | PIT03 EX-MEGACAP-9 Proof: Golden-7 Tri-Ensemble [No Mag7/AVGO/AMD, k=6, 42d] | `ensemble` | **77.93** | **61.97%** (92.38%) | **12.61%** (67.06%) | -26.6% | 86.4% |
 | 10 | #737 | Evo-W30.8: #541 [W, k=4, Stale=12m] | `gbdt_ml` | **76.77** | **53.81%** (81.1%) | **14.42%** (41.54%) | -29.6% | 95.5% |
 | 11 | #565 | PIT-ML W23.3: LIGHTGBM [downside_safe_60d, k=10, Stale=0m] | `gbdt_ml` | **76.23** | **48.87%** (62.32%) | **30.84%** (60.23%) | -32.1% | 81.8% |
-| 12 | #807 | Evo-W33.8: #488 [W, k=8, Stale=18m] | `neural_grn` | **73.66** | **59.86%** (81.52%) | **71.92%** (98.44%) | -21.2% | 50.0% |
-| 13 | #743 | PIT-NeuralGRN W30.1: d=32 [fwd_60d_rank, k=6, Stale=12m] | `neural_grn` | **72.68** | **77.77%** (109.56%) | **42.03%** (60.87%) | -30.7% | 54.5% |
-| 14 | #634 | Evo-W26.5: #541 [W, k=4, Stale=0m] | `gbdt_ml` | **72.12** | **40.5%** (64.5%) | **50.5%** (70.57%) | -35.2% | 81.8% |
-| 15 | #827 | Evo-W34.3: #801 [W, k=5, Stale=0m] | `gbdt_ml` | **71.36** | **38.09%** (126.23%) | **7.19%** (43.51%) | -28.1% | 95.5% |
+| 12 | #1035 | PIT-NeuralGRN W42.3: d=32 [fwd_60d_rank, k=8, Stale=9m] | `neural_grn` | **74.88** | **48.28%** (82.21%) | **41.66%** (60.66%) | -38.9% | 100.0% |
+| 13 | #807 | Evo-W33.8: #488 [W, k=8, Stale=18m] | `neural_grn` | **73.66** | **59.86%** (81.52%) | **71.92%** (98.44%) | -21.2% | 50.0% |
+| 14 | #743 | PIT-NeuralGRN W30.1: d=32 [fwd_60d_rank, k=6, Stale=12m] | `neural_grn` | **72.68** | **77.77%** (109.56%) | **42.03%** (60.87%) | -30.7% | 54.5% |
+| 15 | #634 | Evo-W26.5: #541 [W, k=4, Stale=0m] | `gbdt_ml` | **72.12** | **40.5%** (64.5%) | **50.5%** (70.57%) | -35.2% | 81.8% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
