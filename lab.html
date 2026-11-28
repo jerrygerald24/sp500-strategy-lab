@@ -107,6 +107,7 @@
                 <span id="liveStatusText" style="font-size:12.5px; font-weight:600;">Loading Lab...</span>
             </div>
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+                <button class="btn-primary" onclick="scrollToRampPanel()" id="btnJumpRamp">🚀 $50→$500 Ramp (180) &amp; Mon $500 Plan</button>
                 <button class="btn-accent" onclick="toggleSynthesisPanel()" id="btnSynthesis">📋 Findings &amp; 2026 Picks</button>
                 <button onclick="shareLabLink()" id="btnShare">🔗 Share</button>
                 <button id="btnAutoRefresh" onclick="toggleAutoRefresh()">Auto-Refresh: ON (4s)</button>
@@ -190,6 +191,67 @@
                 <div class="sub">Purely algorithmic research output from top out-of-sample models (no personal trades or holdings included).</div>
                 <div class="picks-grid" id="modelPicksGrid">
                     <div class="sub">Loading model rankings...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 3 Continuity Panel: 180 Real-World $50 -> $500 Walk-Forward Scenarios + Live Monday Nov 30 $500 Buy/Sell/Reinvest Plan -->
+    <div class="panel" id="rampPhase3Panel" style="border-color:#22c55e66; background:linear-gradient(180deg,#0c1a17 0%,#111827 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+                <h3 style="margin-bottom:2px; color:#4ade80;">🚀 Phase 3 Production Study: Real-World $50 → $500 Ramp (180 Scenarios) &amp; Live Monday Nov 30 $500 Plan</h3>
+                <div class="sub" id="rampMetaLine">537 Verified Point-in-Time S&amp;P 500 Stocks (492 Clean Active Candidates through 2026-11-27 | Delisted Flat-Fills &amp; Buyouts Scrubbed | Expanding Walk-Forward 2016→2026)</div>
+            </div>
+            <button onclick="toggleRampPanelBody()" id="btnToggleRampBody">Collapse ▲</button>
+        </div>
+        <div id="rampPhase3Body">
+            <div class="synth-grid" style="margin-bottom:14px;">
+                <div class="synth-card" style="border-color:#22c55e44;">
+                    <h4 style="color:#4ade80;">🛒 Monday Nov 30, 2026 — Live $500 Buy Sheet ($100 × 5)</h4>
+                    <div class="sub" style="margin-bottom:6px;">As of Fri 2026-11-27 close (Pinned buyouts AES, PTC, TECH auto-excluded):</div>
+                    <div id="mondayLivePicksBox" class="sub">Loading live Monday $500 plan...</div>
+                </div>
+                <div class="synth-card" style="border-color:#38bdf844;">
+                    <h4>🔄 Complete 4-Trigger Sell &amp; Reinvestment Loop</h4>
+                    <ul>
+                        <li><strong>1. Rank-Decay Exit (42d / ~2m):</strong> Hold owned stocks inside <strong>Ranks #1–#11</strong> (Keep 2.2×k). Sell 100% if Rank drops to <strong>#12+</strong> and reinvest into Top-5.</li>
+                        <li><strong>2. Winner Re-Equalization (42d):</strong> Trim oversized surges back toward equal 20% slots and redeploy into active Top-5 leaders.</li>
+                        <li><strong>3. -22% Trailing Disaster Parachute:</strong> Sell immediately on a -22% drop from post-purchase peak close; reinvest on next Monday signal day (never park dead cash).</li>
+                        <li><strong>4. Merger/Buyout Exit:</strong> Auto-sell cash buyouts pinned within &lt;3.2% 30d range and rotate into Rank #6.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <div style="font-weight:700; font-size:13.5px; color:#f8fafc;">📊 Phase 3 Walk-Forward &amp; Contribution Ramp Scenarios (<span id="rampCountLbl">0</span> Shown — Tap any row for Plain-English Decoder)</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <select id="rampScheduleFilter" onchange="renderRampTable()">
+                        <option value="ramp_50_500_exp" selected>Schedule: Smooth Ramp $50 (2000) → $500 (2027) ($263k in)</option>
+                        <option value="ramp_50_500_lin">Schedule: Linear Ramp $50 → $500 ($372k in)</option>
+                        <option value="flat_500">Schedule: Flat $500/wk Control ($677k in)</option>
+                        <option value="all">Show All 180 Scenarios (All 3 Schedules)</option>
+                    </select>
+                    <input type="search" id="searchRamp" placeholder="Filter k=5, Ex-MegaCap, Frozen, Mistake..." oninput="renderRampTable()" style="min-width:210px;">
+                </div>
+            </div>
+            <div class="scroll-pane" style="max-height:360px;">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Run #</th>
+                                <th>Strategy / Walk-Forward Configuration</th>
+                                <th>Schedule</th>
+                                <th>Full 2000–26 Wealth</th>
+                                <th>XIRR %</th>
+                                <th>Modern 2017–26 Wealth</th>
+                                <th>Modern Ex-Top2 ROI</th>
+                                <th>Modern MaxDD</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rampTableBody"></tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -476,18 +538,21 @@
     }
 
     function updateKPIs(data) {
-        const total = data.total_runs || 0;
-        const target = Math.max(data.target_runs || 1000, total);
-        document.getElementById('kpiCount').textContent = `${total.toLocaleString()} / ${target.toLocaleString()}`;
-        document.getElementById('kpiProgress').style.width = `${Math.min(100, (total / target) * 100).toFixed(1)}%`;
+        const phase2Total = data.total_runs || 0;
+        const phase3Total = (window._rampRuns && window._rampRuns.length) ? window._rampRuns.length : ((data.status && data.status.phase3_ramp_sims) || 0);
+        const combinedTotal = phase2Total + phase3Total;
+        document.getElementById('kpiCount').textContent = phase3Total > 0
+            ? `${combinedTotal.toLocaleString()} Total (${phase2Total.toLocaleString()} + ${phase3Total})`
+            : `${phase2Total.toLocaleString()} / ${Math.max(data.target_runs || 1000, phase2Total).toLocaleString()}`;
+        document.getElementById('kpiProgress').style.width = '100%';
 
         const st = data.status || {};
         const running = st.state === 'running' && !IS_CLOUD_STATIC;
         const completed = st.state === 'completed' || IS_CLOUD_STATIC;
         document.getElementById('liveIndicator').className = running ? 'pulse' : (completed ? 'pulse done' : 'pulse idle');
         document.getElementById('liveStatusText').textContent = running
-            ? `LIVE — Wave ${st.current_wave || 1}: Sim #${total + 1}`
-            : (completed ? `Completed · ${total.toLocaleString()} Clean PIT Sims` : (st.state || 'Standby'));
+            ? `LIVE — Wave ${st.current_wave || 1}: Sim #${combinedTotal + 1}`
+            : (completed ? `Completed · ${combinedTotal.toLocaleString()} Clean PIT Sims (Phases 2+3)` : (st.state || 'Standby'));
         document.getElementById('kpiRate').textContent = st.rate_per_hour
             ? `${st.current_wave || 89} Waves | ~${st.rate_per_hour} sims/hr | ${st.elapsed_min || 0}m run`
             : (st.message || 'Ready');
@@ -943,8 +1008,142 @@
         a.click();
     }
 
+    window._rampRuns = [];
+    window._mondayPlan = null;
+
+    function scrollToRampPanel() {
+        const p = document.getElementById('rampPhase3Panel');
+        const b = document.getElementById('rampPhase3Body');
+        if (b && b.style.display === 'none') {
+            b.style.display = 'block';
+            document.getElementById('btnToggleRampBody').textContent = 'Collapse ▲';
+        }
+        if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleRampPanelBody() {
+        const b = document.getElementById('rampPhase3Body');
+        const btn = document.getElementById('btnToggleRampBody');
+        if (b.style.display === 'none') {
+            b.style.display = 'block';
+            btn.textContent = 'Collapse ▲';
+        } else {
+            b.style.display = 'none';
+            btn.textContent = 'Expand ▼';
+        }
+    }
+
+    async function fetchRampStudy() {
+        try {
+            const url = IS_CLOUD_STATIC ? '/ramp_50_to_500_study.json' : '/api/lab/ramp-study';
+            const res = await fetch(url);
+            if (!res.ok) return;
+            const payload = await res.json();
+            window._rampRuns = Array.isArray(payload) ? payload : (payload.runs || []);
+            window._mondayPlan = payload.monday_plan || null;
+
+            if (window._mondayPlan && window._mondayPlan.top_15_ranked) {
+                const mp = window._mondayPlan;
+                const top5 = mp.top_15_ranked.slice(0, 5);
+                const keep6 = mp.top_15_ranked.slice(5, 11);
+                document.getElementById('mondayLivePicksBox').innerHTML = `
+                    <div style="margin-bottom:7px;">
+                        ${top5.map(p => `<div style="display:flex; justify-content:space-between; gap:8px; padding:4px 0; border-bottom:1px solid #1e293b; color:#e2e8f0; font-size:12px;">
+                            <span><strong>#${p.rank} ${escapeHtml(p.ticker)}</strong> <span style="color:#94a3b8;">(${escapeHtml(p.sector)})</span></span>
+                            <span><strong>$${Number(p.close_price_2026_11_27).toFixed(2)}</strong> · Buy <strong style="color:#4ade80;">$100</strong> (${p.est_fractional_shares} sh) · Stop <span style="color:#f87171;">$${Number(p.stop_loss_22pct_price).toFixed(2)}</span></span>
+                        </div>`).join('')}
+                    </div>
+                    <div style="font-size:11.5px; color:#94a3b8; line-height:1.45;">
+                        <strong>Sector-Cap Option (Max 2/Sector):</strong> Swap 3rd Health Care pick <code>#4 REGN</code> → <code>#6 CDW ($179.10, Stop $139.70)</code>.<br>
+                        <strong>Keep 2.2× Hold Cushion (#6–#11):</strong> ${keep6.map(k => `<span class="ticker-chip" style="font-size:10.5px; padding:1px 6px;">#${k.rank} ${escapeHtml(k.ticker)}</span>`).join('')}
+                    </div>
+                `;
+            }
+            renderRampTable();
+            if (allExps.length > 0) {
+                const phase2Total = allExps.length;
+                const combined = phase2Total + window._rampRuns.length;
+                document.getElementById('kpiCount').textContent = `${combined.toLocaleString()} Total (${phase2Total.toLocaleString()} + ${window._rampRuns.length})`;
+                document.getElementById('liveStatusText').textContent = `Completed · ${combined.toLocaleString()} Clean PIT Sims (Phases 2+3)`;
+            }
+        } catch (_) {}
+    }
+
+    function renderRampTable() {
+        const sched = document.getElementById('rampScheduleFilter').value;
+        const q = (document.getElementById('searchRamp').value || '').trim().toLowerCase();
+        let rows = window._rampRuns || [];
+        if (sched !== 'all') rows = rows.filter(r => r.schedule === sched);
+        if (q) {
+            rows = rows.filter(r => `${r.run_id} ${r.name} ${r.group} ${r.schedule}`.toLowerCase().includes(q));
+        }
+        rows = [...rows].sort((a, b) => (b.rw_score || 0) - (a.rw_score || 0));
+        document.getElementById('rampCountLbl').textContent = `${rows.length} of ${(window._rampRuns || []).length}`;
+        const schedLabel = { ramp_50_500_exp: '$50→$500 Smooth', ramp_50_500_lin: '$50→$500 Linear', flat_500: 'Flat $500/wk' };
+        document.getElementById('rampTableBody').innerHTML = rows.map(r => `
+            <tr class="clickable" onclick="inspectRampRun(${Number(r.run_id)})">
+                <td><strong>R#${r.run_id}</strong><div class="sub" style="font-size:10px;">#S${2145 + Number(r.run_id)}</div></td>
+                <td><strong>${escapeHtml(r.name)}</strong><div class="sub" style="font-size:11px;">Group: ${escapeHtml(r.group)} · Rebal: ${r.rebalance_days > 0 ? r.rebalance_days + 'd' : 'Passive DCA'} · TSL: ${r.tsl_pct > 0 ? r.tsl_pct + '%' : 'None'}</div></td>
+                <td><span class="badge" style="background:#1e293b; color:#7dd3fc;">${schedLabel[r.schedule] || escapeHtml(r.schedule)}</span></td>
+                <td style="color:#4ade80; font-weight:700;">$${Math.round(r.final_value_full || 0).toLocaleString()}<div class="sub" style="font-size:10.5px;">${r.multiple_full}× ($${Math.round((r.contributed_full||0)/1000)}k in)</div></td>
+                <td style="color:#facc15; font-weight:700;">${r.xirr_full_pct}%</td>
+                <td><strong>$${Math.round(r.modern_2017_26_final || 0).toLocaleString()}</strong><div class="sub" style="font-size:10.5px;">Raw ROI: +${r.modern_2017_26_roi_pct}%</div></td>
+                <td style="color:${r.modern_2017_26_ex_top2_roi_pct >= 0 ? '#38bdf8' : '#f43f5e'}; font-weight:700;">${r.modern_2017_26_ex_top2_roi_pct}%</td>
+                <td style="color:#f87171;">${r.modern_2017_26_max_dd_pct}%</td>
+            </tr>
+        `).join('');
+    }
+
+    function inspectRampRun(runId) {
+        const r = (window._rampRuns || []).find(x => Number(x.run_id) === Number(runId));
+        if (!r) return;
+        const schedDesc = {
+            ramp_50_500_exp: 'Smooth Exponential Ramp: $50/wk in Jan 2000 growing ~8.9%/yr to $500/wk by Jan 2027 ($' + Math.round(r.contributed_full).toLocaleString() + ' total contributed; $' + Math.round(r.modern_2017_26_contributed).toLocaleString() + ' in 2017–2026).',
+            ramp_50_500_lin: 'Linear Step-Up Ramp: $50/wk in 2000 stepping linearly to $500/wk in 2027 ($' + Math.round(r.contributed_full).toLocaleString() + ' total contributed).',
+            flat_500: 'Flat $500/wk Control: Constant $500 every week from 2000 to 2026 ($' + Math.round(r.contributed_full).toLocaleString() + ' total contributed).'
+        }[r.schedule] || r.schedule;
+
+        const sellRule = r.rebalance_days > 0
+            ? `Active Sell + Reinvest every ${r.rebalance_days} trading days (~${Math.round(r.rebalance_days/21)} months) with Keep 2.2×k rank buffer${r.tsl_pct > 0 ? ` + ${r.tsl_pct}% Trailing Disaster Stop reinvested into active leaders` : ' (no stop-loss)'}.`
+            : 'Passive Buy-and-Hold DCA (only sells if a stale-holding rule is specified or a stock delists).';
+
+        document.getElementById('expModalContent').innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:start; gap:10px; position:sticky; top:0; background:#111827; padding-bottom:10px; border-bottom:1px solid #1f2937;">
+                <div>
+                    <h2 style="margin:0 0 4px 0; font-size:18px; color:#f8fafc;">Phase 3 Run #${r.run_id} (Global #${2145 + Number(r.run_id)}): ${escapeHtml(r.name)}</h2>
+                    <div class="sub">537-Stock Clean PIT Universe | Real-World Score: <strong style="color:#facc15">${r.rw_score}</strong> | Annualized XIRR: <strong style="color:#4ade80">${r.xirr_full_pct}%</strong></div>
+                </div>
+                <button onclick="closeModal()" style="flex-shrink:0;">Close ✕</button>
+            </div>
+            <div style="background:#0f172a; border:1px solid #334155; border-left:4px solid #4ade80; border-radius:8px; padding:12px 14px; margin:12px 0;">
+                <div style="font-size:12px; font-weight:700; color:#4ade80; text-transform:uppercase; margin-bottom:6px;">📖 Plain-English Phase 3 Buy / Sell / Reinvest Decoder</div>
+                <ul style="margin:0; padding-left:18px; font-size:12.5px; color:#e2e8f0; line-height:1.55;">
+                    <li><strong>Contribution Schedule:</strong> ${escapeHtml(schedDesc)}</li>
+                    <li><strong>Selling &amp; Reinvestment Engine:</strong> ${escapeHtml(sellRule)}</li>
+                    <li><strong>Data Hygiene:</strong> Full 537 Point-in-Time S&amp;P 500 constituents (including NVDA, TSLA, AMD, ENPH post-inclusion), $12 floor, 8 bps turnover friction, delisted flat-fills &amp; pinned cash-buyouts scrubbed.</li>
+                </ul>
+            </div>
+            <div class="era-grid">
+                <div class="era-box">
+                    <div style="font-size:11px; color:#94a3b8;">Full 2000–2026 Wealth</div>
+                    <div style="font-size:16px; font-weight:700; color:#4ade80;">$${Math.round(r.final_value_full).toLocaleString()} (${r.multiple_full}×)</div>
+                    <div style="font-size:11.5px; color:#cbd5e1;">XIRR: <strong>${r.xirr_full_pct}%</strong> | Full MaxDD: ${r.max_dd_full_pct}%</div>
+                </div>
+                <div class="era-box">
+                    <div style="font-size:11px; color:#94a3b8;">Modern Decade (2017–2026 Only)</div>
+                    <div style="font-size:16px; font-weight:700; color:#38bdf8;">$${Math.round(r.modern_2017_26_final).toLocaleString()} (+${r.modern_2017_26_roi_pct}%)</div>
+                    <div style="font-size:11.5px; color:#cbd5e1;">Ex-Top-2 ROI: <strong>${r.modern_2017_26_ex_top2_roi_pct}%</strong> | Modern DD: <strong>${r.modern_2017_26_max_dd_pct}%</strong></div>
+                </div>
+            </div>
+            <h3>Raw Scenario JSON</h3>
+            <pre style="background:#020617; padding:12px; border-radius:8px; font-size:12px; overflow-x:auto; color:#93c5fd;">${escapeHtml(JSON.stringify(r, null, 2))}</pre>
+        `;
+        document.getElementById('expModal').style.display = 'flex';
+    }
+
     fetchLabState(true);
     fetchPredictions();
+    fetchRampStudy();
     if (!IS_CLOUD_STATIC) {
         setInterval(() => { if (autoRefresh) fetchLabState(false); }, 4000);
     }
