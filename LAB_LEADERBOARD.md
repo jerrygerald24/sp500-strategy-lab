@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 03:49:55
+- **Updated:** 2026-11-28 03:52:13
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 1480
+- **Total Simulations Completed:** 1490
 - **#1 Anomaly-Proof Champion:** Sim #1117 — **Evo-W46.7: #632 [W, k=3, Stale=6m]** (Score `116.713`, Val Ex-Top2 `82.94%` [Raw `114.68%`], Vault Ex-Top2 `50.53%` [Raw `110.42%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -21,9 +21,9 @@
 | 10 | #1257 | Evo-W52.6: #830 [W, k=8, Stale=6m] | `neural_grn` | **97.39** | **126.49%** (187.01%) | **34.84%** (58.24%) | -38.5% | 77.3% |
 | 11 | #1378 | PIT08 Exact-4w-Fri #1117 [Golden-7 WIC LGBM, True 4w-Fri 19d, k=3, Keep1.8x, TSL25%] | `gbdt_ml` | **95.37** | **90.95%** (141.75%) | **13.46%** (55.04%) | -41.3% | 95.5% |
 | 12 | #757 | PIT03 Golden-7 Tri-Ensemble [k=6, 42d Bi-Monthly, Keep2.2x, TSL25%] | `ensemble` | **95.35** | **80.82%** (116.09%) | **19.3%** (77.63%) | -26.6% | 86.4% |
-| 13 | #1095 | PIT05 Penta-Consensus [Mean-0.30*Std, k=4, 21d Monthly, Keep2.2x, TSL25%] | `ensemble` | **90.06** | **58.7%** (101.28%) | **41.16%** (116.02%) | -43.8% | 95.5% |
-| 14 | #1469 | PIT09 Hexa-Consensus Sweet-Spot [Mean-0.30*Std, 0-Lag Mon 31d, k=5, Keep2.2x, TSL25%] | `ensemble` | **89.54** | **48.02%** (80.41%) | **44.57%** (89.65%) | -28.5% | 86.4% |
-| 15 | #1288 | PIT07 Buffered #1117 Diversified [Golden-7 WIC LGBM, Fri, k=6, 21d, Keep2.2x, TSL25%] | `gbdt_ml` | **89.52** | **49.54%** (65.89%) | **39.85%** (92.12%) | -36.8% | 90.9% |
+| 13 | #1482 | Evo-W62.8: #746 [W, k=4, Stale=12m] | `neural_grn` | **90.53** | **47.06%** (92.84%) | **91.47%** (154.71%) | -29.6% | 45.5% |
+| 14 | #1095 | PIT05 Penta-Consensus [Mean-0.30*Std, k=4, 21d Monthly, Keep2.2x, TSL25%] | `ensemble` | **90.06** | **58.7%** (101.28%) | **41.16%** (116.02%) | -43.8% | 95.5% |
+| 15 | #1469 | PIT09 Hexa-Consensus Sweet-Spot [Mean-0.30*Std, 0-Lag Mon 31d, k=5, Keep2.2x, TSL25%] | `ensemble` | **89.54** | **48.02%** (80.41%) | **44.57%** (89.65%) | -28.5% | 86.4% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
