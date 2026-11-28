@@ -36,7 +36,7 @@ def main() -> None:
             try:
                 cnt = copy_fast_logs()
                 last_art_ts = now
-                if now - last_pred_ts >= PREDICTION_SYNC_SECONDS and cnt > last_exp_count:
+                if now - last_pred_ts >= PREDICTION_SYNC_SECONDS and cnt != last_exp_count:
                     export_model_predictions()
                     last_pred_ts = now
                     last_exp_count = cnt
