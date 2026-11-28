@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent
 REPO = "sp500-strategy-lab"
 
 # Files/directories to exclude from GitHub sync
-EXCLUDED_DIRS = {".venv", "__pycache__", "data", ".git"}
+EXCLUDED_DIRS = {".venv", "__pycache__", "data", ".git", "wic-model"}
 EXCLUDED_FILES = {".env", "portfolio.db", "monday_agent.log"}
 ALLOWED_EXTENSIONS = {".py", ".html", ".md", ".txt", ".json", ".yml", ".yaml", ".css", ".js"}
 
