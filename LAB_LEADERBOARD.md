@@ -1,7 +1,7 @@
 # Autonomous 1,000-Simulation Strategy & ML Leaderboard
 
-- **Updated:** 2026-11-28 00:31:12
-- **Total Simulations Completed:** 900
+- **Updated:** 2026-11-28 00:32:16
+- **Total Simulations Completed:** 910
 - **Current #1 Glowing Lightbulb:** Sim #844 — **Sci05: Router [VIX<28.5 & B200>37%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%)** (Score `229.501`, Val 2017–22 `451.35%`, Vault 2023–26 `63.17%`, 5-Yr Win Rate `100.0%`)
 
 | Rank | Sim # | Strategy / ML Model | Family | Score | Val 17–22 ROI | Vault 23–26 ROI | Worst OOS DD | 5-Yr Win % |
