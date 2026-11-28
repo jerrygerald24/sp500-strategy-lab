@@ -2,12 +2,12 @@ import base64
 import hashlib
 import os
 from pathlib import Path
+
 import requests
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO = "sp500-strategy-lab"
 
-# Exclude raw 97MB CSV/PKL in data/ and external wic-model clone, while INCLUDING results/!
 EXCLUDED_DIRS = {".venv", "__pycache__", "data", ".git", "wic-model"}
 EXCLUDED_FILES = {".env", "portfolio.db", "monday_agent.log"}
 ALLOWED_EXTENSIONS = {".py", ".html", ".md", ".txt", ".json", ".jsonl", ".csv", ".yml", ".yaml", ".css", ".js"}
@@ -41,11 +41,24 @@ def get_tracked_files() -> list[Path]:
             continue
         if path.suffix.lower() not in ALLOWED_EXTENSIONS:
             continue
-        # Skip any unexpected >25MB file so REST API stays fast & reliable
-        if path.stat().st_size > 25 * 1024 * 1024:
+        if path.stat().st_size > 45 * 1024 * 1024:
             continue
         files.append(path)
     return files
+
+
+def _fetch_dir_shas(api_base: str, dir_rel: str, headers: dict, cache: dict[str, dict[str, str]]) -> dict[str, str]:
+    if dir_rel in cache:
+        return cache[dir_rel]
+    url = f"{api_base}/contents/{dir_rel}" if dir_rel else f"{api_base}/contents"
+    r = requests.get(url, headers=headers, timeout=25)
+    mapping: dict[str, str] = {}
+    if r.status_code == 200 and isinstance(r.json(), list):
+        for item in r.json():
+            if item.get("type") == "file" and "path" in item and "sha" in item:
+                mapping[item["path"]] = item["sha"]
+    cache[dir_rel] = mapping
+    return mapping
 
 
 def push_all(only_paths: list[Path] | None = None) -> None:
@@ -60,22 +73,30 @@ def push_all(only_paths: list[Path] | None = None) -> None:
         "Accept": "application/vnd.github.v3+json",
         "User-Agent": "SP500-Lab-Push",
     }
+    api_base = f"https://api.github.com/repos/{username}/{REPO}"
+    dir_cache: dict[str, dict[str, str]] = {}
 
     targets = only_paths if only_paths is not None else get_tracked_files()
+    pushed_count = 0
+
     for fpath in targets:
         if not fpath.exists():
             continue
         rel_path = fpath.relative_to(BASE_DIR).as_posix()
+        parent_rel = fpath.parent.relative_to(BASE_DIR).as_posix()
+        if parent_rel == ".":
+            parent_rel = ""
+
         raw_bytes = fpath.read_bytes()
         local_sha = git_blob_sha(raw_bytes)
 
-        url = f"https://api.github.com/repos/{username}/{REPO}/contents/{rel_path}"
-        r_get = requests.get(url, headers=headers, timeout=20)
-        remote_sha = r_get.json().get("sha") if r_get.status_code == 200 else None
+        dir_shas = _fetch_dir_shas(api_base, parent_rel, headers, dir_cache)
+        remote_sha = dir_shas.get(rel_path)
 
         if remote_sha == local_sha:
             continue
 
+        url = f"{api_base}/contents/{rel_path}"
         payload = {
             "message": f"Sync {rel_path}",
             "content": base64.b64encode(raw_bytes).decode("utf-8"),
@@ -83,14 +104,19 @@ def push_all(only_paths: list[Path] | None = None) -> None:
         if remote_sha:
             payload["sha"] = remote_sha
 
-        r_put = requests.put(url, headers=headers, json=payload, timeout=30)
+        r_put = requests.put(url, headers=headers, json=payload, timeout=90)
         if r_put.status_code == 409:
-            # Refresh SHA once on 409 conflict
-            r_get2 = requests.get(url, headers=headers, timeout=20)
-            if r_get2.status_code == 200 and r_get2.json().get("sha"):
-                payload["sha"] = r_get2.json()["sha"]
-                r_put = requests.put(url, headers=headers, json=payload, timeout=30)
-        print(f"Pushed {rel_path}: {r_put.status_code}")
+            dir_cache.pop(parent_rel, None)
+            fresh_sha = _fetch_dir_shas(api_base, parent_rel, headers, dir_cache).get(rel_path)
+            if fresh_sha:
+                payload["sha"] = fresh_sha
+                r_put = requests.put(url, headers=headers, json=payload, timeout=90)
+
+        print(f"Pushed {rel_path} ({len(raw_bytes) // 1024} KB): {r_put.status_code}")
+        pushed_count += 1
+
+    if pushed_count == 0:
+        print("All tracked files are already 100% synced on GitHub!")
 
 
 if __name__ == "__main__":
