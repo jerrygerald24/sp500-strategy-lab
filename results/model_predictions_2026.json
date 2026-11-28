@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-28 05:28:43",
+  "generated_at": "2026-11-28 05:37:09",
   "universe": "Point-in-Time Clean S&P 500 (304 verified constituents, $12 buy floor, pre-inclusion masked)",
   "market_data_through": "2026-11-13",
   "current_regime": "PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)",
-  "total_simulations_evaluated": 1938,
+  "total_simulations_evaluated": 1976,
   "models": [
     {
       "sim_id": 1766,
