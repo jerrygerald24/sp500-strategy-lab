@@ -555,6 +555,9 @@ def execute_spec(
 
     res = evaluate_picker(
         data, picker, cadence=cadence, weekday=weekday,
+        rebalance_days=int(p.get("rebalance_days", 0)),
+        leverage=float(p.get("leverage", 1.0)),
+        cost_bps=float(p.get("cost_bps", 8.0)),
         tsl_pct=tsl_pct, tsl_reinvest=tsl_reinvest,
         stale_months=stale_months, stale_bracket_pct=stale_bracket,
         exclude_tickers=excl, never_sell_tickers=ns,
@@ -582,8 +585,10 @@ def evolve_next_wave(wave_num: int, history: list[dict], cached_ids: list[int]) 
         cp.pop("learned_var_weights_pct", None)
         if cp.get("mode") in ("equal_weight", "equal_sleeve"):
             cp = {"mode": "wic_factor", "weights": {"6": 0.45, "12": 0.35, "11": 0.20}}
-        cp["top_n"] = rng.choice([5, 6, 8, 10, 12, 15])
-        cp["cadence"] = rng.choice(["weekly", "weekly", "weekly", "monthly", "daily"])
+        cp["top_n"] = rng.choice([2, 3, 4, 5, 8, 10])
+        cp["rebalance_days"] = rng.choice([0, 21, 42, 63, 126])
+        cp["leverage"] = rng.choice([1.0, 1.0, 1.0, 1.25])
+        cp["cadence"] = rng.choice(["weekly", "weekly", "monthly", "daily"])
         cp["weekday"] = rng.choice([0, 1, 2, 3, 4])
         cp["selection_model"] = rng.choice(["all", "all", "low_vol_50", "keep_0.80"])
         cp["stale_months"] = rng.choice([0, 6, 9, 12, 18])
@@ -619,6 +624,7 @@ def evolve_next_wave(wave_num: int, history: list[dict], cached_ids: list[int]) 
                 "n_estimators": rng.choice([110, 160, 210]), "max_depth": rng.choice([3, 4, 5]),
                 "learning_rate": rng.choice([0.03, 0.045]), "shrinkage_prior": round(rng.uniform(0.0, 0.35), 2),
                 "top_n": k, "selection_model": rng.choice(["all", "all", "low_vol_50"]),
+                "rebalance_days": rng.choice([0, 21, 63, 126]),
                 "cadence": rng.choice(["weekly", "weekly", "monthly"]), "weekday": rng.choice([0, 2, 4]),
                 "stale_months": sm, "stale_bracket_pct": sb, "seed": wave_num * 300 + i,
             },
@@ -638,7 +644,8 @@ def evolve_next_wave(wave_num: int, history: list[dict], cached_ids: list[int]) 
                 "mode": "neural_grn", "target_mode": tm, "d_model": dm,
                 "dropout": round(rng.uniform(0.12, 0.30), 2), "epochs": rng.choice([10, 14]),
                 "lr": 3e-3, "weight_decay": 1.5e-3, "shrinkage_prior": round(rng.uniform(0.0, 0.35), 2),
-                "top_n": k, "stale_months": sm, "stale_bracket_pct": rng.choice([0.0, 18.0]),
+                "top_n": k, "rebalance_days": rng.choice([0, 21, 63, 126]),
+                "stale_months": sm, "stale_bracket_pct": rng.choice([0.0, 18.0]),
                 "seed": wave_num * 500 + i,
             },
             "rationale": "Clean PIT S&P 500 PyTorch Variable-Selection GRN.",
@@ -673,10 +680,10 @@ def evolve_next_wave(wave_num: int, history: list[dict], cached_ids: list[int]) 
             "rationale": "Multi-model rank average ensemble.",
         })
 
-    # 2 Negative-control / Boundary Mistakes per wave so we keep mapping what NOT to do!
+    # 2 High-Risk Negative-control / Capital-Destroying Probes per wave!
     bad_modes = [
-        (f"💀 Boundary Test W{wave_num}: Tight TSL-{rng.choice([4,6,9])}% + Premature {rng.choice([1,2])}m Sell", {"mode": "single_feature", "feat_idx": rng.choice([1, 6]), "sign": 1.0, "top_n": rng.choice([2, 3]), "tsl_pct": float(rng.choice([4, 6, 9])), "stale_months": rng.choice([1, 2]), "stale_bracket_pct": 0.0}),
-        (f"💀 Boundary Test W{wave_num}: High-Vol Wild-20% Chaser (k={rng.choice([1, 2])})", {"mode": "single_feature", "feat_idx": rng.choice([0, 1, 3]), "sign": rng.choice([-1.0, 1.0]), "top_n": rng.choice([1, 2]), "selection_model": "high_vol_20"}),
+        (f"💀 Capital Destroyer W{wave_num}: Active Weekly Wild-20% Chaser (k={rng.choice([1,2,3])}, {rng.choice([1.0,1.5])}x)", {"mode": "single_feature", "feat_idx": rng.choice([0, 1, 3]), "sign": rng.choice([-1.0, 1.0]), "top_n": rng.choice([1, 2, 3]), "selection_model": "high_vol_20", "rebalance_days": 5, "leverage": rng.choice([1.0, 1.5])}),
+        (f"💀 Capital Destroyer W{wave_num}: Active Falling-Knife Rebalancer (k={rng.choice([2,3])}, TSL-{rng.choice([6,10])}%)", {"mode": "single_feature", "feat_idx": rng.choice([3, 11]), "sign": -1.0, "top_n": rng.choice([2, 3]), "max_dist_sma200": -0.20, "rebalance_days": rng.choice([5, 21]), "tsl_pct": float(rng.choice([6, 10]))}),
     ]
     for b_title, b_p in bad_modes:
         specs.append({"name": b_title, "family": "anti_pattern", "params": b_p, "rationale": "Negative-control probe mapping destructive trading & exit behaviors."})
@@ -727,8 +734,27 @@ def update_champions_and_markdown(data: MarketLabData, history: list[dict], scor
             })
 
     if data.bench_full_curve.get("equity"):
-        series.append({"label": "PIT S&P 500 Equal-Weight Benchmark", "values": data.bench_full_curve["equity"], "is_benchmark": True, "is_cash": False})
-        series.append({"label": "Cash Contributed ($482/wk)", "values": data.bench_full_curve["contributed"], "is_benchmark": False, "is_cash": True})
+        series.append({"label": "PIT S&P 500 Equal-Weight Benchmark", "values": data.bench_full_curve["equity"], "is_benchmark": True, "is_cash": False, "is_loser": False})
+        series.append({"label": "Cash Contributed ($482/wk — Below = Net Loss!)", "values": data.bench_full_curve["contributed"], "is_benchmark": False, "is_cash": True, "is_loser": False})
+
+    # ALSO plot the Bottom 2 Money-Losing Disasters in Red so you visually see strategies losing money below Cash Contributed!
+    for e in worst5[:2]:
+        curve = e.get("_curve")
+        if not curve and "spec_obj" in e:
+            try:
+                re_eval = execute_spec(data, e["spec_obj"], score_cache, custom_factories, e["sim_id"], collect_curve=True)
+                curve = re_eval.get("curve")
+                e["_curve"] = curve
+            except Exception:
+                curve = None
+        if curve and curve.get("equity"):
+            series.append({
+                "label": f"💀 LOSER #{e['sim_id']} {e['name']} ({e['full_roi_pct']}%)",
+                "values": curve["equity"],
+                "is_benchmark": False,
+                "is_cash": False,
+                "is_loser": True,
+            })
 
     CHAMP_PATH.write_text(json.dumps({"dates": dates, "series": series}), encoding="utf-8")
 
