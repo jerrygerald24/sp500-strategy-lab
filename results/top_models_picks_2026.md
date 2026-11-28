@@ -1,9 +1,13 @@
 # Anomaly-Proof Clean S&P 500 Model Predictions & 2026 Stock Picks
 
-- **Generated:** 2026-11-28 02:22:39
+- **Generated:** 2026-11-28 02:31:15
 - **Universe:** `304` Verified Point-in-Time S&P 500 Constituents (`$12` floor; pre-inclusion microcaps & ETFs/ADRs/SPACs purged)
 - **Data Through:** `2026-11-13` | **Regime:** PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)
-- **Simulations Audited:** 1080
+- **Simulations Audited:** 1122
+
+## Sim #1117: Evo-W46.7: #632 [W, k=3, Stale=6m] (`gbdt_ml`)
+- **Score:** `116.713` | **Full 26-Yr ROI:** `27859.37%` | **Val Ex-Top2:** `82.94%` (Raw `114.68%`) | **Vault 23–26 Ex-Top2:** `50.53%` (Raw `110.42%`) | **5-Yr Win Rate:** `95.5%`
+- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, MTD, PAYC` (Rebalance: `21d`, Cash Shield: `0.0%`)
 
 ## Sim #632: Evo-W26.3: #565 [W, k=3, Stale=6m] (`gbdt_ml`)
 - **Score:** `109.059` | **Full 26-Yr ROI:** `307505.56%` | **Val Ex-Top2:** `37.4%` (Raw `113.16%`) | **Vault 23–26 Ex-Top2:** `57.37%` (Raw `161.85%`) | **5-Yr Win Rate:** `95.5%`
@@ -16,10 +20,6 @@
 ## Sim #757: PIT03 Golden-7 Tri-Ensemble [k=6, 42d Bi-Monthly, Keep2.2x, TSL25%] (`ensemble`)
 - **Score:** `95.353` | **Full 26-Yr ROI:** `12281.21%` | **Val Ex-Top2:** `80.82%` (Raw `116.09%`) | **Vault 23–26 Ex-Top2:** `19.3%` (Raw `77.63%`) | **5-Yr Win Rate:** `86.4%`
 - **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, PAYC, EA, MTD, ACN, PM` (Rebalance: `42d`, Cash Shield: `0.0%`)
-
-## Sim #755: PIT03 Golden-7 Tri-Ensemble [k=4, 21d Monthly, Keep2.2x, TSL25%] (`ensemble`)
-- **Score:** `84.717` | **Full 26-Yr ROI:** `10765.25%` | **Val Ex-Top2:** `20.08%` (Raw `55.2%`) | **Vault 23–26 Ex-Top2:** `38.08%` (Raw `69.15%`) | **5-Yr Win Rate:** `95.5%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, EA, MTD, PAYC` (Rebalance: `21d`, Cash Shield: `0.0%`)
 
 ## Sim #25: Calm-50% 12-1 Momentum Top-8 (`heuristic`)
 - **Score:** `50.023` | **Full 26-Yr ROI:** `323.27%` | **Val Ex-Top2:** `21.26%` (Raw `27.42%`) | **Vault 23–26 Ex-Top2:** `27.5%` (Raw `38.58%`) | **5-Yr Win Rate:** `95.5%`
