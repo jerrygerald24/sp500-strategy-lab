@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-28 03:47:15",
+  "generated_at": "2026-11-28 03:55:40",
   "universe": "Point-in-Time Clean S&P 500 (304 verified constituents, $12 buy floor, pre-inclusion masked)",
   "market_data_through": "2026-11-13",
   "current_regime": "PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)",
-  "total_simulations_evaluated": 1466,
+  "total_simulations_evaluated": 1506,
   "models": [
     {
       "sim_id": 1117,
@@ -158,6 +158,122 @@
             0.0907,
             0.0373
           ]
+        }
+      ]
+    },
+    {
+      "sim_id": 1468,
+      "name": "PIT09 Hexa-Consensus Sweet-Spot [Mean-0.30*Std, 0-Lag Mon 42d, k=5, Keep2.2x, TSL25%]",
+      "family": "ensemble",
+      "filament_score": 110.105,
+      "full_26yr_roi_pct": 6418.19,
+      "val_2017_22_ex_top2_roi_pct": 51.71,
+      "val_2017_22_raw_roi_pct": 84.27,
+      "vault_2023_26_ex_top2_roi_pct": 59.11,
+      "vault_2023_26_raw_roi_pct": 140.61,
+      "win_rate_5yr_pct": 100.0,
+      "top1_profit_share_pct": 32.85,
+      "params": {
+        "mode": "custom_callable",
+        "variant": "consensus",
+        "disagree_pen": 0.3,
+        "top_n": 5,
+        "rebalance_days": 42,
+        "weekday": 4,
+        "keep_mult": 2.2,
+        "tsl_pct": 25.0,
+        "tsl_reinvest": true,
+        "never_sell_tickers": "",
+        "exclude_tickers": ""
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "EA",
+            "PAYC",
+            "VLO",
+            "HPE",
+            "CNC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "HPE",
+            "EA",
+            "CNC",
+            "INTC",
+            "ANET"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "HPE",
+            "EA",
+            "CNC",
+            "ANET",
+            "INTC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "HPE",
+            "EA",
+            "ANET",
+            "WBD",
+            "VLO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "WBD",
+            "VLO",
+            "EA",
+            "CNC",
+            "PAYC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "WBD",
+            "CNC",
+            "PAYC",
+            "EA",
+            "VLO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "WBD",
+            "EA",
+            "CNC",
+            "PAYC",
+            "HPE"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "WBD",
+            "PAYC",
+            "EA",
+            "CNC",
+            "ZBRA"
+          ],
+          "cash_reserve_pct": 0.0
         }
       ]
     },
@@ -455,105 +571,6 @@
             0.0692,
             0.0359
           ]
-        }
-      ]
-    },
-    {
-      "sim_id": 1277,
-      "name": "PIT07 Hexa-Consensus [6 WIC Champs, Mean-0.30*Std, Fri, k=3, 21d, Keep2.0x, TSL25%]",
-      "family": "ensemble",
-      "filament_score": 102.346,
-      "full_26yr_roi_pct": 7740.31,
-      "val_2017_22_ex_top2_roi_pct": 49.95,
-      "val_2017_22_raw_roi_pct": 104.08,
-      "vault_2023_26_ex_top2_roi_pct": 80.29,
-      "vault_2023_26_raw_roi_pct": 161.36,
-      "win_rate_5yr_pct": 100.0,
-      "top1_profit_share_pct": 22.29,
-      "params": {
-        "mode": "custom_callable",
-        "variant": "hexa_consensus",
-        "disagree_pen": 0.3,
-        "top_n": 3,
-        "rebalance_days": 21,
-        "weekday": 4,
-        "keep_mult": 2.0,
-        "tsl_pct": 25.0,
-        "tsl_reinvest": true,
-        "exclude_tickers": ""
-      },
-      "recent_weekly_predictions": [
-        {
-          "date": "2026-09-21",
-          "tickers": [
-            "EA",
-            "PAYC",
-            "VLO"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "EA",
-            "HPE",
-            "INTC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "HPE",
-            "EA",
-            "WBD"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "HPE",
-            "WBD",
-            "EA"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "WBD",
-            "EA",
-            "VLO"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "WBD",
-            "EA",
-            "CNC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "WBD",
-            "EA",
-            "CNC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "WBD",
-            "EA",
-            "PAYC"
-          ],
-          "cash_reserve_pct": 0.0
         }
       ]
     },
