@@ -8,7 +8,7 @@ import requests
 BASE_DIR = Path(__file__).resolve().parent
 REPO = "sp500-strategy-lab"
 
-EXCLUDED_DIRS = {".venv", "__pycache__", "data", ".git", "wic-model"}
+EXCLUDED_DIRS = {".venv", "__pycache__", "data", ".git", "wic-model", "dist_cloud"}
 EXCLUDED_FILES = {".env", "portfolio.db", "monday_agent.log"}
 ALLOWED_EXTENSIONS = {".py", ".html", ".md", ".txt", ".json", ".jsonl", ".csv", ".yml", ".yaml", ".css", ".js"}
 
