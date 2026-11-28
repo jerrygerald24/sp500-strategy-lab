@@ -1,6 +1,6 @@
 # 6-Hour Autonomous Edison S&P 500 Strategy & ML Lab — Final Synthesis Report
 
-- **Total Simulations Executed:** `2,773+` (`1,827+` Clean Point-in-Time S&P 500 Simulations + `946` Archived Run-1 Diagnostic Simulations)
+- **Total Simulations Executed:** `3,091` (`2,145` Clean Point-in-Time S&P 500 Simulations + `946` Archived Run-1 Diagnostic Simulations)
 - **Clean PIT Universe:** `304` Verified Point-in-Time S&P 500 Constituents (`2000-01-03` to `2026-11-13`, `$12` minimum buy floor, pre-inclusion microcap histories masked to `NaN`, non-S&P ETFs/ADRs/SPACs purged, and **Leave-Top-2-Out (`Ex-Top-2`) ROI** scoring per era)
 - **Causal Embargo:** All ML/PyTorch models trained strictly on `<= 2016-09-30`; Scientist selection used pre-2023 `discovery_score` only; `Vault_2023_26` (`2023–2026`) remained 100% unseen out-of-sample.
 
