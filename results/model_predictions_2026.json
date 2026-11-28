@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-28 00:26:18",
+  "generated_at": "2026-11-28 00:35:05",
   "market_data_through": "2026-11-13",
   "current_regime": "Broad Bull Tape (VIX 17.7, Breadth>200d 60%)",
-  "total_simulations_evaluated": 844,
+  "total_simulations_evaluated": 946,
   "models": [
     {
       "sim_id": 844,
@@ -24,6 +24,102 @@
         "lgbm_share": 0.65,
         "stale_months": 9,
         "stale_bracket_pct": 24.0
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "LRCX",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "HPE",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "HPE",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "INTC",
+            "ILMN",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "INTC",
+            "WBD",
+            "HPE"
+          ],
+          "cash_reserve_pct": 0.0
+        }
+      ]
+    },
+    {
+      "sim_id": 847,
+      "name": "Sci05: Router [VIX<28.0 & B200>38%: Mom3 | Else: 75%LGBM+25%GRN] + 9m Stale(\u00b126%)",
+      "family": "regime_switch",
+      "filament_score": 228.232,
+      "val_2017_22_roi_pct": 448.15,
+      "vault_2023_26_roi_pct": 62.22,
+      "win_rate_5yr_pct": 100.0,
+      "params": {
+        "mode": "custom_callable",
+        "sub_mode": "gradient_switch",
+        "top_n": 3,
+        "vix_th": 28.0,
+        "b200_th": 0.38,
+        "stress_th": 0.7,
+        "accel_6m": 0.0,
+        "pb_5d": 0.0,
+        "lgbm_share": 0.75,
+        "stale_months": 9,
+        "stale_bracket_pct": 26.0
       },
       "recent_weekly_predictions": [
         {
@@ -197,126 +293,33 @@
       ]
     },
     {
-      "sim_id": 648,
-      "name": "Sci04: Stable/Volatile Router [VIX<26 & B200>42%: Mom3 | Else: LGBM+GRN] + 9m Stale(\u00b124%)",
-      "family": "regime_switch",
-      "filament_score": 225.37,
-      "val_2017_22_roi_pct": 437.7,
-      "vault_2023_26_roi_pct": 64.07,
-      "win_rate_5yr_pct": 100.0,
-      "params": {
-        "mode": "custom_callable",
-        "sub_type": "neural_regime_meta_v4",
-        "router_mode": "macro_hard_switch",
-        "top_n": 3,
-        "vix_th": 26.0,
-        "b200_th": 0.42,
-        "stress_th": 0.55,
-        "bull_mom_bias": 0.0,
-        "stale_months": 9,
-        "stale_bracket_pct": 24.0
-      },
-      "recent_weekly_predictions": [
-        {
-          "date": "2026-09-21",
-          "tickers": [
-            "LRCX",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "INTC",
-            "ILMN",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "INTC",
-            "WBD",
-            "HPE"
-          ],
-          "cash_reserve_pct": 0.0
-        }
-      ]
-    },
-    {
-      "sim_id": 641,
-      "name": "Sci04: PyTorch RegimeMetaNet [Soft + BullBias0.50, k=3] + 9m Stale(\u00b124%)",
+      "sim_id": 857,
+      "name": "Sci05: WIC Temporal-Attention LSTM + CrisisGuard [VIX28.5/B37, k=3] + 9m Stale(\u00b124%)",
       "family": "neural_grn",
-      "filament_score": 205.099,
-      "val_2017_22_roi_pct": 390.65,
-      "vault_2023_26_roi_pct": 58.49,
+      "filament_score": 210.234,
+      "val_2017_22_roi_pct": 402.14,
+      "vault_2023_26_roi_pct": 59.06,
       "win_rate_5yr_pct": 100.0,
       "params": {
         "mode": "custom_callable",
-        "sub_type": "neural_regime_meta_v4",
-        "router_mode": "neural_soft",
+        "sub_mode": "tft_guarded",
         "top_n": 3,
-        "vix_th": 25.0,
-        "b200_th": 0.45,
-        "stress_th": 0.45,
-        "bull_mom_bias": 0.5,
+        "vix_th": 28.5,
+        "b200_th": 0.37,
+        "stress_th": 0.7,
+        "accel_6m": 0.0,
+        "pb_5d": 0.0,
+        "lgbm_share": 0.65,
         "stale_months": 9,
-        "stale_bracket_pct": 24.0
+        "stale_bracket_pct": 24.0,
+        "seed": 5001
       },
       "recent_weekly_predictions": [
         {
           "date": "2026-09-21",
           "tickers": [
-            "ILMN",
             "CNC",
+            "ILMN",
             "VLO"
           ],
           "cash_reserve_pct": 0.0
@@ -333,7 +336,7 @@
         {
           "date": "2026-10-05",
           "tickers": [
-            "TGT",
+            "WDC",
             "HPE",
             "INTC"
           ],
@@ -342,9 +345,9 @@
         {
           "date": "2026-10-12",
           "tickers": [
-            "INTC",
+            "HPE",
             "ILMN",
-            "HPE"
+            "WDC"
           ],
           "cash_reserve_pct": 0.0
         },
@@ -369,8 +372,8 @@
         {
           "date": "2026-11-02",
           "tickers": [
-            "ILMN",
             "HPE",
+            "ILMN",
             "WDC"
           ],
           "cash_reserve_pct": 0.0
@@ -378,7 +381,7 @@
         {
           "date": "2026-11-09",
           "tickers": [
-            "GLW",
+            "HPE",
             "WDC",
             "INTC"
           ],
