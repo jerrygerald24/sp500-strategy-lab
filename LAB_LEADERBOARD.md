@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:53:18
+- **Updated:** 2026-11-28 01:53:53
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 840
+- **Total Simulations Completed:** 850
 - **#1 Anomaly-Proof Champion:** Sim #632 — **Evo-W26.3: #565 [W, k=3, Stale=6m]** (Score `109.059`, Val Ex-Top2 `37.4%` [Raw `113.16%`], Vault Ex-Top2 `57.37%` [Raw `161.85%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -32,5 +32,5 @@
 | #653 | 💀 Capital Destroyer W26: Active Weekly Wild-20% Chaser (k=2, 1.0x) | **-145.78** | -100.0% (-22.72%) | -77.14% (-52.98%) | -76.7% | 9.1% |
 | #678 | 💀 Capital Destroyer W27: Active Weekly Wild-20% Chaser (k=1, 1.0x) | **-127.75** | -74.38% (-40.68%) | -68.69% (-8.21%) | -88.4% | 22.7% |
 | #358 | 💀 Capital Destroyer W14: Active Weekly Wild-20% Chaser (k=3, 1.5x) | **-120.75** | -74.67% (-37.68%) | -89.02% (-17.36%) | -63.5% | 0.0% |
+| #848 | 💀 Capital Destroyer W34: Active Weekly Wild-20% Chaser (k=1, 1.0x) | **-120.75** | -74.67% (-37.68%) | -89.02% (-17.36%) | -63.5% | 0.0% |
 | #231 | 💀 Leveraged 1.6x Weekly Wild-20% FOMO Chaser (k=2) | **-119.51** | -100.0% (32.4%) | -76.67% (-54.39%) | -69.3% | 27.3% |
-| #728 | 💀 Capital Destroyer W29: Active Weekly Wild-20% Chaser (k=3, 1.0x) | **-112.81** | -81.0% (-33.99%) | -81.35% (-29.03%) | -52.6% | 13.6% |
