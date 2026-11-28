@@ -7,14 +7,13 @@ import requests
 BASE_DIR = Path(__file__).resolve().parent
 REPO = "sp500-strategy-lab"
 
-# Files/directories to exclude from GitHub sync
+# Exclude raw 97MB CSV/PKL in data/ and external wic-model clone, while INCLUDING results/!
 EXCLUDED_DIRS = {".venv", "__pycache__", "data", ".git", "wic-model"}
 EXCLUDED_FILES = {".env", "portfolio.db", "monday_agent.log"}
-ALLOWED_EXTENSIONS = {".py", ".html", ".md", ".txt", ".json", ".yml", ".yaml", ".css", ".js"}
+ALLOWED_EXTENSIONS = {".py", ".html", ".md", ".txt", ".json", ".jsonl", ".csv", ".yml", ".yaml", ".css", ".js"}
 
 
 def load_env(env_path: Path) -> None:
-    """Load key=value pairs from .env into os.environ if not already set."""
     if not env_path.exists():
         return
     for line in env_path.read_text(encoding="utf-8").splitlines():
@@ -26,13 +25,11 @@ def load_env(env_path: Path) -> None:
 
 
 def git_blob_sha(data: bytes) -> str:
-    """Compute the Git blob SHA-1 for comparison with GitHub's file SHA."""
     header = f"blob {len(data)}\0".encode("utf-8")
     return hashlib.sha1(header + data).hexdigest()
 
 
 def get_tracked_files() -> list[Path]:
-    """Return all project files eligible to be pushed to GitHub."""
     files = []
     for path in sorted(BASE_DIR.rglob("*")):
         if not path.is_file():
@@ -43,6 +40,9 @@ def get_tracked_files() -> list[Path]:
         if path.name in EXCLUDED_FILES:
             continue
         if path.suffix.lower() not in ALLOWED_EXTENSIONS:
+            continue
+        # Skip any unexpected >25MB file so REST API stays fast & reliable
+        if path.stat().st_size > 25 * 1024 * 1024:
             continue
         files.append(path)
     return files
@@ -61,21 +61,6 @@ def push_all(only_paths: list[Path] | None = None) -> None:
         "User-Agent": "SP500-Lab-Push",
     }
 
-    r_check = requests.get(f"https://api.github.com/repos/{username}/{REPO}", headers=headers, timeout=15)
-    if r_check.status_code == 404:
-        r_create = requests.post(
-            "https://api.github.com/user/repos",
-            headers=headers,
-            json={
-                "name": REPO,
-                "description": "S&P 500 Strategy Lab & ML Dip-Buying Backtester",
-                "private": False,
-                "auto_init": True,
-            },
-            timeout=15,
-        )
-        print(f"Created repo {REPO}: {r_create.status_code}")
-
     targets = only_paths if only_paths is not None else get_tracked_files()
     for fpath in targets:
         if not fpath.exists():
@@ -85,20 +70,26 @@ def push_all(only_paths: list[Path] | None = None) -> None:
         local_sha = git_blob_sha(raw_bytes)
 
         url = f"https://api.github.com/repos/{username}/{REPO}/contents/{rel_path}"
-        r_get = requests.get(url, headers=headers, timeout=15)
+        r_get = requests.get(url, headers=headers, timeout=20)
         remote_sha = r_get.json().get("sha") if r_get.status_code == 200 else None
 
         if remote_sha == local_sha:
             continue
 
         payload = {
-            "message": f"Update {rel_path}",
+            "message": f"Sync {rel_path}",
             "content": base64.b64encode(raw_bytes).decode("utf-8"),
         }
         if remote_sha:
             payload["sha"] = remote_sha
 
-        r_put = requests.put(url, headers=headers, json=payload, timeout=15)
+        r_put = requests.put(url, headers=headers, json=payload, timeout=30)
+        if r_put.status_code == 409:
+            # Refresh SHA once on 409 conflict
+            r_get2 = requests.get(url, headers=headers, timeout=20)
+            if r_get2.status_code == 200 and r_get2.json().get("sha"):
+                payload["sha"] = r_get2.json()["sha"]
+                r_put = requests.put(url, headers=headers, json=payload, timeout=30)
         print(f"Pushed {rel_path}: {r_put.status_code}")
 
 
