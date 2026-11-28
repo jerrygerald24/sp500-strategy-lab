@@ -1,5 +1,7 @@
 # S&P 500 Strategy Lab — Architecture & Roadmap
 
+> **⚠️ HISTORICAL PHASE-1 DOC (Nov 15, 2026):** This file documents the initial prototype. For the **complete 3,271-simulation architecture (Phases 1–3), Walk-Forward 7-Model Ensemble, `$50 → $500` Real-World Ramp, and Live Monday `$500` Playbook**, read **[README.md](./README.md)**, **[AGENTS.md](./AGENTS.md)**, and **[MONDAY_500_LIVE_PLAN.md](./MONDAY_500_LIVE_PLAN.md)**.
+
 ## 1. Core Philosophy
 **Heuristic Discovery → Visual Comparison → ML Fine-Tuning**
 - Keep all heavy data processing, matrix math, and strategy simulation in **Python** (FastAPI + Pandas/NumPy).
