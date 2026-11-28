@@ -1,608 +1,385 @@
 {
-  "generated_at": "2026-11-28 00:35:05",
+  "generated_at": "2026-11-28 01:28:13",
+  "universe": "Point-in-Time Clean S&P 500 (304 verified constituents, $12 buy floor, pre-inclusion masked)",
   "market_data_through": "2026-11-13",
-  "current_regime": "Broad Bull Tape (VIX 17.7, Breadth>200d 60%)",
-  "total_simulations_evaluated": 946,
+  "current_regime": "PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)",
+  "total_simulations_evaluated": 497,
   "models": [
     {
-      "sim_id": 844,
-      "name": "Sci05: Router [VIX<28.5 & B200>37%: Mom3 | Else: LGBM+GRN] + 9m Stale(\u00b124%)",
-      "family": "regime_switch",
-      "filament_score": 229.501,
-      "val_2017_22_roi_pct": 451.35,
-      "vault_2023_26_roi_pct": 63.17,
-      "win_rate_5yr_pct": 100.0,
-      "params": {
-        "mode": "custom_callable",
-        "sub_mode": "gradient_switch",
-        "top_n": 3,
-        "vix_th": 28.5,
-        "b200_th": 0.37,
-        "stress_th": 0.75,
-        "accel_6m": 0.0,
-        "pb_5d": 0.0,
-        "lgbm_share": 0.65,
-        "stale_months": 9,
-        "stale_bracket_pct": 24.0
-      },
-      "recent_weekly_predictions": [
-        {
-          "date": "2026-09-21",
-          "tickers": [
-            "LRCX",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "INTC",
-            "ILMN",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "INTC",
-            "WBD",
-            "HPE"
-          ],
-          "cash_reserve_pct": 0.0
-        }
-      ]
-    },
-    {
-      "sim_id": 847,
-      "name": "Sci05: Router [VIX<28.0 & B200>38%: Mom3 | Else: 75%LGBM+25%GRN] + 9m Stale(\u00b126%)",
-      "family": "regime_switch",
-      "filament_score": 228.232,
-      "val_2017_22_roi_pct": 448.15,
-      "vault_2023_26_roi_pct": 62.22,
-      "win_rate_5yr_pct": 100.0,
-      "params": {
-        "mode": "custom_callable",
-        "sub_mode": "gradient_switch",
-        "top_n": 3,
-        "vix_th": 28.0,
-        "b200_th": 0.38,
-        "stress_th": 0.7,
-        "accel_6m": 0.0,
-        "pb_5d": 0.0,
-        "lgbm_share": 0.75,
-        "stale_months": 9,
-        "stale_bracket_pct": 26.0
-      },
-      "recent_weekly_predictions": [
-        {
-          "date": "2026-09-21",
-          "tickers": [
-            "LRCX",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "INTC",
-            "ILMN",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "INTC",
-            "WBD",
-            "HPE"
-          ],
-          "cash_reserve_pct": 0.0
-        }
-      ]
-    },
-    {
-      "sim_id": 843,
-      "name": "Sci05: Router [VIX<27.5 & B200>39%: Mom3 | Else: LGBM+GRN] + 9m Stale(\u00b124%)",
-      "family": "regime_switch",
-      "filament_score": 228.21,
-      "val_2017_22_roi_pct": 447.16,
-      "vault_2023_26_roi_pct": 63.56,
-      "win_rate_5yr_pct": 100.0,
-      "params": {
-        "mode": "custom_callable",
-        "sub_mode": "gradient_switch",
-        "top_n": 3,
-        "vix_th": 27.5,
-        "b200_th": 0.39,
-        "stress_th": 0.65,
-        "accel_6m": 0.0,
-        "pb_5d": 0.0,
-        "lgbm_share": 0.65,
-        "stale_months": 9,
-        "stale_bracket_pct": 24.0
-      },
-      "recent_weekly_predictions": [
-        {
-          "date": "2026-09-21",
-          "tickers": [
-            "LRCX",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "INTC",
-            "ILMN",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "INTC",
-            "WBD",
-            "HPE"
-          ],
-          "cash_reserve_pct": 0.0
-        }
-      ]
-    },
-    {
-      "sim_id": 857,
-      "name": "Sci05: WIC Temporal-Attention LSTM + CrisisGuard [VIX28.5/B37, k=3] + 9m Stale(\u00b124%)",
+      "sim_id": 416,
+      "name": "Evo-W17.7: #336 [D, k=2, Stale=0m]",
       "family": "neural_grn",
-      "filament_score": 210.234,
-      "val_2017_22_roi_pct": 402.14,
-      "vault_2023_26_roi_pct": 59.06,
-      "win_rate_5yr_pct": 100.0,
+      "filament_score": 103.562,
+      "full_26yr_roi_pct": 2082.0,
+      "val_2017_22_ex_top2_roi_pct": 126.15,
+      "val_2017_22_raw_roi_pct": 189.72,
+      "vault_2023_26_ex_top2_roi_pct": 44.6,
+      "vault_2023_26_raw_roi_pct": 84.23,
+      "win_rate_5yr_pct": 86.4,
+      "top1_profit_share_pct": 45.29,
       "params": {
-        "mode": "custom_callable",
-        "sub_mode": "tft_guarded",
-        "top_n": 3,
-        "vix_th": 28.5,
-        "b200_th": 0.37,
-        "stress_th": 0.7,
-        "accel_6m": 0.0,
-        "pb_5d": 0.0,
-        "lgbm_share": 0.65,
-        "stale_months": 9,
+        "mode": "neural_grn",
+        "target_mode": "downside_safe_60d",
+        "d_model": 24,
+        "dropout": 0.25,
+        "epochs": 14,
+        "lr": 0.003,
+        "weight_decay": 0.0015,
+        "shrinkage_prior": 0.04,
+        "top_n": 2,
+        "rebalance_days": 42,
+        "stale_months": 0,
+        "stale_bracket_pct": 18.0,
+        "seed": 1706,
+        "leverage": 1.0,
+        "cadence": "daily",
+        "weekday": 2,
+        "selection_model": "all",
+        "tsl_pct": 25.0,
+        "tsl_reinvest": false,
+        "never_sell_tickers": "AAPL, MSFT, COST, LLY, BRK-B, LIN",
+        "exclude_tickers": "NVDA, AMD, AVGO, TSLA",
+        "learned_var_weights_pct": {
+          "vol_252d": 8.9,
+          "ret_5d": 8.0,
+          "dist_sma200": 8.0,
+          "ret_20d": 7.8,
+          "ret_10d": 7.8
+        }
+      },
+      "recent_weekly_predictions": [
+        {
+          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+        }
+      ]
+    },
+    {
+      "sim_id": 376,
+      "name": "PIT-NeuralGRN W15.4: d=32 [downside_safe_60d, k=6, Stale=12m]",
+      "family": "neural_grn",
+      "filament_score": 79.536,
+      "full_26yr_roi_pct": 258.93,
+      "val_2017_22_ex_top2_roi_pct": 83.84,
+      "val_2017_22_raw_roi_pct": 112.63,
+      "vault_2023_26_ex_top2_roi_pct": 42.69,
+      "vault_2023_26_raw_roi_pct": 74.7,
+      "win_rate_5yr_pct": 77.3,
+      "top1_profit_share_pct": 18.62,
+      "params": {
+        "mode": "neural_grn",
+        "target_mode": "downside_safe_60d",
+        "d_model": 32,
+        "dropout": 0.15,
+        "epochs": 14,
+        "lr": 0.003,
+        "weight_decay": 0.0015,
+        "shrinkage_prior": 0.12,
+        "top_n": 6,
+        "rebalance_days": 126,
+        "stale_months": 12,
+        "stale_bracket_pct": 0.0,
+        "seed": 7503,
+        "learned_var_weights_pct": {
+          "ret_126d": 8.2,
+          "ret_10d": 8.1,
+          "ret_5d": 7.9,
+          "dist_sma200": 7.9,
+          "vol_252d": 7.9
+        }
+      },
+      "recent_weekly_predictions": [
+        {
+          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+        }
+      ]
+    },
+    {
+      "sim_id": 451,
+      "name": "PIT-NeuralGRN W18.4: d=32 [fwd_60d_rank, k=8, Stale=12m]",
+      "family": "neural_grn",
+      "filament_score": 64.799,
+      "full_26yr_roi_pct": 135.62,
+      "val_2017_22_ex_top2_roi_pct": 82.8,
+      "val_2017_22_raw_roi_pct": 112.96,
+      "vault_2023_26_ex_top2_roi_pct": 35.28,
+      "vault_2023_26_raw_roi_pct": 49.83,
+      "win_rate_5yr_pct": 54.5,
+      "top1_profit_share_pct": 12.93,
+      "params": {
+        "mode": "neural_grn",
+        "target_mode": "fwd_60d_rank",
+        "d_model": 32,
+        "dropout": 0.18,
+        "epochs": 14,
+        "lr": 0.003,
+        "weight_decay": 0.0015,
+        "shrinkage_prior": 0.19,
+        "top_n": 8,
+        "rebalance_days": 126,
+        "stale_months": 12,
+        "stale_bracket_pct": 18.0,
+        "seed": 9003,
+        "learned_var_weights_pct": {
+          "mom_12_1": 8.6,
+          "sharpe_126d": 8.3,
+          "ret_126d": 7.9,
+          "ret_10d": 7.9,
+          "dist_sma200": 7.7
+        }
+      },
+      "recent_weekly_predictions": [
+        {
+          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+        }
+      ]
+    },
+    {
+      "sim_id": 488,
+      "name": "Evo-W20.4: #342 [W, k=8, Stale=12m]",
+      "family": "neural_grn",
+      "filament_score": 59.055,
+      "full_26yr_roi_pct": 1844.53,
+      "val_2017_22_ex_top2_roi_pct": 109.57,
+      "val_2017_22_raw_roi_pct": 149.42,
+      "vault_2023_26_ex_top2_roi_pct": -12.82,
+      "vault_2023_26_raw_roi_pct": 14.29,
+      "win_rate_5yr_pct": 81.8,
+      "top1_profit_share_pct": 26.51,
+      "params": {
+        "mode": "neural_grn",
+        "target_mode": "fwd_60d_rank",
+        "d_model": 32,
+        "dropout": 0.16,
+        "epochs": 13,
+        "lr": 0.003,
+        "weight_decay": 0.0015,
+        "shrinkage_prior": 0.1,
+        "top_n": 8,
+        "rebalance_days": 21,
+        "bear_cash_frac": 0.0,
+        "leverage": 1.25,
+        "seed": 2003,
+        "cadence": "weekly",
+        "weekday": 0,
+        "selection_model": "all",
+        "stale_months": 12,
         "stale_bracket_pct": 24.0,
-        "seed": 5001
+        "tsl_pct": 25.0,
+        "tsl_reinvest": false,
+        "never_sell_tickers": "AAPL, MSFT, COST, LLY, BRK-B, LIN",
+        "learned_var_weights_pct": {
+          "vol_252d": 9.5,
+          "ret_126d": 8.9,
+          "ret_5d": 8.1,
+          "vol_20d": 7.8,
+          "dd_252d": 7.7
+        }
       },
       "recent_weekly_predictions": [
         {
-          "date": "2026-09-21",
-          "tickers": [
-            "CNC",
-            "ILMN",
-            "VLO"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "LRCX",
-            "HPE",
-            "INTC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "WDC",
-            "HPE",
-            "INTC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "HPE",
-            "ILMN",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "ILMN",
-            "VLO",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "HPE",
-            "ILMN",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "HPE",
-            "ILMN",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "HPE",
-            "WDC",
-            "INTC"
-          ],
-          "cash_reserve_pct": 0.0
+          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
         }
       ]
     },
     {
-      "sim_id": 385,
-      "name": "Sci03: SmoothMom [NoWildDrop, HighMom+Pullback, k=4] + 8m Stale(\u00b128%)",
-      "family": "wic_macro",
-      "filament_score": 188.745,
-      "val_2017_22_roi_pct": 383.14,
-      "vault_2023_26_roi_pct": 56.85,
-      "win_rate_5yr_pct": 95.5,
-      "params": {
-        "mode": "custom_callable",
-        "sub_type": "smooth_mom_pullback",
-        "top_n": 4,
-        "drop_wildest_pct": 0.0,
-        "w_mom12": 0.8,
-        "w_mom6": 0.2,
-        "w_sharpe": 0.15,
-        "w_dur": 0.0,
-        "pullback_5d_bonus": 0.2,
-        "top_pond": 0,
-        "stale_months": 8,
-        "stale_bracket_pct": 28.0,
-        "vix_cash_th": 999,
-        "vix_cash": 0.0
-      },
-      "recent_weekly_predictions": [
-        {
-          "date": "2026-09-21",
-          "tickers": [
-            "STT",
-            "AXSM",
-            "JBHT",
-            "CNC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "STT",
-            "BE",
-            "CNC",
-            "INTC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "MRK",
-            "TGT",
-            "VTRS",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "LRCX",
-            "BE",
-            "INTC",
-            "ILMN"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "VLO",
-            "INTC",
-            "ILMN",
-            "HPE"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "EXPD",
-            "MRK",
-            "CNC",
-            "VLO"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "WNC",
-            "VLO",
-            "HPE",
-            "ILMN"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "PAYC",
-            "ILMN",
-            "VLO",
-            "HPE"
-          ],
-          "cash_reserve_pct": 0.0
-        }
-      ]
-    },
-    {
-      "sim_id": 152,
-      "name": "Sci02: RegimeTail LGBM [blend_20_60, k=5] + 9m Stale(\u00b115%)",
+      "sim_id": 471,
+      "name": "PIT-ML W19.4: LIGHTGBM [fwd_60d_rank, k=10, Stale=0m]",
       "family": "gbdt_ml",
-      "filament_score": 181.324,
-      "val_2017_22_roi_pct": 348.88,
-      "vault_2023_26_roi_pct": 54.67,
-      "win_rate_5yr_pct": 100.0,
+      "filament_score": 58.263,
+      "full_26yr_roi_pct": 5088.8,
+      "val_2017_22_ex_top2_roi_pct": 51.31,
+      "val_2017_22_raw_roi_pct": 75.11,
+      "vault_2023_26_ex_top2_roi_pct": 12.1,
+      "vault_2023_26_raw_roi_pct": 23.7,
+      "win_rate_5yr_pct": 95.5,
+      "top1_profit_share_pct": 11.52,
       "params": {
-        "mode": "custom_callable",
-        "sub_type": "regime_skewed_tail",
-        "engine": "lgbm",
-        "target_mode": "blend_20_60",
-        "top_n": 5,
-        "mom_prior_weight": 0.2,
-        "stale_months": 9,
+        "mode": "gbdt_ml",
+        "engine": "lightgbm",
+        "target_mode": "fwd_60d_rank",
+        "feat_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "n_estimators": 210,
+        "max_depth": 5,
+        "learning_rate": 0.045,
+        "shrinkage_prior": 0.05,
+        "top_n": 10,
+        "selection_model": "all",
+        "rebalance_days": 63,
+        "cadence": "weekly",
+        "weekday": 2,
+        "stale_months": 0,
         "stale_bracket_pct": 15.0,
-        "seed": 901
+        "seed": 5703
       },
       "recent_weekly_predictions": [
         {
-          "date": "2026-09-21",
-          "tickers": [
-            "ALB",
-            "HPE",
-            "VLO",
-            "INTC",
-            "EA"
-          ],
-          "cash_reserve_pct": 0.0
-        },
+          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+        }
+      ]
+    },
+    {
+      "sim_id": 25,
+      "name": "Calm-50% 12-1 Momentum Top-8",
+      "family": "heuristic",
+      "filament_score": 50.023,
+      "full_26yr_roi_pct": 323.27,
+      "val_2017_22_ex_top2_roi_pct": 21.26,
+      "val_2017_22_raw_roi_pct": 27.42,
+      "vault_2023_26_ex_top2_roi_pct": 27.5,
+      "vault_2023_26_raw_roi_pct": 38.58,
+      "win_rate_5yr_pct": 95.5,
+      "top1_profit_share_pct": 14.98,
+      "params": {
+        "mode": "single_feature",
+        "feat_idx": 6,
+        "sign": 1.0,
+        "top_n": 8,
+        "cadence": "weekly",
+        "weekday": 0,
+        "selection_model": "low_vol_50",
+        "exclude_tickers": ""
+      },
+      "recent_weekly_predictions": [
         {
-          "date": "2026-09-28",
-          "tickers": [
-            "ILMN",
-            "ALB",
-            "EA",
-            "INTC",
-            "HPE"
-          ],
-          "cash_reserve_pct": 0.0
-        },
+          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+        }
+      ]
+    },
+    {
+      "sim_id": 456,
+      "name": "PIT-Ensemble W18.1: Blend [337, 322, 416, 376] (k=8)",
+      "family": "ensemble",
+      "filament_score": 45.14,
+      "full_26yr_roi_pct": 333.52,
+      "val_2017_22_ex_top2_roi_pct": 20.7,
+      "val_2017_22_raw_roi_pct": 27.54,
+      "vault_2023_26_ex_top2_roi_pct": 11.31,
+      "vault_2023_26_raw_roi_pct": 18.32,
+      "win_rate_5yr_pct": 100.0,
+      "top1_profit_share_pct": 22.44,
+      "params": {
+        "mode": "ensemble",
+        "parent_ids": [
+          337,
+          322,
+          416,
+          376
+        ],
+        "top_n": 8,
+        "stale_months": 12,
+        "stale_bracket_pct": 18.0
+      },
+      "recent_weekly_predictions": [
         {
-          "date": "2026-10-05",
-          "tickers": [
-            "VLO",
-            "ILMN",
-            "EA",
-            "HPE",
-            "INTC"
+          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+        }
+      ]
+    },
+    {
+      "sim_id": 89,
+      "name": "RegimeRouter v6 [VIX<23/B200>40%, k=5, Stale=12m]",
+      "family": "regime_switch",
+      "filament_score": 39.854,
+      "full_26yr_roi_pct": 321.93,
+      "val_2017_22_ex_top2_roi_pct": 16.32,
+      "val_2017_22_raw_roi_pct": 24.11,
+      "vault_2023_26_ex_top2_roi_pct": 14.07,
+      "vault_2023_26_raw_roi_pct": 27.22,
+      "win_rate_5yr_pct": 81.8,
+      "top1_profit_share_pct": 20.76,
+      "params": {
+        "mode": "regime_switch",
+        "bull": {
+          "blend": [
+            [
+              6,
+              0.7
+            ],
+            [
+              12,
+              0.24
+            ],
+            [
+              1,
+              -0.04
+            ]
           ],
-          "cash_reserve_pct": 0.0
+          "sma200": -0.05,
+          "sel": "all"
         },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "VLO",
-            "WDC",
-            "EA",
-            "ILMN",
-            "HPE"
+        "bear": {
+          "blend": [
+            [
+              11,
+              0.51
+            ],
+            [
+              12,
+              0.27
+            ],
+            [
+              3,
+              -0.13
+            ]
           ],
-          "cash_reserve_pct": 0.0
+          "sel": "all",
+          "cash": 0.0
         },
+        "breadth_thresh": 0.4,
+        "vix_thresh": 23.0,
+        "top_n": 5,
+        "stale_months": 12,
+        "stale_bracket_pct": 22.0
+      },
+      "recent_weekly_predictions": [
         {
-          "date": "2026-10-19",
-          "tickers": [
-            "EA",
-            "WDC",
-            "ILMN",
-            "VLO",
-            "HPE"
-          ],
-          "cash_reserve_pct": 0.0
+          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+        }
+      ]
+    },
+    {
+      "sim_id": 79,
+      "name": "WIC Factor Blend v5 (k=6, Stale=0m \u00b115%)",
+      "family": "wic_macro",
+      "filament_score": 39.432,
+      "full_26yr_roi_pct": 271.65,
+      "val_2017_22_ex_top2_roi_pct": 20.06,
+      "val_2017_22_raw_roi_pct": 26.91,
+      "vault_2023_26_ex_top2_roi_pct": 23.69,
+      "vault_2023_26_raw_roi_pct": 32.23,
+      "win_rate_5yr_pct": 68.2,
+      "top1_profit_share_pct": 14.85,
+      "params": {
+        "mode": "wic_factor",
+        "weights": {
+          "6": 0.34,
+          "12": 0.34,
+          "11": 0.13,
+          "1": -0.17,
+          "8": -0.23
         },
+        "stress_quality_boost": 0.28,
+        "top_n": 6,
+        "stale_months": 0,
+        "stale_bracket_pct": 15.0
+      },
+      "recent_weekly_predictions": [
         {
-          "date": "2026-10-26",
-          "tickers": [
-            "VLO",
-            "WDC",
-            "EA",
-            "ILMN",
-            "HPE"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "INTC",
-            "VLO",
-            "WDC",
-            "HPE",
-            "ILMN"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "VLO",
-            "WDC",
-            "GLW",
-            "EA",
-            "INTC"
-          ],
-          "cash_reserve_pct": 0.0
+          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
         }
       ]
     }
