@@ -1,0 +1,674 @@
+{
+  "generated_at": "2026-11-27 23:23:31",
+  "market_data_through": "2026-11-13",
+  "current_regime": "Broad Bull Tape (VIX 17.7, Breadth>200d 60%)",
+  "total_simulations_evaluated": 132,
+  "models": [
+    {
+      "sim_id": 22,
+      "name": "12-1 Momentum Top-5 + 9m Stale Rotation",
+      "family": "heuristic",
+      "filament_score": 183.799,
+      "val_2017_22_roi_pct": 377.13,
+      "vault_2023_26_roi_pct": 68.23,
+      "win_rate_5yr_pct": 72.7,
+      "params": {
+        "mode": "single_feature",
+        "feature": "mom_12_1",
+        "feat_idx": 6,
+        "sign": 1.0,
+        "top_n": 5,
+        "low_vol_keep": 1.0,
+        "min_dist_sma200": null,
+        "tsl_pct": 0.0,
+        "stale_months": 9
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "VLO",
+            "BE",
+            "LRCX",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "ILMN",
+            "LRCX",
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "ILMN",
+            "VLO",
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "ILMN",
+            "VLO",
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "ILMN",
+            "VLO",
+            "HPE",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "BE",
+            "ILMN",
+            "HPE",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "WBD",
+            "HPE",
+            "INTC",
+            "ILMN",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "WDC",
+            "VLO",
+            "INTC",
+            "WBD",
+            "HPE"
+          ],
+          "cash_reserve_pct": 0.0
+        }
+      ]
+    },
+    {
+      "sim_id": 126,
+      "name": "Sci01: Tail-LGBM [60d, k=5] + 9m Stale",
+      "family": "gbdt_ml",
+      "filament_score": 168.031,
+      "val_2017_22_roi_pct": 321.46,
+      "vault_2023_26_roi_pct": 40.65,
+      "win_rate_5yr_pct": 100.0,
+      "params": {
+        "mode": "custom_callable",
+        "sub_type": "tail_lgbm",
+        "target_mode": "tail_60d",
+        "top_n": 5,
+        "stale_months": 9,
+        "tsl_pct": 0.0,
+        "vix_cash_trigger": 999.0,
+        "vix_cash_frac": 0.0,
+        "seed": 701
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "CNC",
+            "HPE",
+            "CABO",
+            "VLO",
+            "EA"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "HPE",
+            "ILMN",
+            "INTC",
+            "EA",
+            "CABO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "ILMN",
+            "HPE",
+            "INTC",
+            "EA",
+            "CABO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "INTC",
+            "ILMN",
+            "HPE",
+            "EA",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "EA",
+            "VLO",
+            "HPE",
+            "WDC",
+            "CABO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "HPE",
+            "ILMN",
+            "EA",
+            "WDC",
+            "CABO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "VLO",
+            "AVTR",
+            "HPE",
+            "ILMN",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "HPE",
+            "CABO",
+            "EA",
+            "GLW",
+            "INTC"
+          ],
+          "cash_reserve_pct": 0.0
+        }
+      ]
+    },
+    {
+      "sim_id": 6,
+      "name": "Weekly Momentum Top-5 (5d Gainers)",
+      "family": "heuristic",
+      "filament_score": 154.682,
+      "val_2017_22_roi_pct": 301.84,
+      "vault_2023_26_roi_pct": 45.77,
+      "win_rate_5yr_pct": 100.0,
+      "params": {
+        "mode": "single_feature",
+        "feature": "ret_5d",
+        "feat_idx": 1,
+        "sign": 1.0,
+        "top_n": 5,
+        "low_vol_keep": 1.0,
+        "min_dist_sma200": null,
+        "tsl_pct": 0.0,
+        "stale_months": 0
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "SWKS",
+            "OCC",
+            "ILMN",
+            "VUZI",
+            "INTC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "MTD",
+            "VFC",
+            "CDNS",
+            "ILMN",
+            "BALY"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "OCC",
+            "U",
+            "CCL",
+            "SNPS",
+            "WBD"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "RBLX",
+            "AMT",
+            "LW",
+            "SBAC",
+            "CCI"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "ETSY",
+            "ACN",
+            "CTSH",
+            "BBWI",
+            "BROS"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "LMT",
+            "POOL",
+            "S",
+            "ASAN",
+            "RHI"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "GPN",
+            "CABO",
+            "PNR",
+            "CROX",
+            "FMC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "RBLX",
+            "COTY",
+            "IAG",
+            "U",
+            "CKX"
+          ],
+          "cash_reserve_pct": 0.0
+        }
+      ]
+    },
+    {
+      "sim_id": 32,
+      "name": "RegimeSwitch: Mom12_1_Top5 -> Calm20_HalfCash (B200<40% / VIX>28)",
+      "family": "regime_switch",
+      "filament_score": 104.801,
+      "val_2017_22_roi_pct": 197.77,
+      "vault_2023_26_roi_pct": 43.49,
+      "win_rate_5yr_pct": 72.7,
+      "params": {
+        "mode": "regime_switch",
+        "bull": {
+          "feat": 6,
+          "sign": 1.0,
+          "sma200": 0.0,
+          "lv": 1.0
+        },
+        "bear": {
+          "blend": [
+            [
+              11,
+              0.6
+            ],
+            [
+              12,
+              0.4
+            ]
+          ],
+          "lv": 0.2,
+          "cash": 0.45
+        },
+        "breadth_thresh": 0.4,
+        "vix_thresh": 28.0,
+        "top_n": 5,
+        "tsl_pct": 0.0
+      },
+      "recent_weekly_predictions": []
+    },
+    {
+      "sim_id": 108,
+      "name": "PyTorch WIC-VSN/GRN Net v8 [d=24, fwd_60d_rank, k=8]",
+      "family": "neural_grn",
+      "filament_score": 87.673,
+      "val_2017_22_roi_pct": 103.62,
+      "vault_2023_26_roi_pct": 52.58,
+      "win_rate_5yr_pct": 100.0,
+      "params": {
+        "mode": "neural_grn",
+        "target_mode": "fwd_60d_rank",
+        "d_model": 24,
+        "dropout": 0.32,
+        "epochs": 16,
+        "lr": 0.0035,
+        "weight_decay": 0.002,
+        "shrinkage_prior": 0.0,
+        "top_n": 8,
+        "low_vol_keep": 1.0,
+        "min_dist_sma200": null,
+        "bear_cash_frac": 0.0,
+        "seed": 2007,
+        "learned_var_weights_pct": {
+          "dd_252d": 8.3,
+          "ret_60d": 8.1,
+          "vol_252d": 7.9,
+          "ret_1d": 7.7,
+          "dist_sma50": 7.7
+        }
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "ILMN",
+            "FLR",
+            "CNC",
+            "AVTR",
+            "SWKS",
+            "BTG",
+            "INTC",
+            "WNC"
+          ],
+          "scores": [
+            0.0638,
+            0.0631,
+            0.0619,
+            0.0601,
+            0.0567,
+            0.0555,
+            0.0492,
+            0.0488
+          ],
+          "learned_feature_weights_pct": {
+            "dd_252d": 8.3,
+            "ret_60d": 8.1,
+            "vol_252d": 7.9,
+            "ret_1d": 7.7,
+            "dist_sma50": 7.7
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "INTC",
+            "WPP",
+            "WNC",
+            "ZD",
+            "BE",
+            "HPE",
+            "ANET",
+            "ALB"
+          ],
+          "scores": [
+            0.072,
+            0.0671,
+            0.0616,
+            0.0613,
+            0.06,
+            0.059,
+            0.0582,
+            0.058
+          ],
+          "learned_feature_weights_pct": {
+            "dd_252d": 8.3,
+            "ret_60d": 8.1,
+            "vol_252d": 7.9,
+            "ret_1d": 7.7,
+            "dist_sma50": 7.7
+          }
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "HPE",
+            "INTC",
+            "SWKS",
+            "WNC",
+            "ANET",
+            "WBD",
+            "S",
+            "BE"
+          ],
+          "scores": [
+            0.0892,
+            0.0892,
+            0.0795,
+            0.0766,
+            0.0749,
+            0.0716,
+            0.0713,
+            0.0668
+          ],
+          "learned_feature_weights_pct": {
+            "dd_252d": 8.3,
+            "ret_60d": 8.1,
+            "vol_252d": 7.9,
+            "ret_1d": 7.7,
+            "dist_sma50": 7.7
+          }
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "HPE",
+            "WBD",
+            "S",
+            "U",
+            "WNC",
+            "ILMN",
+            "ANET",
+            "AVTR"
+          ],
+          "scores": [
+            0.0819,
+            0.0803,
+            0.0775,
+            0.073,
+            0.0701,
+            0.0698,
+            0.0683,
+            0.0643
+          ],
+          "learned_feature_weights_pct": {
+            "dd_252d": 8.3,
+            "ret_60d": 8.1,
+            "vol_252d": 7.9,
+            "ret_1d": 7.7,
+            "dist_sma50": 7.7
+          }
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "WBD",
+            "WNC",
+            "WPP",
+            "AVTR",
+            "ILMN",
+            "VLO",
+            "SIG",
+            "ETSY"
+          ],
+          "scores": [
+            0.0922,
+            0.061,
+            0.0587,
+            0.0559,
+            0.0537,
+            0.0531,
+            0.0526,
+            0.0505
+          ],
+          "learned_feature_weights_pct": {
+            "dd_252d": 8.3,
+            "ret_60d": 8.1,
+            "vol_252d": 7.9,
+            "ret_1d": 7.7,
+            "dist_sma50": 7.7
+          }
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "WBD",
+            "RHI",
+            "S",
+            "PAYC",
+            "CNC",
+            "WNC",
+            "U",
+            "ILMN"
+          ],
+          "scores": [
+            0.0857,
+            0.0757,
+            0.0545,
+            0.0522,
+            0.0498,
+            0.0478,
+            0.0459,
+            0.0453
+          ],
+          "learned_feature_weights_pct": {
+            "dd_252d": 8.3,
+            "ret_60d": 8.1,
+            "vol_252d": 7.9,
+            "ret_1d": 7.7,
+            "dist_sma50": 7.7
+          }
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "WPP",
+            "LRCX",
+            "INTC",
+            "BE",
+            "KLAC",
+            "WDC",
+            "SIG",
+            "CLF"
+          ],
+          "scores": [
+            0.0538,
+            0.0511,
+            0.0484,
+            0.0484,
+            0.0477,
+            0.0476,
+            0.0468,
+            0.046
+          ],
+          "learned_feature_weights_pct": {
+            "dd_252d": 8.3,
+            "ret_60d": 8.1,
+            "vol_252d": 7.9,
+            "ret_1d": 7.7,
+            "dist_sma50": 7.7
+          }
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "AKAM",
+            "RHI",
+            "INTC",
+            "OCC",
+            "WDC",
+            "BE",
+            "U",
+            "GLW"
+          ],
+          "scores": [
+            0.0551,
+            0.0506,
+            0.0482,
+            0.0471,
+            0.045,
+            0.0446,
+            0.0441,
+            0.0441
+          ],
+          "learned_feature_weights_pct": {
+            "dd_252d": 8.3,
+            "ret_60d": 8.1,
+            "vol_252d": 7.9,
+            "ret_1d": 7.7,
+            "dist_sma50": 7.7
+          }
+        }
+      ]
+    },
+    {
+      "sim_id": 66,
+      "name": "WIC Macro-Factor Hybrid v11 (Q0.42/D0.15/Dip0.04/k6)",
+      "family": "wic_macro",
+      "filament_score": 26.273,
+      "val_2017_22_roi_pct": 25.58,
+      "vault_2023_26_roi_pct": 28.17,
+      "win_rate_5yr_pct": 36.4,
+      "params": {
+        "mode": "wic_factor",
+        "weights": {
+          "12": 0.42,
+          "11": 0.15,
+          "6": 0.34,
+          "1": -0.04,
+          "3": 0.04,
+          "8": -0.17
+        },
+        "stress_quality_boost": 0.44,
+        "min_dist_sma200": 0.0,
+        "top_n": 6,
+        "low_vol_keep": 0.7,
+        "bear_cash_frac": 0.25
+      },
+      "recent_weekly_predictions": []
+    }
+  ]
+}
