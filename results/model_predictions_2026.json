@@ -1,9 +1,205 @@
 {
-  "generated_at": "2026-11-27 23:42:13",
+  "generated_at": "2026-11-27 23:50:57",
   "market_data_through": "2026-11-13",
   "current_regime": "Broad Bull Tape (VIX 17.7, Breadth>200d 60%)",
-  "total_simulations_evaluated": 334,
+  "total_simulations_evaluated": 434,
   "models": [
+    {
+      "sim_id": 394,
+      "name": "Sci03: 12-1 Mom Top-3 + 9m WideStale(\u00b122%)",
+      "family": "heuristic",
+      "filament_score": 218.058,
+      "val_2017_22_roi_pct": 467.08,
+      "vault_2023_26_roi_pct": 67.44,
+      "win_rate_5yr_pct": 72.7,
+      "params": {
+        "mode": "single_feature",
+        "feature": "mom_12_1",
+        "feat_idx": 6,
+        "sign": 1.0,
+        "top_n": 3,
+        "low_vol_keep": 1.0,
+        "min_dist_sma200": null,
+        "stale_months": 9,
+        "stale_bracket_pct": 22.0
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "LRCX",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "HPE",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "HPE",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "INTC",
+            "ILMN",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "INTC",
+            "WBD",
+            "HPE"
+          ],
+          "cash_reserve_pct": 0.0
+        }
+      ]
+    },
+    {
+      "sim_id": 396,
+      "name": "Sci03: 12-1 Mom Top-4 + 9m WideStale(\u00b128%)",
+      "family": "heuristic",
+      "filament_score": 211.364,
+      "val_2017_22_roi_pct": 449.19,
+      "vault_2023_26_roi_pct": 66.7,
+      "win_rate_5yr_pct": 72.7,
+      "params": {
+        "mode": "single_feature",
+        "feature": "mom_12_1",
+        "feat_idx": 6,
+        "sign": 1.0,
+        "top_n": 4,
+        "low_vol_keep": 1.0,
+        "min_dist_sma200": null,
+        "stale_months": 9,
+        "stale_bracket_pct": 28.0
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "BE",
+            "LRCX",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "LRCX",
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "VLO",
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "VLO",
+            "INTC",
+            "BE",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "VLO",
+            "HPE",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "ILMN",
+            "HPE",
+            "INTC",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "HPE",
+            "INTC",
+            "ILMN",
+            "WDC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "VLO",
+            "INTC",
+            "WBD",
+            "HPE"
+          ],
+          "cash_reserve_pct": 0.0
+        }
+      ]
+    },
     {
       "sim_id": 151,
       "name": "Sci02: 12-1 Mom Top-4 + 9m WideStale(\u00b120%)",
@@ -108,55 +304,56 @@
       ]
     },
     {
-      "sim_id": 147,
-      "name": "Sci02: 12-1 Mom Top-5 + 9m WideStale(\u00b122%)",
-      "family": "heuristic",
-      "filament_score": 195.902,
-      "val_2017_22_roi_pct": 408.15,
-      "vault_2023_26_roi_pct": 69.23,
-      "win_rate_5yr_pct": 72.7,
+      "sim_id": 385,
+      "name": "Sci03: SmoothMom [NoWildDrop, HighMom+Pullback, k=4] + 8m Stale(\u00b128%)",
+      "family": "wic_macro",
+      "filament_score": 188.745,
+      "val_2017_22_roi_pct": 383.14,
+      "vault_2023_26_roi_pct": 56.85,
+      "win_rate_5yr_pct": 95.5,
       "params": {
-        "mode": "single_feature",
-        "feature": "mom_12_1",
-        "feat_idx": 6,
-        "sign": 1.0,
-        "top_n": 5,
-        "low_vol_keep": 1.0,
-        "min_dist_sma200": null,
-        "stale_months": 9,
-        "stale_bracket_pct": 22.0,
-        "tsl_pct": 0.0
+        "mode": "custom_callable",
+        "sub_type": "smooth_mom_pullback",
+        "top_n": 4,
+        "drop_wildest_pct": 0.0,
+        "w_mom12": 0.8,
+        "w_mom6": 0.2,
+        "w_sharpe": 0.15,
+        "w_dur": 0.0,
+        "pullback_5d_bonus": 0.2,
+        "top_pond": 0,
+        "stale_months": 8,
+        "stale_bracket_pct": 28.0,
+        "vix_cash_th": 999,
+        "vix_cash": 0.0
       },
       "recent_weekly_predictions": [
         {
           "date": "2026-09-21",
           "tickers": [
-            "VLO",
-            "BE",
-            "LRCX",
-            "INTC",
-            "WDC"
+            "STT",
+            "AXSM",
+            "JBHT",
+            "CNC"
           ],
           "cash_reserve_pct": 0.0
         },
         {
           "date": "2026-09-28",
           "tickers": [
-            "ILMN",
-            "LRCX",
-            "INTC",
+            "STT",
             "BE",
-            "WDC"
+            "CNC",
+            "INTC"
           ],
           "cash_reserve_pct": 0.0
         },
         {
           "date": "2026-10-05",
           "tickers": [
-            "ILMN",
-            "VLO",
-            "INTC",
-            "BE",
+            "MRK",
+            "TGT",
+            "VTRS",
             "WDC"
           ],
           "cash_reserve_pct": 0.0
@@ -164,165 +361,49 @@
         {
           "date": "2026-10-12",
           "tickers": [
-            "ILMN",
-            "VLO",
-            "INTC",
+            "LRCX",
             "BE",
-            "WDC"
+            "INTC",
+            "ILMN"
           ],
           "cash_reserve_pct": 0.0
         },
         {
           "date": "2026-10-19",
           "tickers": [
-            "ILMN",
-            "VLO",
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "BE",
-            "ILMN",
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "WBD",
-            "HPE",
-            "INTC",
-            "ILMN",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "WDC",
             "VLO",
             "INTC",
-            "WBD",
+            "ILMN",
             "HPE"
           ],
           "cash_reserve_pct": 0.0
-        }
-      ]
-    },
-    {
-      "sim_id": 146,
-      "name": "Sci02: 12-1 Mom Top-5 + 9m WideStale(\u00b115%)",
-      "family": "heuristic",
-      "filament_score": 192.813,
-      "val_2017_22_roi_pct": 398.78,
-      "vault_2023_26_roi_pct": 69.93,
-      "win_rate_5yr_pct": 72.7,
-      "params": {
-        "mode": "single_feature",
-        "feature": "mom_12_1",
-        "feat_idx": 6,
-        "sign": 1.0,
-        "top_n": 5,
-        "low_vol_keep": 1.0,
-        "min_dist_sma200": null,
-        "stale_months": 9,
-        "stale_bracket_pct": 15.0,
-        "tsl_pct": 0.0
-      },
-      "recent_weekly_predictions": [
-        {
-          "date": "2026-09-21",
-          "tickers": [
-            "VLO",
-            "BE",
-            "LRCX",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "ILMN",
-            "LRCX",
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "ILMN",
-            "VLO",
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "ILMN",
-            "VLO",
-            "INTC",
-            "BE",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "ILMN",
-            "VLO",
-            "HPE",
-            "INTC",
-            "WDC"
-          ],
-          "cash_reserve_pct": 0.0
         },
         {
           "date": "2026-10-26",
           "tickers": [
-            "BE",
-            "ILMN",
-            "HPE",
-            "INTC",
-            "WDC"
+            "EXPD",
+            "MRK",
+            "CNC",
+            "VLO"
           ],
           "cash_reserve_pct": 0.0
         },
         {
           "date": "2026-11-02",
           "tickers": [
-            "WBD",
+            "WNC",
+            "VLO",
             "HPE",
-            "INTC",
-            "ILMN",
-            "WDC"
+            "ILMN"
           ],
           "cash_reserve_pct": 0.0
         },
         {
           "date": "2026-11-09",
           "tickers": [
-            "WDC",
+            "PAYC",
+            "ILMN",
             "VLO",
-            "INTC",
-            "WBD",
             "HPE"
           ],
           "cash_reserve_pct": 0.0
@@ -658,32 +739,6 @@
           "cash_reserve_pct": 0.0
         }
       ]
-    },
-    {
-      "sim_id": 334,
-      "name": "Evo-W16.1: Protected mom_12_1 + Quality Gate (k=4)",
-      "family": "wic_macro",
-      "filament_score": 109.516,
-      "val_2017_22_roi_pct": 197.01,
-      "vault_2023_26_roi_pct": 38.09,
-      "win_rate_5yr_pct": 95.5,
-      "params": {
-        "mode": "wic_factor",
-        "weights": {
-          "6": 0.5,
-          "12": 0.35,
-          "11": 0.25,
-          "8": -0.2
-        },
-        "stress_quality_boost": 0.21,
-        "top_n": 4,
-        "low_vol_keep": 0.8,
-        "min_dist_sma200": -0.03,
-        "bear_cash_frac": 0.0,
-        "tsl_pct": 0.0,
-        "stale_months": 6
-      },
-      "recent_weekly_predictions": []
     }
   ]
 }
