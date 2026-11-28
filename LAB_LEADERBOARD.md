@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 00:50:31
+- **Updated:** 2026-11-28 00:50:44
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 60
+- **Total Simulations Completed:** 70
 - **#1 Anomaly-Proof Champion:** Sim #25 — **Calm-50% 12-1 Momentum Top-8** (Score `50.023`, Val Ex-Top2 `21.26%` [Raw `27.42%`], Vault Ex-Top2 `27.5%` [Raw `38.58%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -20,10 +20,10 @@
 | 9 | #9 | Weekly (Mon) Momentum Top-5 (5d Gainers) | `heuristic` | **37.91** | **23.58%** (27.25%) | **26.99%** (36.76%) | -36.3% | 72.7% |
 | 10 | #8 | Weekly (Fri) Dip-Buying Top-5 (5d Losers) | `heuristic` | **37.51** | **25.27%** (29.42%) | **22.02%** (27.32%) | -39.4% | 86.4% |
 | 11 | #23 | Quality Sharpe-6m Top-8 (k=8) | `heuristic` | **37.35** | **20.2%** (25.4%) | **25.2%** (36.02%) | -32.9% | 63.6% |
-| 12 | #11 | Weekly (Fri) Momentum Top-5 (5d Gainers) | `heuristic` | **36.67** | **22.09%** (26.03%) | **25.77%** (33.76%) | -36.5% | 72.7% |
-| 13 | #6 | Weekly (Wed) Dip-Buying Top-5 (5d Losers) | `heuristic` | **36.59** | **23.58%** (27.35%) | **22.24%** (25.95%) | -38.2% | 81.8% |
-| 14 | #5 | Weekly (Tue) Dip-Buying Top-5 (5d Losers) | `heuristic` | **35.02** | **23.21%** (26.4%) | **21.1%** (23.72%) | -38.8% | 81.8% |
-| 15 | #50 | Stale Flat Rotation: 24m (±15%) on Dip Top-8 | `sell_science` | **34.96** | **21.06%** (24.96%) | **19.26%** (23.67%) | -36.7% | 77.3% |
+| 12 | #66 | 💀 Overextended Blow-Off Chaser (>30% Above SMA200 + Top 5d Surge, k=3) | `anti_pattern` | **36.82** | **19.59%** (23.93%) | **27.96%** (44.1%) | -36.7% | 72.7% |
+| 13 | #11 | Weekly (Fri) Momentum Top-5 (5d Gainers) | `heuristic` | **36.67** | **22.09%** (26.03%) | **25.77%** (33.76%) | -36.5% | 72.7% |
+| 14 | #6 | Weekly (Wed) Dip-Buying Top-5 (5d Losers) | `heuristic` | **36.59** | **23.58%** (27.35%) | **22.24%** (25.95%) | -38.2% | 81.8% |
+| 15 | #68 | Smart Dip: 10d Pullback in Stocks > SMA200 + Calm-50% (k=8) | `heuristic` | **35.74** | **15.96%** (22.75%) | **16.87%** (21.37%) | -32.9% | 72.7% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
