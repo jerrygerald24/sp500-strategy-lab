@@ -225,6 +225,10 @@
                 const res = await fetch(url);
                 const data = await res.json();
 
+                if ((data.total_runs || 0) < allExps.length) {
+                    lastSimId = 0;
+                    return fetchLabState(true);
+                }
                 if (forceFull) {
                     allExps = data.experiments || [];
                 } else if (data.experiments && data.experiments.length > 0) {
