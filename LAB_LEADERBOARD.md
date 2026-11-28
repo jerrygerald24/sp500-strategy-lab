@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:10:33
+- **Updated:** 2026-11-28 01:11:17
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 260
+- **Total Simulations Completed:** 270
 - **#1 Anomaly-Proof Champion:** Sim #256 — **Active PyTorch VSN-GRN Conviction [Semi-Annual 126d, d=32, fwd_60d_rank, k=6]** (Score `53.191`, Val Ex-Top2 `70.8%` [Raw `98.98%`], Vault Ex-Top2 `21.84%` [Raw `33.26%`], 5-Yr Win `59.1%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -20,10 +20,10 @@
 | 9 | #146 | PyTorch PIT-VSN/GRN v13 [d=16, cascade_sharpe, k=10, Stale=0m] | `neural_grn` | **46.24** | **23.47%** (28.16%) | **24.93%** (33.43%) | -33.8% | 86.4% |
 | 10 | #137 | PyTorch PIT-VSN/GRN v4 [d=16, fwd_60d_rank, k=7, Stale=12m] | `neural_grn` | **45.09** | **22.08%** (28.1%) | **15.57%** (21.5%) | -34.8% | 100.0% |
 | 11 | #110 | LIGHTGBM PIT-Ranker v2 [downside_safe_60d, k=12, W, Stale=0m] | `gbdt_ml` | **44.79** | **23.96%** (28.6%) | **24.68%** (29.89%) | -35.1% | 86.4% |
-| 12 | #188 | Evo-W8.5: #137 [W, k=5, Stale=18m] | `neural_grn` | **43.99** | **23.12%** (28.33%) | **21.13%** (24.5%) | -35.6% | 95.5% |
-| 13 | #221 | PIT-ML W9.5: LIGHTGBM [cascade_sharpe, k=6, Stale=0m] | `gbdt_ml` | **43.90** | **23.85%** (31.01%) | **21.74%** (28.34%) | -36.9% | 90.9% |
-| 14 | #148 | PyTorch PIT-VSN/GRN v15 [d=48, sharpe_20d, k=8, Stale=0m] | `neural_grn` | **43.26** | **24.8%** (28.25%) | **22.82%** (29.51%) | -34.6% | 81.8% |
-| 15 | #132 | HISTGB PIT-Ranker v24 [fwd_60d_rank, k=5, W, Stale=12m] | `gbdt_ml` | **43.17** | **14.02%** (24.73%) | **23.1%** (32.78%) | -30.9% | 90.9% |
+| 12 | #270 | PIT-ML W11.3: LIGHTGBM [fwd_60d_rank, k=12, Stale=12m] | `gbdt_ml` | **44.77** | **32.86%** (55.6%) | **7.65%** (21.8%) | -41.8% | 90.9% |
+| 13 | #188 | Evo-W8.5: #137 [W, k=5, Stale=18m] | `neural_grn` | **43.99** | **23.12%** (28.33%) | **21.13%** (24.5%) | -35.6% | 95.5% |
+| 14 | #221 | PIT-ML W9.5: LIGHTGBM [cascade_sharpe, k=6, Stale=0m] | `gbdt_ml` | **43.90** | **23.85%** (31.01%) | **21.74%** (28.34%) | -36.9% | 90.9% |
+| 15 | #148 | PyTorch PIT-VSN/GRN v15 [d=48, sharpe_20d, k=8, Stale=0m] | `neural_grn` | **43.26** | **24.8%** (28.25%) | **22.82%** (29.51%) | -34.6% | 81.8% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
