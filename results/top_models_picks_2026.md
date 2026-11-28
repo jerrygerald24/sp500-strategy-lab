@@ -1,9 +1,9 @@
 # Anomaly-Proof Clean S&P 500 Model Predictions & 2026 Stock Picks
 
-- **Generated:** 2026-11-28 03:38:53
+- **Generated:** 2026-11-28 03:47:15
 - **Universe:** `304` Verified Point-in-Time S&P 500 Constituents (`$12` floor; pre-inclusion microcaps & ETFs/ADRs/SPACs purged)
 - **Data Through:** `2026-11-13` | **Regime:** PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)
-- **Simulations Audited:** 1427
+- **Simulations Audited:** 1466
 
 ## Sim #1117: Evo-W46.7: #632 [W, k=3, Stale=6m] (`gbdt_ml`)
 - **Score:** `116.713` | **Full 26-Yr ROI:** `27859.37%` | **Val Ex-Top2:** `82.94%` (Raw `114.68%`) | **Vault 23–26 Ex-Top2:** `50.53%` (Raw `110.42%`) | **5-Yr Win Rate:** `95.5%`
