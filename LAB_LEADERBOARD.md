@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:38:45
+- **Updated:** 2026-11-28 01:39:31
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 640
+- **Total Simulations Completed:** 650
 - **#1 Anomaly-Proof Champion:** Sim #632 — **Evo-W26.3: #565 [W, k=3, Stale=6m]** (Score `109.059`, Val Ex-Top2 `37.4%` [Raw `113.16%`], Vault Ex-Top2 `57.37%` [Raw `161.85%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -21,9 +21,9 @@
 | 10 | #488 | Evo-W20.4: #342 [W, k=8, Stale=12m] | `neural_grn` | **59.05** | **109.57%** (149.42%) | **-12.82%** (14.29%) | -40.9% | 81.8% |
 | 11 | #471 | PIT-ML W19.4: LIGHTGBM [fwd_60d_rank, k=10, Stale=0m] | `gbdt_ml` | **58.26** | **51.31%** (75.11%) | **12.1%** (23.7%) | -43.8% | 95.5% |
 | 12 | #298 | PIT-NeuralGRN W12.1: d=16 [downside_safe_60d, k=12, Stale=12m] | `neural_grn` | **57.76** | **35.5%** (53.59%) | **24.77%** (47.98%) | -29.2% | 68.2% |
-| 13 | #607 | Evo-W25.3: #541 [W, k=10, Stale=18m] | `gbdt_ml` | **56.73** | **22.64%** (79.39%) | **18.9%** (47.51%) | -25.8% | 100.0% |
-| 14 | #537 | Evo-W22.8: #337 [W, k=5, Stale=12m] | `gbdt_ml` | **56.60** | **52.19%** (109.41%) | **10.04%** (25.47%) | -23.8% | 95.5% |
-| 15 | #323 | PIT-NeuralGRN W13.1: d=24 [downside_safe_60d, k=6, Stale=12m] | `neural_grn` | **56.21** | **20.86%** (35.16%) | **34.99%** (55.03%) | -36.1% | 86.4% |
+| 13 | #645 | PIT-NeuralGRN W26.3: d=32 [fwd_60d_rank, k=10, Stale=9m] | `neural_grn` | **57.46** | **53.31%** (70.28%) | **21.05%** (45.59%) | -34.1% | 63.6% |
+| 14 | #607 | Evo-W25.3: #541 [W, k=10, Stale=18m] | `gbdt_ml` | **56.73** | **22.64%** (79.39%) | **18.9%** (47.51%) | -25.8% | 100.0% |
+| 15 | #537 | Evo-W22.8: #337 [W, k=5, Stale=12m] | `gbdt_ml` | **56.60** | **52.19%** (109.41%) | **10.04%** (25.47%) | -23.8% | 95.5% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
