@@ -38,7 +38,8 @@ def copy_fast_logs() -> int:
 
 
 def _build_picker_for_exp(exp: dict, by_id: dict[int, dict], data, custom_factories: dict, sc_cache: dict):
-    from lab_engine import fit_gbdt_weekly_scores, fit_neural_grn_weekly_scores, make_score_picker
+    from autonomous_lab import make_score_picker
+    from lab_engine import fit_gbdt_weekly_scores, fit_neural_grn_weekly_scores
 
     p = exp.get("params", {})
     mode = p.get("mode", "single_feature")
