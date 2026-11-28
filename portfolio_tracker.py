@@ -281,12 +281,8 @@ def main():
 
     if not args.dry_run:
         sync_to_google_sheet()
-        try:
-            from deploy_aws_portfolio import export_portfolio_json, ensure_bucket_and_upload, REGION
-            import boto3
-            ensure_bucket_and_upload(boto3.client("s3", region_name=REGION), export_portfolio_json())
-        except Exception as e:
-            print(f"[S3] Sync skipped: {e}")
+        # Note: Public AWS CloudFront/S3 now hosts only the shareable Strategy & ML Lab
+        # (via deploy_aws_lab.py) without personal share purchases.
 
 
 if __name__ == "__main__":
