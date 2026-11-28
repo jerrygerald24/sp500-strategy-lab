@@ -1,7 +1,7 @@
 # Autonomous 1,000-Simulation Strategy & ML Leaderboard
 
-- **Updated:** 2026-11-27 23:37:35
-- **Total Simulations Completed:** 280
+- **Updated:** 2026-11-27 23:38:28
+- **Total Simulations Completed:** 290
 - **Current #1 Glowing Lightbulb:** Sim #151 — **Sci02: 12-1 Mom Top-4 + 9m WideStale(±20%)** (Score `209.161`, Val 2017–22 `442.08%`, Vault 2023–26 `68.64%`, 5-Yr Win Rate `72.7%`)
 
 | Rank | Sim # | Strategy / ML Model | Family | Score | Val 17–22 ROI | Vault 23–26 ROI | Worst OOS DD | 5-Yr Win % |
