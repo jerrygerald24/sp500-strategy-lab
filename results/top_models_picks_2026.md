@@ -1,9 +1,13 @@
 # Anomaly-Proof Clean S&P 500 Model Predictions & 2026 Stock Picks
 
-- **Generated:** 2026-11-28 04:46:12
+- **Generated:** 2026-11-28 04:54:43
 - **Universe:** `304` Verified Point-in-Time S&P 500 Constituents (`$12` floor; pre-inclusion microcaps & ETFs/ADRs/SPACs purged)
 - **Data Through:** `2026-11-13` | **Regime:** PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)
-- **Simulations Audited:** 1741
+- **Simulations Audited:** 1781
+
+## Sim #1766: PIT12 #1641 TSL-22% Sensitivity [Mean-0.30*Std, 0-Lag 42d, k=5, Keep2.2x, TSL22%] (`ensemble`)
+- **Score:** `122.971` | **Full 26-Yr ROI:** `20645.45%` | **Val Ex-Top2:** `38.24%` (Raw `73.93%`) | **Vault 23–26 Ex-Top2:** `75.79%` (Raw `159.19%`) | **5-Yr Win Rate:** `95.5%`
+- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, ZBRA, EA, MTD, PAYC` (Rebalance: `42d`, Cash Shield: `0.0%`)
 
 ## Sim #1117: Evo-W46.7: #632 [W, k=3, Stale=6m] (`gbdt_ml`)
 - **Score:** `116.713` | **Full 26-Yr ROI:** `27859.37%` | **Val Ex-Top2:** `82.94%` (Raw `114.68%`) | **Vault 23–26 Ex-Top2:** `50.53%` (Raw `110.42%`) | **5-Yr Win Rate:** `95.5%`
@@ -13,13 +17,9 @@
 - **Score:** `114.73` | **Full 26-Yr ROI:** `3423.66%` | **Val Ex-Top2:** `53.02%` (Raw `90.04%`) | **Vault 23–26 Ex-Top2:** `64.64%` (Raw `143.26%`) | **5-Yr Win Rate:** `100.0%`
 - **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, ZBRA, EA, MTD, PAYC` (Rebalance: `42d`, Cash Shield: `0.0%`)
 
-## Sim #1653: PIT11 Orthogonal Hepta EX-MEGACAP-9 [No Mag7/AVGO/AMD, 0-Lag 42d, k=5, Keep2.2x, TSL25%] (`ensemble`)
-- **Score:** `112.068` | **Full 26-Yr ROI:** `3636.44%` | **Val Ex-Top2:** `65.19%` (Raw `103.36%`) | **Vault 23–26 Ex-Top2:** `51.59%` (Raw `122.91%`) | **5-Yr Win Rate:** `100.0%`
+## Sim #1757: PIT12 Championship Hepta [Mean-0.36*Std, 0-Lag 42d, k=5, Keep2.2x, TSL25%] (`ensemble`)
+- **Score:** `113.864` | **Full 26-Yr ROI:** `3768.92%` | **Val Ex-Top2:** `28.17%` (Raw `64.63%`) | **Vault 23–26 Ex-Top2:** `77.71%` (Raw `162.79%`) | **5-Yr Win Rate:** `100.0%`
 - **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, ZBRA, EA, MTD, PAYC` (Rebalance: `42d`, Cash Shield: `0.0%`)
-
-## Sim #1649: PIT11 Orthogonal Hybrid PoE+Consensus [Hexa+#1624, 0-Lag 42d, k=5, Keep2.2x, TSL25%] (`ensemble`)
-- **Score:** `110.983` | **Full 26-Yr ROI:** `4404.01%` | **Val Ex-Top2:** `38.97%` (Raw `75.39%`) | **Vault 23–26 Ex-Top2:** `62.92%` (Raw `141.3%`) | **5-Yr Win Rate:** `100.0%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, ZBRA, MTD, PAYC, EXPE` (Rebalance: `42d`, Cash Shield: `0.0%`)
 
 ## Sim #416: Evo-W17.7: #336 [D, k=2, Stale=0m] (`neural_grn`)
 - **Score:** `103.562` | **Full 26-Yr ROI:** `2082.0%` | **Val Ex-Top2:** `126.15%` (Raw `189.72%`) | **Vault 23–26 Ex-Top2:** `44.6%` (Raw `84.23%`) | **5-Yr Win Rate:** `86.4%`
