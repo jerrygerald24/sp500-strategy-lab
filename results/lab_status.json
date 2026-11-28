@@ -1,1 +1,1 @@
-{"state": "running", "current_wave": 28, "current_sim": 626, "current_focus": "Wave 28: Adaptive ML/Neural Evolution", "current_regime": "Broad Bull Tape (VIX 17.7, Breadth>200d 60%)", "target_runs": 1000, "elapsed_min": 49.6, "rate_per_hour": 756}
+{"state": "running", "current_wave": 29, "current_sim": 644, "current_focus": "Scientist Custom Wave (wave_scientist_04_neural_regime_meta_switcher.py)", "current_regime": "Broad Bull Tape (VIX 17.7, Breadth>200d 60%)", "target_runs": 1000, "elapsed_min": 51.7, "rate_per_hour": 747}
