@@ -1,10 +1,166 @@
 {
-  "generated_at": "2026-11-28 02:22:39",
+  "generated_at": "2026-11-28 02:31:15",
   "universe": "Point-in-Time Clean S&P 500 (304 verified constituents, $12 buy floor, pre-inclusion masked)",
   "market_data_through": "2026-11-13",
   "current_regime": "PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)",
-  "total_simulations_evaluated": 1080,
+  "total_simulations_evaluated": 1122,
   "models": [
+    {
+      "sim_id": 1117,
+      "name": "Evo-W46.7: #632 [W, k=3, Stale=6m]",
+      "family": "gbdt_ml",
+      "filament_score": 116.713,
+      "full_26yr_roi_pct": 27859.37,
+      "val_2017_22_ex_top2_roi_pct": 82.94,
+      "val_2017_22_raw_roi_pct": 114.68,
+      "vault_2023_26_ex_top2_roi_pct": 50.53,
+      "vault_2023_26_raw_roi_pct": 110.42,
+      "win_rate_5yr_pct": 95.5,
+      "top1_profit_share_pct": 23.65,
+      "params": {
+        "mode": "gbdt_ml",
+        "engine": "lightgbm",
+        "target_mode": "downside_safe_60d",
+        "feat_indices": [
+          0,
+          1,
+          4,
+          5,
+          10,
+          11,
+          12
+        ],
+        "n_estimators": 110,
+        "max_depth": 5,
+        "learning_rate": 0.045,
+        "shrinkage_prior": 0.03,
+        "top_n": 3,
+        "selection_model": "all",
+        "rebalance_days": 21,
+        "cadence": "weekly",
+        "weekday": 4,
+        "stale_months": 6,
+        "stale_bracket_pct": 18.0,
+        "seed": 4606,
+        "leverage": 1.0,
+        "tsl_pct": 0.0,
+        "tsl_reinvest": false
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "PAYC",
+            "EA",
+            "STT"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0662,
+            0.0601,
+            0.0581
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "EA",
+            "HPE",
+            "STT"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1055,
+            0.058,
+            0.0522
+          ]
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "HPE",
+            "EA",
+            "LLY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0658,
+            0.0407,
+            0.0216
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "HPE",
+            "WBD",
+            "EA"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1181,
+            0.1158,
+            0.0465
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "WBD",
+            "VLO",
+            "HPE"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1041,
+            0.0636,
+            0.0273
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "WBD",
+            "VLO",
+            "PAYC"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1118,
+            0.0634,
+            0.0284
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "WBD",
+            "HPE",
+            "EXPD"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1313,
+            0.0575,
+            0.0402
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "WBD",
+            "MTD",
+            "PAYC"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1344,
+            0.0907,
+            0.0373
+          ]
+        }
+      ]
+    },
     {
       "sim_id": 632,
       "name": "Evo-W26.3: #565 [W, k=3, Stale=6m]",
@@ -423,116 +579,6 @@
             "MTD",
             "ACN",
             "PM"
-          ],
-          "cash_reserve_pct": 0.0
-        }
-      ]
-    },
-    {
-      "sim_id": 755,
-      "name": "PIT03 Golden-7 Tri-Ensemble [k=4, 21d Monthly, Keep2.2x, TSL25%]",
-      "family": "ensemble",
-      "filament_score": 84.717,
-      "full_26yr_roi_pct": 10765.25,
-      "val_2017_22_ex_top2_roi_pct": 20.08,
-      "val_2017_22_raw_roi_pct": 55.2,
-      "vault_2023_26_ex_top2_roi_pct": 38.08,
-      "vault_2023_26_raw_roi_pct": 69.15,
-      "win_rate_5yr_pct": 95.5,
-      "top1_profit_share_pct": 14.15,
-      "params": {
-        "mode": "custom_callable",
-        "variant": "tri_ensemble",
-        "sub_name": "golden7",
-        "top_n": 4,
-        "rebalance_days": 21,
-        "keep_mult": 2.2,
-        "vol_target": false,
-        "leverage": 1.0,
-        "tsl_pct": 25.0,
-        "tsl_reinvest": true,
-        "calm_50": false,
-        "exclude_tickers": "",
-        "seed": 9100
-      },
-      "recent_weekly_predictions": [
-        {
-          "date": "2026-09-21",
-          "tickers": [
-            "STT",
-            "PAYC",
-            "EA",
-            "VLO"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "EA",
-            "STT",
-            "PAYC",
-            "INTC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "EA",
-            "HPE",
-            "WBD",
-            "WELL"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "HPE",
-            "WBD",
-            "EA",
-            "VLO"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "WBD",
-            "VLO",
-            "EA",
-            "CNC"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "WBD",
-            "VLO",
-            "CNC",
-            "EA"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "WBD",
-            "EA",
-            "HPE",
-            "EXPD"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "WBD",
-            "EA",
-            "MTD",
-            "PAYC"
           ],
           "cash_reserve_pct": 0.0
         }
