@@ -902,8 +902,10 @@ def main():
                     if old_id not in keep_ids:
                         score_cache.pop(old_id, None)
 
-            is_new_top5 = len(history) < 5 or eval_out["filament_score"] >= sorted([float(x["filament_score"]) for x in history], reverse=True)[min(4, len(history) - 1)]
-            curve_obj = execute_spec(data, spec, score_cache, custom_factories, sim_id, collect_curve=True).get("curve") if is_new_top5 else None
+            scores_sorted = sorted([float(x["filament_score"]) for x in history], reverse=True) if history else []
+            is_new_top5 = len(history) < 5 or eval_out["filament_score"] >= scores_sorted[min(4, len(scores_sorted) - 1)]
+            is_new_worst2 = len(history) < 2 or eval_out["filament_score"] <= scores_sorted[-min(2, len(scores_sorted))]
+            curve_obj = execute_spec(data, spec, score_cache, custom_factories, sim_id, collect_curve=True).get("curve") if (is_new_top5 or is_new_worst2) else None
 
             rec = {
                 "sim_id": sim_id,
