@@ -144,7 +144,9 @@
                     <select id="filterFamily" onchange="renderLeaderboard()">
                         <option value="all">All Idea Families</option>
                         <option value="baseline">Baseline / Benchmark</option>
-                        <option value="heuristic">Heuristic Dip / Mom</option>
+                        <option value="heuristic">Heuristic (Cadence/Weekday/Basket)</option>
+                        <option value="sell_science">Selling Science (TSL/Stale/Never-Sell)</option>
+                        <option value="anti_pattern">💀 Anti-Patterns (What NOT to Buy/Sell)</option>
                         <option value="regime_switch">Regime Switcher</option>
                         <option value="gbdt_ml">Gradient-Boosted ML</option>
                         <option value="wic_macro">WIC Macro &amp; Durability</option>
@@ -152,11 +154,12 @@
                         <option value="ensemble">Hybrid Ensemble</option>
                     </select>
                     <select id="sortMetric" onchange="renderLeaderboard()">
-                        <option value="filament_score">Sort: Filament Score</option>
-                        <option value="oos_roi_pct">Sort: Vault OOS ROI (2023–26)</option>
-                        <option value="val_roi_pct">Sort: Validation ROI (2017–22)</option>
+                        <option value="filament_score">🏆 Sort: Best Filament Score (Ex-Anomaly)</option>
+                        <option value="worst_first">💀 Sort: Worst Filaments (Learn What Fails!)</option>
+                        <option value="oos_ex_top2_roi_pct">Sort: Vault Ex-Top-2 ROI (2023–26)</option>
+                        <option value="val_ex_top2_roi_pct">Sort: Val Ex-Top-2 ROI (2017–22)</option>
+                        <option value="oos_roi_pct">Sort: Vault Raw ROI (2023–26)</option>
                         <option value="win_rate_5yr_pct">Sort: 5-Yr Window Win Rate %</option>
-                        <option value="full_roi_pct">Sort: Full 2000–2026 ROI %</option>
                     </select>
                 </div>
             </div>
@@ -166,9 +169,9 @@
                         <th>Sim #</th>
                         <th>Strategy / ML Architecture</th>
                         <th>Family</th>
-                        <th>Score <span class="help-tip">?<span class="help-text">Composite risk-adjusted discovery score across multi-regime eras, 5-yr windows, drawdown penalty, and anti-concentration.</span></span></th>
-                        <th>Val 17–22</th>
-                        <th>Vault 23–26</th>
+                        <th>Score <span class="help-tip">?<span class="help-text">Anomaly-proof score driven 65% by Leave-Top-2-Out ROI (strips 2 luckiest stocks in every era!) + 35% Raw ROI, penalized for MaxDD and concentration.</span></span></th>
+                        <th>Val Ex-Top2 <span class="help-tip">?<span class="help-text">2017–2022 ROI AFTER deleting the 2 biggest winning stocks! Raw ROI shown below.</span></span></th>
+                        <th>Vault Ex-Top2 <span class="help-tip">?<span class="help-text">2023–2026 Out-of-Sample ROI AFTER deleting the 2 biggest winning stocks!</span></span></th>
                         <th>OOS MaxDD</th>
                         <th>5Yr Win%</th>
                     </tr>
@@ -185,11 +188,13 @@
     <script>
         const FAMILY_META = {
             baseline:      { label: 'Baseline',            color: '#94a3b8' },
-            heuristic:     { label: 'Heuristic',           color: '#38bdf8' },
+            heuristic:     { label: 'Heuristic Params',    color: '#38bdf8' },
+            sell_science:  { label: 'Selling Science',     color: '#06b6d4' },
+            anti_pattern:  { label: '💀 Bad / Anti-Pattern', color: '#ef4444' },
             regime_switch: { label: 'Regime Switcher',     color: '#f59e0b' },
             gbdt_ml:       { label: 'Gradient Boosted ML', color: '#22c55e' },
             wic_macro:     { label: 'WIC Macro/Durability',color: '#a855f7' },
-            neural_grn:    { label: 'PyTorch Neural GRN',  color: '#f43f5e' },
+            neural_grn:    { label: 'PyTorch Neural GRN',  color: '#ec4899' },
             ensemble:      { label: 'Hybrid Ensemble',     color: '#eab308' }
         };
 
@@ -456,21 +461,27 @@
             const fam = document.getElementById('filterFamily').value;
             const sortKey = document.getElementById('sortMetric').value;
             let list = fam === 'all' ? [...allExps] : allExps.filter(e => e.family === fam);
-            list.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
+            if (sortKey === 'worst_first') {
+                list.sort((a, b) => (a.filament_score || 0) - (b.filament_score || 0));
+            } else {
+                list.sort((a, b) => (b[sortKey] ?? -999) - (a[sortKey] ?? -999));
+            }
             const top = list.slice(0, 80);
 
             const tbody = document.getElementById('leaderboardBody');
             tbody.innerHTML = top.map(e => {
                 const meta = FAMILY_META[e.family] || FAMILY_META.heuristic;
                 const worstDd = Math.min(e.val_max_dd_pct || 0, e.oos_max_dd_pct || 0);
+                const vex = e.val_ex_top2_roi_pct ?? e.val_roi_pct;
+                const oex = e.oos_ex_top2_roi_pct ?? e.oos_roi_pct;
                 return `
                     <tr class="clickable" onclick="inspectExperiment(${e.sim_id})">
                         <td><strong>#${e.sim_id}</strong></td>
                         <td><strong>${e.name}</strong><div class="sub" style="font-size:11px;">${e.summary || ''}</div></td>
                         <td><span class="badge" style="background:${meta.color}22; color:${meta.color}; border:1px solid ${meta.color}55;">${meta.label}</span></td>
-                        <td style="color:#facc15; font-weight:700;">${Number(e.filament_score).toFixed(2)}</td>
-                        <td style="color:${e.val_roi_pct >= 0 ? '#22c55e' : '#f43f5e'}">${e.val_roi_pct}%</td>
-                        <td style="color:${e.oos_roi_pct >= 0 ? '#38bdf8' : '#f43f5e'}; font-weight:600;">${e.oos_roi_pct}%</td>
+                        <td style="color:${e.filament_score >= 45 ? '#facc15' : '#f87171'}; font-weight:700;">${Number(e.filament_score).toFixed(2)}</td>
+                        <td style="color:${vex >= 0 ? '#22c55e' : '#f43f5e'}"><strong>${vex}%</strong><div class="sub" style="font-size:10.5px;">Raw: ${e.val_roi_pct}%</div></td>
+                        <td style="color:${oex >= 0 ? '#38bdf8' : '#f43f5e'}"><strong>${oex}%</strong><div class="sub" style="font-size:10.5px;">Raw: ${e.oos_roi_pct}%</div></td>
                         <td style="color:#f87171">${worstDd.toFixed(1)}%</td>
                         <td>${e.win_rate_5yr_pct}%</td>
                     </tr>
