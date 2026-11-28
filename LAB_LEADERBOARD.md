@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 00:50:44
+- **Updated:** 2026-11-28 00:51:15
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 70
+- **Total Simulations Completed:** 83
 - **#1 Anomaly-Proof Champion:** Sim #25 — **Calm-50% 12-1 Momentum Top-8** (Score `50.023`, Val Ex-Top2 `21.26%` [Raw `27.42%`], Vault Ex-Top2 `27.5%` [Raw `38.58%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -12,18 +12,18 @@
 | 1 | #25 | Calm-50% 12-1 Momentum Top-8 | `heuristic` | **50.02** | **21.26%** (27.42%) | **27.5%** (38.58%) | -34.0% | 95.5% |
 | 2 | #7 | Weekly (Thu) Dip-Buying Top-5 (5d Losers) | `heuristic` | **42.62** | **25.87%** (29.56%) | **23.08%** (28.85%) | -38.4% | 95.5% |
 | 3 | #18 | Single-Stock Gamble: Bottom-1 Weekly Loser (k=1) | `anti_pattern` | **40.38** | **30.64%** (39.32%) | **15.19%** (19.56%) | -37.3% | 90.9% |
-| 4 | #58 | Friday Dip-8 + 12m Stale(±15%) | `sell_science` | **39.09** | **21.39%** (27.16%) | **15.05%** (20.35%) | -35.9% | 90.9% |
-| 5 | #12 | Daily ($100/d) 1d Dip-Buying Top-5 | `heuristic` | **38.78** | **23.66%** (26.78%) | **25.45%** (29.15%) | -37.5% | 81.8% |
-| 6 | #13 | Daily ($100/d) 1d Momentum Top-5 | `heuristic` | **38.14** | **22.91%** (25.99%) | **26.33%** (32.49%) | -36.8% | 77.3% |
-| 7 | #48 | Stale Flat Rotation: 12m (±20%) on Mom Top-8 | `sell_science` | **38.01** | **16.99%** (25.02%) | **10.22%** (24.84%) | -31.8% | 81.8% |
-| 8 | #4 | Weekly (Mon) Dip-Buying Top-5 (5d Losers) | `heuristic` | **37.99** | **25.44%** (29.64%) | **22.95%** (26.15%) | -38.2% | 81.8% |
-| 9 | #9 | Weekly (Mon) Momentum Top-5 (5d Gainers) | `heuristic` | **37.91** | **23.58%** (27.25%) | **26.99%** (36.76%) | -36.3% | 72.7% |
-| 10 | #8 | Weekly (Fri) Dip-Buying Top-5 (5d Losers) | `heuristic` | **37.51** | **25.27%** (29.42%) | **22.02%** (27.32%) | -39.4% | 86.4% |
-| 11 | #23 | Quality Sharpe-6m Top-8 (k=8) | `heuristic` | **37.35** | **20.2%** (25.4%) | **25.2%** (36.02%) | -32.9% | 63.6% |
-| 12 | #66 | 💀 Overextended Blow-Off Chaser (>30% Above SMA200 + Top 5d Surge, k=3) | `anti_pattern` | **36.82** | **19.59%** (23.93%) | **27.96%** (44.1%) | -36.7% | 72.7% |
-| 13 | #11 | Weekly (Fri) Momentum Top-5 (5d Gainers) | `heuristic` | **36.67** | **22.09%** (26.03%) | **25.77%** (33.76%) | -36.5% | 72.7% |
-| 14 | #6 | Weekly (Wed) Dip-Buying Top-5 (5d Losers) | `heuristic` | **36.59** | **23.58%** (27.35%) | **22.24%** (25.95%) | -38.2% | 81.8% |
-| 15 | #68 | Smart Dip: 10d Pullback in Stocks > SMA200 + Calm-50% (k=8) | `heuristic` | **35.74** | **15.96%** (22.75%) | **16.87%** (21.37%) | -32.9% | 72.7% |
+| 4 | #79 | WIC Factor Blend v5 (k=6, Stale=0m ±15%) | `wic_macro` | **39.43** | **20.06%** (26.91%) | **23.69%** (32.23%) | -33.3% | 68.2% |
+| 5 | #58 | Friday Dip-8 + 12m Stale(±15%) | `sell_science` | **39.09** | **21.39%** (27.16%) | **15.05%** (20.35%) | -35.9% | 90.9% |
+| 6 | #12 | Daily ($100/d) 1d Dip-Buying Top-5 | `heuristic` | **38.78** | **23.66%** (26.78%) | **25.45%** (29.15%) | -37.5% | 81.8% |
+| 7 | #13 | Daily ($100/d) 1d Momentum Top-5 | `heuristic` | **38.14** | **22.91%** (25.99%) | **26.33%** (32.49%) | -36.8% | 77.3% |
+| 8 | #48 | Stale Flat Rotation: 12m (±20%) on Mom Top-8 | `sell_science` | **38.01** | **16.99%** (25.02%) | **10.22%** (24.84%) | -31.8% | 81.8% |
+| 9 | #4 | Weekly (Mon) Dip-Buying Top-5 (5d Losers) | `heuristic` | **37.99** | **25.44%** (29.64%) | **22.95%** (26.15%) | -38.2% | 81.8% |
+| 10 | #9 | Weekly (Mon) Momentum Top-5 (5d Gainers) | `heuristic` | **37.91** | **23.58%** (27.25%) | **26.99%** (36.76%) | -36.3% | 72.7% |
+| 11 | #8 | Weekly (Fri) Dip-Buying Top-5 (5d Losers) | `heuristic` | **37.51** | **25.27%** (29.42%) | **22.02%** (27.32%) | -39.4% | 86.4% |
+| 12 | #23 | Quality Sharpe-6m Top-8 (k=8) | `heuristic` | **37.35** | **20.2%** (25.4%) | **25.2%** (36.02%) | -32.9% | 63.6% |
+| 13 | #72 | WIC Compounder Momentum + Durability (k=10, Monthly) + 12m Stale(±18%) | `wic_macro` | **36.93** | **17.14%** (23.9%) | **13.0%** (23.5%) | -31.9% | 77.3% |
+| 14 | #66 | 💀 Overextended Blow-Off Chaser (>30% Above SMA200 + Top 5d Surge, k=3) | `anti_pattern` | **36.82** | **19.59%** (23.93%) | **27.96%** (44.1%) | -36.7% | 72.7% |
+| 15 | #11 | Weekly (Fri) Momentum Top-5 (5d Gainers) | `heuristic` | **36.67** | **22.09%** (26.03%) | **25.77%** (33.76%) | -36.5% | 72.7% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
