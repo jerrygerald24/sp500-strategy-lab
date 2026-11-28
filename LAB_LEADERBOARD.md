@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:17:36
+- **Updated:** 2026-11-28 01:17:59
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 360
+- **Total Simulations Completed:** 364
 - **#1 Anomaly-Proof Champion:** Sim #298 — **PIT-NeuralGRN W12.1: d=16 [downside_safe_60d, k=12, Stale=12m]** (Score `57.761`, Val Ex-Top2 `35.5%` [Raw `53.59%`], Vault Ex-Top2 `24.77%` [Raw `47.98%`], 5-Yr Win `68.2%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -12,18 +12,18 @@
 | 1 | #298 | PIT-NeuralGRN W12.1: d=16 [downside_safe_60d, k=12, Stale=12m] | `neural_grn` | **57.76** | **35.5%** (53.59%) | **24.77%** (47.98%) | -29.2% | 68.2% |
 | 2 | #323 | PIT-NeuralGRN W13.1: d=24 [downside_safe_60d, k=6, Stale=12m] | `neural_grn` | **56.21** | **20.86%** (35.16%) | **34.99%** (55.03%) | -36.1% | 86.4% |
 | 3 | #336 | Evo-W14.2: #323 [W, k=3, Stale=12m] | `neural_grn` | **53.39** | **21.13%** (56.41%) | **24.89%** (65.79%) | -27.6% | 86.4% |
-| 4 | #256 | Active PyTorch VSN-GRN Conviction [Semi-Annual 126d, d=32, fwd_60d_rank, k=6] | `neural_grn` | **53.19** | **70.8%** (98.98%) | **21.84%** (33.26%) | -37.6% | 59.1% |
-| 5 | #219 | PIT-ML W9.3: LIGHTGBM [fwd_60d_rank, k=8, Stale=0m] | `gbdt_ml` | **52.75** | **24.08%** (29.8%) | **30.09%** (39.34%) | -34.0% | 95.5% |
-| 6 | #342 | Evo-W14.8: #256 [M, k=10, Stale=9m] | `neural_grn` | **51.01** | **55.36%** (73.0%) | **11.88%** (30.18%) | -32.1% | 77.3% |
-| 7 | #25 | Calm-50% 12-1 Momentum Top-8 | `heuristic` | **50.02** | **21.26%** (27.42%) | **27.5%** (38.58%) | -34.0% | 95.5% |
-| 8 | #120 | HISTGB PIT-Ranker v12 [downside_safe_60d, k=12, W, Stale=0m] | `gbdt_ml` | **49.79** | **23.48%** (28.13%) | **27.72%** (36.94%) | -33.5% | 90.9% |
-| 9 | #140 | PyTorch PIT-VSN/GRN v7 [d=48, sharpe_20d, k=12, Stale=0m] | `neural_grn` | **49.43** | **24.25%** (28.49%) | **26.53%** (34.36%) | -34.0% | 90.9% |
-| 10 | #313 | Evo-W13.4: #250 [M, k=10, Stale=18m] | `gbdt_ml` | **48.64** | **34.6%** (47.87%) | **2.91%** (12.03%) | -31.2% | 90.9% |
-| 11 | #170 | PIT-ML W7.4: LIGHTGBM [downside_safe_60d, k=12, Stale=0m] | `gbdt_ml` | **48.58** | **22.12%** (27.06%) | **28.36%** (36.16%) | -35.9% | 95.5% |
-| 12 | #289 | Evo-W12.5: #139 [D, k=4, Stale=0m] | `neural_grn` | **48.37** | **45.92%** (81.53%) | **7.44%** (16.85%) | -30.4% | 68.2% |
-| 13 | #139 | PyTorch PIT-VSN/GRN v6 [d=32, downside_safe_60d, k=10, Stale=0m] | `neural_grn` | **47.34** | **24.82%** (28.19%) | **23.27%** (28.56%) | -36.7% | 100.0% |
-| 14 | #217 | PIT-ML W9.1: HISTGB [downside_safe_60d, k=12, Stale=0m] | `gbdt_ml` | **46.77** | **24.1%** (28.51%) | **27.14%** (33.28%) | -33.9% | 81.8% |
-| 15 | #146 | PyTorch PIT-VSN/GRN v13 [d=16, cascade_sharpe, k=10, Stale=0m] | `neural_grn` | **46.24** | **23.47%** (28.16%) | **24.93%** (33.43%) | -33.8% | 86.4% |
+| 4 | #364 | Evo-W15.5: #322 [M, k=3, Stale=18m] | `gbdt_ml` | **53.21** | **13.85%** (28.43%) | **27.58%** (33.98%) | -31.0% | 95.5% |
+| 5 | #256 | Active PyTorch VSN-GRN Conviction [Semi-Annual 126d, d=32, fwd_60d_rank, k=6] | `neural_grn` | **53.19** | **70.8%** (98.98%) | **21.84%** (33.26%) | -37.6% | 59.1% |
+| 6 | #219 | PIT-ML W9.3: LIGHTGBM [fwd_60d_rank, k=8, Stale=0m] | `gbdt_ml` | **52.75** | **24.08%** (29.8%) | **30.09%** (39.34%) | -34.0% | 95.5% |
+| 7 | #342 | Evo-W14.8: #256 [M, k=10, Stale=9m] | `neural_grn` | **51.01** | **55.36%** (73.0%) | **11.88%** (30.18%) | -32.1% | 77.3% |
+| 8 | #25 | Calm-50% 12-1 Momentum Top-8 | `heuristic` | **50.02** | **21.26%** (27.42%) | **27.5%** (38.58%) | -34.0% | 95.5% |
+| 9 | #120 | HISTGB PIT-Ranker v12 [downside_safe_60d, k=12, W, Stale=0m] | `gbdt_ml` | **49.79** | **23.48%** (28.13%) | **27.72%** (36.94%) | -33.5% | 90.9% |
+| 10 | #140 | PyTorch PIT-VSN/GRN v7 [d=48, sharpe_20d, k=12, Stale=0m] | `neural_grn` | **49.43** | **24.25%** (28.49%) | **26.53%** (34.36%) | -34.0% | 90.9% |
+| 11 | #313 | Evo-W13.4: #250 [M, k=10, Stale=18m] | `gbdt_ml` | **48.64** | **34.6%** (47.87%) | **2.91%** (12.03%) | -31.2% | 90.9% |
+| 12 | #170 | PIT-ML W7.4: LIGHTGBM [downside_safe_60d, k=12, Stale=0m] | `gbdt_ml` | **48.58** | **22.12%** (27.06%) | **28.36%** (36.16%) | -35.9% | 95.5% |
+| 13 | #289 | Evo-W12.5: #139 [D, k=4, Stale=0m] | `neural_grn` | **48.37** | **45.92%** (81.53%) | **7.44%** (16.85%) | -30.4% | 68.2% |
+| 14 | #139 | PyTorch PIT-VSN/GRN v6 [d=32, downside_safe_60d, k=10, Stale=0m] | `neural_grn` | **47.34** | **24.82%** (28.19%) | **23.27%** (28.56%) | -36.7% | 100.0% |
+| 15 | #217 | PIT-ML W9.1: HISTGB [downside_safe_60d, k=12, Stale=0m] | `gbdt_ml` | **46.77** | **24.1%** (28.51%) | **27.14%** (33.28%) | -33.9% | 81.8% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
