@@ -27,7 +27,9 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from lab_engine import TRAIN_END_DATE, fit_gbdt_weekly_scores, fit_neural_grn_weekly_scores
+from lab_engine import fit_gbdt_weekly_scores, fit_neural_grn_weekly_scores
+
+TRAIN_END_DATE = "2016-09-30"
 
 
 class TemporalAttentionGRN(nn.Module):
