@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 00:49:14
+- **Updated:** 2026-11-28 00:49:31
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 30
+- **Total Simulations Completed:** 40
 - **#1 Anomaly-Proof Champion:** Sim #25 — **Calm-50% 12-1 Momentum Top-8** (Score `50.023`, Val Ex-Top2 `21.26%` [Raw `27.42%`], Vault Ex-Top2 `27.5%` [Raw `38.58%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -29,8 +29,8 @@
 
 | Sim # | Mistake / Anti-Pattern | Score | Val Ex-Top2 (Raw) | Vault Ex-Top2 (Raw) | Worst DD | 5-Yr Win % |
 |---:|---|---:|---:|---:|---:|---:|
+| #38 | Premature Sell: Dump All Red Lots (<=0%) After 1 Month (Dip-8) | **-2.76** | 4.77% (14.96%) | 11.67% (25.0%) | -33.0% | 40.9% |
 | #19 | 12-1 Momentum Top-1 Single Stock (k=1) | **-0.50** | 7.88% (19.12%) | 12.07% (61.78%) | -41.9% | 54.5% |
-| #1 | PIT S&P 500 Equal-Weight Benchmark (Weekly Mon) | **14.72** | 22.49% (23.7%) | 26.5% (28.37%) | -35.7% | 0.0% |
-| #30 | TSL-8% -> Park in Cash (12-1 Mom Top-8) | **17.76** | 7.85% (8.36%) | 4.74% (5.38%) | -3.7% | 9.1% |
-| #20 | 12-1 Momentum Top-5 (k=5) | **19.82** | 16.53% (24.65%) | 14.35% (40.92%) | -35.7% | 63.6% |
-| #2 | PIT S&P 500 Equal-Weight (Daily $100/d) | **20.12** | 22.32% (23.52%) | 26.39% (28.25%) | -35.9% | 18.2% |
+| #36 | TSL-18% -> Reinvest into Quality-Mom (12-1 Mom Top-8) | **12.37** | 0.19% (19.92%) | 2.17% (12.3%) | -31.3% | 45.5% |
+| #39 | Premature Sell: Dump All Red Lots (<=0%) After 2 Months (Dip-8) | **12.70** | 9.04% (19.31%) | 14.12% (25.66%) | -32.6% | 50.0% |
+| #40 | Premature Sell: Dump All Red Lots (<=0%) After 2 Months (Mom-8) | **13.47** | 4.86% (15.53%) | 14.66% (29.49%) | -32.2% | 54.5% |
