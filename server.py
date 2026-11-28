@@ -9,9 +9,10 @@ from pydantic import BaseModel
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+CLEAN_PKL = BASE_DIR / "data" / "sp500_pit_clean_matrix.pkl"
 FULL_PKL = BASE_DIR / "data" / "sp500_full_matrix.pkl"
 TEN_YR_PKL = BASE_DIR / "data" / "sp500_10yr_matrix.pkl"
-MATRIX_PKL = FULL_PKL if FULL_PKL.exists() else TEN_YR_PKL
+MATRIX_PKL = CLEAN_PKL if CLEAN_PKL.exists() else (FULL_PKL if FULL_PKL.exists() else TEN_YR_PKL)
 
 LAB_EXP_PATH = BASE_DIR / "data" / "lab_experiments.jsonl"
 LAB_CHAMP_PATH = BASE_DIR / "data" / "lab_champions.json"
