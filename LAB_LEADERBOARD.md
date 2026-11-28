@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 04:20:04
+- **Updated:** 2026-11-28 04:22:17
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 1620
+- **Total Simulations Completed:** 1630
 - **#1 Anomaly-Proof Champion:** Sim #1117 — **Evo-W46.7: #632 [W, k=3, Stale=6m]** (Score `116.713`, Val Ex-Top2 `82.94%` [Raw `114.68%`], Vault Ex-Top2 `50.53%` [Raw `110.42%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -17,13 +17,13 @@
 | 6 | #1281 | PIT07 Hexa-Consensus [6 WIC Champs, Mean-0.30*Std, Fri, k=6, 42d, Keep2.2x, TSL25%] | `ensemble` | **102.05** | **49.18%** (74.36%) | **52.3%** (114.46%) | -21.3% | 95.5% |
 | 7 | #1552 | PIT10 #1468 + Tenure Harvest (Max 4 Windows) [0-Lag 42d, k=5, Keep2.0x, TSL25%] | `ensemble` | **99.64** | **50.06%** (81.88%) | **43.43%** (115.49%) | -24.9% | 100.0% |
 | 8 | #1287 | PIT07 Buffered #1117 Upgrade [Golden-7 WIC LGBM, Fri, k=4, 21d, Keep2.0x, TSL25%] | `gbdt_ml` | **99.39** | **46.29%** (69.3%) | **45.63%** (127.66%) | -37.6% | 95.5% |
-| 9 | #1465 | PIT09 Hybrid PoE+Consensus Hexa [0-Lag Mon 31d, k=4, Keep2.0x, TSL25%] | `ensemble` | **98.57** | **26.29%** (63.9%) | **73.28%** (131.93%) | -30.9% | 95.5% |
-| 10 | #1464 | PIT09 Hybrid PoE+Consensus Hexa [0-Lag Mon 21d, k=3, Keep1.8x, TSL25%] | `ensemble` | **98.18** | **33.46%** (75.89%) | **79.24%** (151.79%) | -38.9% | 100.0% |
-| 11 | #1257 | Evo-W52.6: #830 [W, k=8, Stale=6m] | `neural_grn` | **97.39** | **126.49%** (187.01%) | **34.84%** (58.24%) | -38.5% | 77.3% |
-| 12 | #1378 | PIT08 Exact-4w-Fri #1117 [Golden-7 WIC LGBM, True 4w-Fri 19d, k=3, Keep1.8x, TSL25%] | `gbdt_ml` | **95.37** | **90.95%** (141.75%) | **13.46%** (55.04%) | -41.3% | 95.5% |
-| 13 | #757 | PIT03 Golden-7 Tri-Ensemble [k=6, 42d Bi-Monthly, Keep2.2x, TSL25%] | `ensemble` | **95.35** | **80.82%** (116.09%) | **19.3%** (77.63%) | -26.6% | 86.4% |
-| 14 | #1482 | Evo-W62.8: #746 [W, k=4, Stale=12m] | `neural_grn` | **90.53** | **47.06%** (92.84%) | **91.47%** (154.71%) | -29.6% | 45.5% |
-| 15 | #1095 | PIT05 Penta-Consensus [Mean-0.30*Std, k=4, 21d Monthly, Keep2.2x, TSL25%] | `ensemble` | **90.06** | **58.7%** (101.28%) | **41.16%** (116.02%) | -43.8% | 95.5% |
+| 9 | #1624 | PIT-ML W68.1: LIGHTGBM [downside_safe_60d, k=6, Stale=12m] | `gbdt_ml` | **98.62** | **103.11%** (134.04%) | **20.89%** (60.42%) | -33.1% | 90.9% |
+| 10 | #1465 | PIT09 Hybrid PoE+Consensus Hexa [0-Lag Mon 31d, k=4, Keep2.0x, TSL25%] | `ensemble` | **98.57** | **26.29%** (63.9%) | **73.28%** (131.93%) | -30.9% | 95.5% |
+| 11 | #1464 | PIT09 Hybrid PoE+Consensus Hexa [0-Lag Mon 21d, k=3, Keep1.8x, TSL25%] | `ensemble` | **98.18** | **33.46%** (75.89%) | **79.24%** (151.79%) | -38.9% | 100.0% |
+| 12 | #1257 | Evo-W52.6: #830 [W, k=8, Stale=6m] | `neural_grn` | **97.39** | **126.49%** (187.01%) | **34.84%** (58.24%) | -38.5% | 77.3% |
+| 13 | #1378 | PIT08 Exact-4w-Fri #1117 [Golden-7 WIC LGBM, True 4w-Fri 19d, k=3, Keep1.8x, TSL25%] | `gbdt_ml` | **95.37** | **90.95%** (141.75%) | **13.46%** (55.04%) | -41.3% | 95.5% |
+| 14 | #757 | PIT03 Golden-7 Tri-Ensemble [k=6, 42d Bi-Monthly, Keep2.2x, TSL25%] | `ensemble` | **95.35** | **80.82%** (116.09%) | **19.3%** (77.63%) | -26.6% | 86.4% |
+| 15 | #1482 | Evo-W62.8: #746 [W, k=4, Stale=12m] | `neural_grn` | **90.53** | **47.06%** (92.84%) | **91.47%** (154.71%) | -29.6% | 45.5% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
