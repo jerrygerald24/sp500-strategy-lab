@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:08:52
+- **Updated:** 2026-11-28 01:09:16
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 230
+- **Total Simulations Completed:** 240
 - **#1 Anomaly-Proof Champion:** Sim #219 — **PIT-ML W9.3: LIGHTGBM [fwd_60d_rank, k=8, Stale=0m]** (Score `52.751`, Val Ex-Top2 `24.08%` [Raw `29.8%`], Vault Ex-Top2 `30.09%` [Raw `39.34%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -29,8 +29,8 @@
 
 | Sim # | Mistake / Anti-Pattern | Score | Val Ex-Top2 (Raw) | Vault Ex-Top2 (Raw) | Worst DD | 5-Yr Win % |
 |---:|---|---:|---:|---:|---:|---:|
-| #230 | 💀 Active Weekly Wild-20% 1d FOMO Chaser (k=2, Full Weekly Rebal) | **-54.69** | -38.28% (55.21%) | -51.2% (-33.6%) | -47.4% | 31.8% |
-| #166 | Evo-W7.8: #156 [W, k=12, Stale=6m] | **-3.23** | 7.32% (26.88%) | 1.16% (37.61%) | -33.9% | 45.5% |
-| #38 | Premature Sell: Dump All Red Lots (<=0%) After 1 Month (Dip-8) | **-2.76** | 4.77% (14.96%) | 11.67% (25.0%) | -33.0% | 40.9% |
-| #19 | 12-1 Momentum Top-1 Single Stock (k=1) | **-0.50** | 7.88% (19.12%) | 12.07% (61.78%) | -41.9% | 54.5% |
-| #52 | TSL-15% WITH Never-Sell Compounders [AAPL,MSFT,COST,LLY,BRK-B,LIN,ORLY] | **-0.34** | 8.78% (12.12%) | 4.17% (8.23%) | -11.5% | 9.1% |
+| #231 | 💀 Leveraged 1.6x Weekly Wild-20% FOMO Chaser (k=2) | **-119.51** | -100.0% (32.4%) | -76.67% (-54.39%) | -69.3% | 27.3% |
+| #233 | 💀 Leveraged 1.5x Falling-Knife Catcher (k=3, >20% Below SMA200) | **-106.15** | -72.07% (-28.73%) | -37.79% (-11.82%) | -94.6% | 59.1% |
+| #237 | 💀 Leveraged 1.75x Unhedged High-Vol Momentum Through Crashes (k=3) | **-74.12** | -11.33% (83.18%) | -100.0% (15.05%) | -65.6% | 45.5% |
+| #235 | 💀 Daily High-Turnover Churn: Rebalance 100% Every 2 Days on 1d Spikes (k=2) | **-68.02** | -49.41% (-26.62%) | -13.62% (12.69%) | -56.7% | 0.0% |
+| #232 | 💀 Active Falling-Knife All-In: Top-2 Crashing >25% Below SMA200 (Monthly Rebal) | **-68.02** | -48.88% (-31.32%) | -18.14% (11.29%) | -72.1% | 40.9% |
