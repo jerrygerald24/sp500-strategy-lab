@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:55:36
+- **Updated:** 2026-11-28 01:55:51
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 870
+- **Total Simulations Completed:** 874
 - **#1 Anomaly-Proof Champion:** Sim #632 — **Evo-W26.3: #565 [W, k=3, Stale=6m]** (Score `109.059`, Val Ex-Top2 `37.4%` [Raw `113.16%`], Vault Ex-Top2 `57.37%` [Raw `161.85%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
