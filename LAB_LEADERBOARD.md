@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 00:55:20
+- **Updated:** 2026-11-28 00:55:36
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 136
+- **Total Simulations Completed:** 137
 - **#1 Anomaly-Proof Champion:** Sim #25 — **Calm-50% 12-1 Momentum Top-8** (Score `50.023`, Val Ex-Top2 `21.26%` [Raw `27.42%`], Vault Ex-Top2 `27.5%` [Raw `38.58%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -11,19 +11,19 @@
 |---:|---:|---|---|---:|---:|---:|---:|---:|
 | 1 | #25 | Calm-50% 12-1 Momentum Top-8 | `heuristic` | **50.02** | **21.26%** (27.42%) | **27.5%** (38.58%) | -34.0% | 95.5% |
 | 2 | #120 | HISTGB PIT-Ranker v12 [downside_safe_60d, k=12, W, Stale=0m] | `gbdt_ml` | **49.79** | **23.48%** (28.13%) | **27.72%** (36.94%) | -33.5% | 90.9% |
-| 3 | #110 | LIGHTGBM PIT-Ranker v2 [downside_safe_60d, k=12, W, Stale=0m] | `gbdt_ml` | **44.79** | **23.96%** (28.6%) | **24.68%** (29.89%) | -35.1% | 86.4% |
-| 4 | #132 | HISTGB PIT-Ranker v24 [fwd_60d_rank, k=5, W, Stale=12m] | `gbdt_ml` | **43.17** | **14.02%** (24.73%) | **23.1%** (32.78%) | -30.9% | 90.9% |
-| 5 | #136 | PyTorch PIT-VSN/GRN v3 [d=24, sharpe_20d, k=8, Stale=12m] | `neural_grn` | **42.84** | **19.89%** (26.85%) | **14.82%** (18.97%) | -32.7% | 86.4% |
-| 6 | #7 | Weekly (Thu) Dip-Buying Top-5 (5d Losers) | `heuristic` | **42.62** | **25.87%** (29.56%) | **23.08%** (28.85%) | -38.4% | 95.5% |
-| 7 | #118 | LIGHTGBM PIT-Ranker v10 [fwd_20d_rank, k=10, W, Stale=12m] | `gbdt_ml` | **42.29** | **17.33%** (24.81%) | **15.4%** (26.48%) | -32.0% | 86.4% |
-| 8 | #121 | LIGHTGBM PIT-Ranker v13 [sharpe_20d, k=8, W, Stale=12m] | `gbdt_ml` | **42.01** | **17.37%** (24.03%) | **16.69%** (27.19%) | -32.3% | 90.9% |
-| 9 | #124 | LIGHTGBM PIT-Ranker v16 [cascade_sharpe, k=8, W, Stale=12m] | `gbdt_ml` | **41.95** | **17.97%** (25.58%) | **11.53%** (19.27%) | -33.1% | 90.9% |
-| 10 | #116 | LIGHTGBM PIT-Ranker v8 [sharpe_20d, k=5, W, Stale=12m] | `gbdt_ml` | **41.94** | **18.97%** (25.32%) | **10.7%** (14.93%) | -34.4% | 95.5% |
-| 11 | #127 | LIGHTGBM PIT-Ranker v19 [fwd_60d_rank, k=12, W, Stale=9m] | `gbdt_ml` | **41.76** | **13.88%** (23.54%) | **26.78%** (36.51%) | -31.5% | 86.4% |
-| 12 | #129 | HISTGB PIT-Ranker v21 [cascade_sharpe, k=5, M, Stale=9m] | `gbdt_ml` | **41.64** | **12.05%** (20.28%) | **16.62%** (27.29%) | -32.8% | 90.9% |
-| 13 | #133 | LIGHTGBM PIT-Ranker v25 [fwd_20d_rank, k=8, W, Stale=12m] | `gbdt_ml` | **41.39** | **13.23%** (23.17%) | **23.92%** (33.61%) | -31.1% | 81.8% |
-| 14 | #131 | LIGHTGBM PIT-Ranker v23 [sharpe_20d, k=12, M, Stale=0m] | `gbdt_ml` | **40.70** | **21.86%** (25.07%) | **23.64%** (29.87%) | -35.3% | 81.8% |
-| 15 | #18 | Single-Stock Gamble: Bottom-1 Weekly Loser (k=1) | `anti_pattern` | **40.38** | **30.64%** (39.32%) | **15.19%** (19.56%) | -37.3% | 90.9% |
+| 3 | #137 | PyTorch PIT-VSN/GRN v4 [d=16, fwd_60d_rank, k=7, Stale=12m] | `neural_grn` | **45.09** | **22.08%** (28.1%) | **15.57%** (21.5%) | -34.8% | 100.0% |
+| 4 | #110 | LIGHTGBM PIT-Ranker v2 [downside_safe_60d, k=12, W, Stale=0m] | `gbdt_ml` | **44.79** | **23.96%** (28.6%) | **24.68%** (29.89%) | -35.1% | 86.4% |
+| 5 | #132 | HISTGB PIT-Ranker v24 [fwd_60d_rank, k=5, W, Stale=12m] | `gbdt_ml` | **43.17** | **14.02%** (24.73%) | **23.1%** (32.78%) | -30.9% | 90.9% |
+| 6 | #136 | PyTorch PIT-VSN/GRN v3 [d=24, sharpe_20d, k=8, Stale=12m] | `neural_grn` | **42.84** | **19.89%** (26.85%) | **14.82%** (18.97%) | -32.7% | 86.4% |
+| 7 | #7 | Weekly (Thu) Dip-Buying Top-5 (5d Losers) | `heuristic` | **42.62** | **25.87%** (29.56%) | **23.08%** (28.85%) | -38.4% | 95.5% |
+| 8 | #118 | LIGHTGBM PIT-Ranker v10 [fwd_20d_rank, k=10, W, Stale=12m] | `gbdt_ml` | **42.29** | **17.33%** (24.81%) | **15.4%** (26.48%) | -32.0% | 86.4% |
+| 9 | #121 | LIGHTGBM PIT-Ranker v13 [sharpe_20d, k=8, W, Stale=12m] | `gbdt_ml` | **42.01** | **17.37%** (24.03%) | **16.69%** (27.19%) | -32.3% | 90.9% |
+| 10 | #124 | LIGHTGBM PIT-Ranker v16 [cascade_sharpe, k=8, W, Stale=12m] | `gbdt_ml` | **41.95** | **17.97%** (25.58%) | **11.53%** (19.27%) | -33.1% | 90.9% |
+| 11 | #116 | LIGHTGBM PIT-Ranker v8 [sharpe_20d, k=5, W, Stale=12m] | `gbdt_ml` | **41.94** | **18.97%** (25.32%) | **10.7%** (14.93%) | -34.4% | 95.5% |
+| 12 | #127 | LIGHTGBM PIT-Ranker v19 [fwd_60d_rank, k=12, W, Stale=9m] | `gbdt_ml` | **41.76** | **13.88%** (23.54%) | **26.78%** (36.51%) | -31.5% | 86.4% |
+| 13 | #129 | HISTGB PIT-Ranker v21 [cascade_sharpe, k=5, M, Stale=9m] | `gbdt_ml` | **41.64** | **12.05%** (20.28%) | **16.62%** (27.29%) | -32.8% | 90.9% |
+| 14 | #133 | LIGHTGBM PIT-Ranker v25 [fwd_20d_rank, k=8, W, Stale=12m] | `gbdt_ml` | **41.39** | **13.23%** (23.17%) | **23.92%** (33.61%) | -31.1% | 81.8% |
+| 15 | #131 | LIGHTGBM PIT-Ranker v23 [sharpe_20d, k=12, M, Stale=0m] | `gbdt_ml` | **40.70** | **21.86%** (25.07%) | **23.64%** (29.87%) | -35.3% | 81.8% |
 
 ## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
 
