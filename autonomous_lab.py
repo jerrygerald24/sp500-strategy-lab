@@ -75,17 +75,17 @@ def make_score_picker(
         if selection_model != "all" and t >= 40 and len(cand) > 12:
             v = np.nan_to_num(vol_252[t, cand], nan=np.median(np.nan_to_num(vol_252[t, cand], nan=0.02)))
             if selection_model == "low_vol_50":
-                k_v = max(top_n, int(len(cand) * 0.50))
+                k_v = min(len(cand) - 1, max(1, int(len(cand) * 0.50)))
                 cand = cand[np.argpartition(v, k_v)[:k_v]]
             elif selection_model == "low_vol_20":
-                k_v = max(top_n, int(len(cand) * 0.20))
+                k_v = min(len(cand) - 1, max(1, int(len(cand) * 0.20)))
                 cand = cand[np.argpartition(v, k_v)[:k_v]]
             elif selection_model == "high_vol_20":
-                k_v = max(top_n, int(len(cand) * 0.20))
+                k_v = min(len(cand) - 1, max(1, int(len(cand) * 0.20)))
                 cand = cand[np.argpartition(v, -k_v)[-k_v:]]
             elif selection_model.startswith("keep_"):
                 frac = float(selection_model.split("_")[1])
-                k_v = max(top_n, int(len(cand) * frac))
+                k_v = min(len(cand) - 1, max(1, int(len(cand) * frac)))
                 if k_v < len(cand):
                     cand = cand[np.argpartition(v, k_v)[:k_v]]
 
@@ -97,7 +97,7 @@ def make_score_picker(
             return np.array([], dtype=np.int32), 1.0
 
         k = min(top_n, len(cand))
-        chosen = cand[np.argpartition(sc, -k)[-k:]]
+        chosen = cand if k >= len(cand) else cand[np.argpartition(sc, -k)[-k:]]
 
         cash_frac = 0.0
         if bear_cash_frac > 0.0 and (b200[t] < bear_breadth_thresh or stress[t] > bear_stress_thresh):
