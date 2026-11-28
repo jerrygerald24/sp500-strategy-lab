@@ -1,28 +1,33 @@
 # Saved Model Predictions & Current 2026 Stock Picks
 
-- **Generated:** 2026-11-27 23:23:31
+- **Generated:** 2026-11-27 23:33:25
 - **Data Through:** `2026-11-13` | **Regime:** Broad Bull Tape (VIX 17.7, Breadth>200d 60%)
-- **Simulations Audited:** 132
+- **Simulations Audited:** 231
 
-## Sim #22: 12-1 Momentum Top-5 + 9m Stale Rotation (`heuristic`)
-- **Score:** `183.799` | **Val 17–22:** `377.13%` | **Vault 23–26:** `68.23%` | **5-Yr Win Rate:** `72.7%`
+## Sim #151: Sci02: 12-1 Mom Top-4 + 9m WideStale(±20%) (`heuristic`)
+- **Score:** `209.161` | **Val 17–22:** `442.08%` | **Vault 23–26:** `68.64%` | **5-Yr Win Rate:** `72.7%`
+- **Latest Picks (2026-11-09):** `VLO, INTC, WBD, HPE` (Cash Reserve: `0.0%`)
+
+## Sim #147: Sci02: 12-1 Mom Top-5 + 9m WideStale(±22%) (`heuristic`)
+- **Score:** `195.902` | **Val 17–22:** `408.15%` | **Vault 23–26:** `69.23%` | **5-Yr Win Rate:** `72.7%`
 - **Latest Picks (2026-11-09):** `WDC, VLO, INTC, WBD, HPE` (Cash Reserve: `0.0%`)
 
-## Sim #126: Sci01: Tail-LGBM [60d, k=5] + 9m Stale (`gbdt_ml`)
-- **Score:** `168.031` | **Val 17–22:** `321.46%` | **Vault 23–26:** `40.65%` | **5-Yr Win Rate:** `100.0%`
-- **Latest Picks (2026-11-09):** `HPE, CABO, EA, GLW, INTC` (Cash Reserve: `0.0%`)
+## Sim #146: Sci02: 12-1 Mom Top-5 + 9m WideStale(±15%) (`heuristic`)
+- **Score:** `192.813` | **Val 17–22:** `398.78%` | **Vault 23–26:** `69.93%` | **5-Yr Win Rate:** `72.7%`
+- **Latest Picks (2026-11-09):** `WDC, VLO, INTC, WBD, HPE` (Cash Reserve: `0.0%`)
 
-## Sim #6: Weekly Momentum Top-5 (5d Gainers) (`heuristic`)
-- **Score:** `154.682` | **Val 17–22:** `301.84%` | **Vault 23–26:** `45.77%` | **5-Yr Win Rate:** `100.0%`
-- **Latest Picks (2026-11-09):** `RBLX, COTY, IAG, U, CKX` (Cash Reserve: `0.0%`)
+## Sim #152: Sci02: RegimeTail LGBM [blend_20_60, k=5] + 9m Stale(±15%) (`gbdt_ml`)
+- **Score:** `181.324` | **Val 17–22:** `348.88%` | **Vault 23–26:** `54.67%` | **5-Yr Win Rate:** `100.0%`
+- **Latest Picks (2026-11-09):** `VLO, WDC, GLW, EA, INTC` (Cash Reserve: `0.0%`)
 
-## Sim #32: RegimeSwitch: Mom12_1_Top5 -> Calm20_HalfCash (B200<40% / VIX>28) (`regime_switch`)
-- **Score:** `104.801` | **Val 17–22:** `197.77%` | **Vault 23–26:** `43.49%` | **5-Yr Win Rate:** `72.7%`
+## Sim #155: Sci02: RegimeTail PyTorch-GRN [blend_20_60, k=5] + 9m Stale(±15%) (`neural_grn`)
+- **Score:** `177.281` | **Val 17–22:** `355.72%` | **Vault 23–26:** `58.09%` | **5-Yr Win Rate:** `86.4%`
+- **Latest Picks (2026-11-09):** `KLAC, INTC, ILMN, VLO, BE` (Cash Reserve: `0.0%`)
 
-## Sim #108: PyTorch WIC-VSN/GRN Net v8 [d=24, fwd_60d_rank, k=8] (`neural_grn`)
-- **Score:** `87.673` | **Val 17–22:** `103.62%` | **Vault 23–26:** `52.58%` | **5-Yr Win Rate:** `100.0%`
-- **Latest Picks (2026-11-09):** `AKAM, RHI, INTC, OCC, WDC, BE, U, GLW` (Cash Reserve: `0%`)
+## Sim #136: Sci01: 3-State Meta [Mom12_1 + PanicDip(VIX>32) + BearCash40] + 6m Stale (`regime_switch`)
+- **Score:** `156.455` | **Val 17–22:** `315.84%` | **Vault 23–26:** `58.32%` | **5-Yr Win Rate:** `77.3%`
+- **Latest Picks (2026-11-09):** `WNC, VLO, ILMN, HPE, WBD` (Cash Reserve: `0.0%`)
 
-## Sim #66: WIC Macro-Factor Hybrid v11 (Q0.42/D0.15/Dip0.04/k6) (`wic_macro`)
-- **Score:** `26.273` | **Val 17–22:** `25.58%` | **Vault 23–26:** `28.17%` | **5-Yr Win Rate:** `36.4%`
+## Sim #183: Evo-W9.2: Protected mom_12_1 + Quality Gate (k=10) (`wic_macro`)
+- **Score:** `67.783` | **Val 17–22:** `93.88%` | **Vault 23–26:** `33.31%` | **5-Yr Win Rate:** `86.4%`
 
