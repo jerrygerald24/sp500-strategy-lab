@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-27 23:33:25",
+  "generated_at": "2026-11-27 23:42:13",
   "market_data_through": "2026-11-13",
   "current_regime": "Broad Bull Tape (VIX 17.7, Breadth>200d 60%)",
-  "total_simulations_evaluated": 231,
+  "total_simulations_evaluated": 334,
   "models": [
     {
       "sim_id": 151,
@@ -660,13 +660,13 @@
       ]
     },
     {
-      "sim_id": 183,
-      "name": "Evo-W9.2: Protected mom_12_1 + Quality Gate (k=10)",
+      "sim_id": 334,
+      "name": "Evo-W16.1: Protected mom_12_1 + Quality Gate (k=4)",
       "family": "wic_macro",
-      "filament_score": 67.783,
-      "val_2017_22_roi_pct": 93.88,
-      "vault_2023_26_roi_pct": 33.31,
-      "win_rate_5yr_pct": 86.4,
+      "filament_score": 109.516,
+      "val_2017_22_roi_pct": 197.01,
+      "vault_2023_26_roi_pct": 38.09,
+      "win_rate_5yr_pct": 95.5,
       "params": {
         "mode": "wic_factor",
         "weights": {
@@ -675,13 +675,13 @@
           "11": 0.25,
           "8": -0.2
         },
-        "stress_quality_boost": 0.31,
-        "top_n": 10,
-        "low_vol_keep": 0.35,
-        "min_dist_sma200": 0.02,
+        "stress_quality_boost": 0.21,
+        "top_n": 4,
+        "low_vol_keep": 0.8,
+        "min_dist_sma200": -0.03,
         "bear_cash_frac": 0.0,
         "tsl_pct": 0.0,
-        "stale_months": 12
+        "stale_months": 6
       },
       "recent_weekly_predictions": []
     }
