@@ -1,8 +1,8 @@
 # Saved Model Predictions & Current 2026 Stock Picks
 
-- **Generated:** 2026-11-27 23:50:57
+- **Generated:** 2026-11-27 23:59:46
 - **Data Through:** `2026-11-13` | **Regime:** Broad Bull Tape (VIX 17.7, Breadth>200d 60%)
-- **Simulations Audited:** 434
+- **Simulations Audited:** 542
 
 ## Sim #394: Sci03: 12-1 Mom Top-3 + 9m WideStale(±22%) (`heuristic`)
 - **Score:** `218.058` | **Val 17–22:** `467.08%` | **Vault 23–26:** `67.44%` | **5-Yr Win Rate:** `72.7%`
