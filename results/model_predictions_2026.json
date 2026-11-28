@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-27 23:50:57",
+  "generated_at": "2026-11-27 23:59:46",
   "market_data_through": "2026-11-13",
   "current_regime": "Broad Bull Tape (VIX 17.7, Breadth>200d 60%)",
-  "total_simulations_evaluated": 434,
+  "total_simulations_evaluated": 542,
   "models": [
     {
       "sim_id": 394,
