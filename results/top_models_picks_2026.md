@@ -1,39 +1,15 @@
-# Anomaly-Proof Clean S&P 500 Model Predictions & 2026 Stock Picks
+# Clean Point-in-Time S&P 500 Walk-Forward Model Picks (As of `2026-11-27` Close)
 
-- **Generated:** 2026-11-28 08:08:09
-- **Universe:** `304` Verified Point-in-Time S&P 500 Constituents (`$12` floor; pre-inclusion microcaps & ETFs/ADRs/SPACs purged)
-- **Data Through:** `2026-11-13` | **Regime:** PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)
-- **Simulations Audited:** 2145
+> **Canonical Reference:** See **[MONDAY_500_LIVE_PLAN.md](../MONDAY_500_LIVE_PLAN.md)** and `results/monday_500_live_plan.json` for full share counts, `-22%` trailing stop prices, and the 4-rule Sell & Reinvest engine.
+>
+> **Data Hygiene Note:** All `11` delisted/acquired flat-fill ghosts (`EA, WBD, K, ATVI, ANSS, WRK, CMA, FLT, GPS, IPG, SEE`) and `3` pinned cash-buyouts (`AES, PTC, TECH`) have been scrubbed across all `537` Point-in-Time S&P 500 constituents (`492` clean active candidates).
 
-## Sim #1766: PIT12 #1641 TSL-22% Sensitivity [Mean-0.30*Std, 0-Lag 42d, k=5, Keep2.2x, TSL22%] (`ensemble`)
-- **Score:** `122.971` | **Full 26-Yr ROI:** `20645.45%` | **Val Ex-Top2:** `38.24%` (Raw `73.93%`) | **Vault 23–26 Ex-Top2:** `75.79%` (Raw `159.19%`) | **5-Yr Win Rate:** `95.5%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, ZBRA, EA, MTD, PAYC` (Rebalance: `42d`, Cash Shield: `0.0%`)
+## 1. Monday, Nov 30, 2026 — `$500` Top-5 Buy Sheet (`$100 × 5`)
+1. **`CRL`** (Charles River Laboratories — Health Care) | Close `$337.39` | `22%` Stop `$263.16` | Consensus `2.960`
+2. **`MRNA`** (Moderna — Health Care) | Close `$228.64` | `22%` Stop `$178.34` | Consensus `2.700`
+3. **`BBY`** (Best Buy — Consumer Discretionary) | Close `$104.18` | `22%` Stop `$81.26` | Consensus `1.492`
+4. **`REGN`** (Regeneron Pharmaceuticals — Health Care) | Close `$992.14` | `22%` Stop `$773.87` | Consensus `1.132` *(Swap to `#6 CDW $179.10` if capping any sector at max 2 stocks = 40%)*
+5. **`PANW`** (Palo Alto Networks — Information Technology) | Close `$366.76` | `22%` Stop `$286.07` | Consensus `1.105`
 
-## Sim #1117: Evo-W46.7: #632 [W, k=3, Stale=6m] (`gbdt_ml`)
-- **Score:** `116.713` | **Full 26-Yr ROI:** `27859.37%` | **Val Ex-Top2:** `82.94%` (Raw `114.68%`) | **Vault 23–26 Ex-Top2:** `50.53%` (Raw `110.42%`) | **5-Yr Win Rate:** `95.5%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, MTD, PAYC` (Rebalance: `21d`, Cash Shield: `0.0%`)
-
-## Sim #1641: PIT11 Orthogonal Hepta-Consensus [Hexa+#1624, Mean-0.30*Std, 0-Lag 42d, k=5, Keep2.2x, TSL25%] (`ensemble`)
-- **Score:** `114.73` | **Full 26-Yr ROI:** `3423.66%` | **Val Ex-Top2:** `53.02%` (Raw `90.04%`) | **Vault 23–26 Ex-Top2:** `64.64%` (Raw `143.26%`) | **5-Yr Win Rate:** `100.0%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, ZBRA, EA, MTD, PAYC` (Rebalance: `42d`, Cash Shield: `0.0%`)
-
-## Sim #1757: PIT12 Championship Hepta [Mean-0.36*Std, 0-Lag 42d, k=5, Keep2.2x, TSL25%] (`ensemble`)
-- **Score:** `113.864` | **Full 26-Yr ROI:** `3768.92%` | **Val Ex-Top2:** `28.17%` (Raw `64.63%`) | **Vault 23–26 Ex-Top2:** `77.71%` (Raw `162.79%`) | **5-Yr Win Rate:** `100.0%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, ZBRA, EA, MTD, PAYC` (Rebalance: `42d`, Cash Shield: `0.0%`)
-
-## Sim #416: Evo-W17.7: #336 [D, k=2, Stale=0m] (`neural_grn`)
-- **Score:** `103.562` | **Full 26-Yr ROI:** `2082.0%` | **Val Ex-Top2:** `126.15%` (Raw `189.72%`) | **Vault 23–26 Ex-Top2:** `44.6%` (Raw `84.23%`) | **5-Yr Win Rate:** `86.4%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `EA, SWKS` (Rebalance: `42d`, Cash Shield: `0.0%`)
-
-## Sim #25: Calm-50% 12-1 Momentum Top-8 (`heuristic`)
-- **Score:** `50.023` | **Full 26-Yr ROI:** `323.27%` | **Val Ex-Top2:** `21.26%` (Raw `27.42%`) | **Vault 23–26 Ex-Top2:** `27.5%` (Raw `38.58%`) | **5-Yr Win Rate:** `95.5%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `ROST, FDX, BEN, EXPD, CVX, STT, XOM, MRK` (Rebalance: `0d`, Cash Shield: `0.0%`)
-
-## Sim #1001: PIT04 6-Era Macro-Similarity Specialist Ensemble [2000-05..2010-16, k=6, 42d, TSL25%] (`wic_macro`)
-- **Score:** `46.134` | **Full 26-Yr ROI:** `655.74%` | **Val Ex-Top2:** `28.05%` (Raw `36.46%`) | **Vault 23–26 Ex-Top2:** `8.71%` (Raw `23.2%`) | **5-Yr Win Rate:** `77.3%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `K, WRK, CMA, FLT, ATVI, MTD` (Rebalance: `42d`, Cash Shield: `0.0%`)
-
-## Sim #89: RegimeRouter v6 [VIX<23/B200>40%, k=5, Stale=12m] (`regime_switch`)
-- **Score:** `39.854` | **Full 26-Yr ROI:** `321.93%` | **Val Ex-Top2:** `16.32%` (Raw `24.11%`) | **Vault 23–26 Ex-Top2:** `14.07%` (Raw `27.22%`) | **5-Yr Win Rate:** `81.8%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `HPE, MRK, TGT, VLO, WBD` (Rebalance: `0d`, Cash Shield: `0.0%`)
-
+## 2. Keep-Cushion Hold Zone (`Ranks #6–#11` — Hold If Already Owned)
+- `#6 CDW` (`$179.10`) · `#7 APA` (`$46.10`) · `#8 CNC` (`$65.78`) · `#9 SWK` (`$110.92`) · `#10 VEEV` (`$271.60`) · `#11 ACN` (`$241.84`)
