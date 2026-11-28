@@ -1,8 +1,8 @@
 # Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 01:09:16
+- **Updated:** 2026-11-28 01:09:42
 - **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
-- **Total Simulations Completed:** 240
+- **Total Simulations Completed:** 250
 - **#1 Anomaly-Proof Champion:** Sim #219 — **PIT-ML W9.3: LIGHTGBM [fwd_60d_rank, k=8, Stale=0m]** (Score `52.751`, Val Ex-Top2 `24.08%` [Raw `29.8%`], Vault Ex-Top2 `30.09%` [Raw `39.34%`], 5-Yr Win `95.5%`)
 
 ## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
@@ -32,5 +32,5 @@
 | #231 | 💀 Leveraged 1.6x Weekly Wild-20% FOMO Chaser (k=2) | **-119.51** | -100.0% (32.4%) | -76.67% (-54.39%) | -69.3% | 27.3% |
 | #233 | 💀 Leveraged 1.5x Falling-Knife Catcher (k=3, >20% Below SMA200) | **-106.15** | -72.07% (-28.73%) | -37.79% (-11.82%) | -94.6% | 59.1% |
 | #237 | 💀 Leveraged 1.75x Unhedged High-Vol Momentum Through Crashes (k=3) | **-74.12** | -11.33% (83.18%) | -100.0% (15.05%) | -65.6% | 45.5% |
+| #247 | Active 1.3x Bull / 85% Cash Bear Router [Monthly 21d, k=5] | **-69.16** | -14.69% (0.24%) | -31.37% (32.36%) | -71.0% | 18.2% |
 | #235 | 💀 Daily High-Turnover Churn: Rebalance 100% Every 2 Days on 1d Spikes (k=2) | **-68.02** | -49.41% (-26.62%) | -13.62% (12.69%) | -56.7% | 0.0% |
-| #232 | 💀 Active Falling-Knife All-In: Top-2 Crashing >25% Below SMA200 (Monthly Rebal) | **-68.02** | -48.88% (-31.32%) | -18.14% (11.29%) | -72.1% | 40.9% |
