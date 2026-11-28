@@ -1,5 +1,7 @@
 # S&P 500 DCA Momentum & Contrarian Investment Simulator
 
+> **⚠️ HISTORICAL PHASE-1 SPEC (Nov 15, 2026):** This file documents the original 10-year heuristic prototype (`index.html`). For the **current 26-year 537-stock Point-in-Time Walk-Forward ML System, `$50 → $500` Real-World Ramp (`180` runs), `2,145`-run Edison Lab (`/lab`), and Live Monday `$500` Buy/Sell/Reinvest Engine**, read **[README.md](./README.md)** and **[AGENTS.md](./AGENTS.md)**.
+
 ## 1. Project Overview & Objective
 Build an interactive simulation and backtesting platform that analyzes the historical performance (last 10 years: 2016–2026) of dynamic Dollar-Cost Averaging (DCA) strategies on S&P 500 constituent stocks.
 
