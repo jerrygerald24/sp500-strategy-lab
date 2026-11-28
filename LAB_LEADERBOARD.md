@@ -1,23 +1,36 @@
-# Autonomous 1,000-Simulation Strategy & ML Leaderboard
+# Anomaly-Proof S&P 500 Strategy & ML Leaderboard (Point-in-Time Clean Universe + Leave-Top-2-Out Scoring)
 
-- **Updated:** 2026-11-28 00:39:30
-- **Total Simulations Completed:** 1000
-- **Current #1 Glowing Lightbulb:** Sim #844 — **Sci05: Router [VIX<28.5 & B200>37%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%)** (Score `229.501`, Val 2017–22 `451.35%`, Vault 2023–26 `63.17%`, 5-Yr Win Rate `100.0%`)
+- **Updated:** 2026-11-28 00:49:14
+- **Universe:** `304` Verified Point-In-Time S&P 500 Constituents (pre-inclusion penny/microcap history masked out; `$12` floor; ETFs/ADRs/SPACs purged)
+- **Total Simulations Completed:** 30
+- **#1 Anomaly-Proof Champion:** Sim #25 — **Calm-50% 12-1 Momentum Top-8** (Score `50.023`, Val Ex-Top2 `21.26%` [Raw `27.42%`], Vault Ex-Top2 `27.5%` [Raw `38.58%`], 5-Yr Win `95.5%`)
 
-| Rank | Sim # | Strategy / ML Model | Family | Score | Val 17–22 ROI | Vault 23–26 ROI | Worst OOS DD | 5-Yr Win % |
+## Top 15 Best Strategies (Verified Without Top-2 Lucky Outliers)
+
+| Rank | Sim # | Strategy / ML Model | Family | Score | Val Ex-Top2 (Raw) | Vault Ex-Top2 (Raw) | Worst DD | 5-Yr Win % |
 |---:|---:|---|---|---:|---:|---:|---:|---:|
-| 1 | #844 | Sci05: Router [VIX<28.5 & B200>37%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%) | `regime_switch` | **229.50** | 451.35% | 63.17% | -52.5% | 100.0% |
-| 2 | #847 | Sci05: Router [VIX<28.0 & B200>38%: Mom3 | Else: 75%LGBM+25%GRN] + 9m Stale(±26%) | `regime_switch` | **228.23** | 448.15% | 62.22% | -52.4% | 100.0% |
-| 3 | #843 | Sci05: Router [VIX<27.5 & B200>39%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%) | `regime_switch` | **228.21** | 447.16% | 63.56% | -52.4% | 100.0% |
-| 4 | #846 | Sci05: Router [VIX<32.0 & B200>33%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%) | `regime_switch` | **228.12** | 453.02% | 63.17% | -52.4% | 95.5% |
-| 5 | #845 | Sci05: Router [VIX<30.0 & B200>35%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%) | `regime_switch` | **227.87** | 452.12% | 63.17% | -52.5% | 95.5% |
-| 6 | #648 | Sci04: Stable/Volatile Router [VIX<26 & B200>42%: Mom3 | Else: LGBM+GRN] + 9m Stale(±24%) | `regime_switch` | **225.37** | 437.7% | 64.07% | -52.3% | 100.0% |
-| 7 | #848 | Sci05: Router [VIX<27.0 & B200>40%: Mom3+Accel6m | Else: LGBM+GRN] + 9m Stale(±24%) | `regime_switch` | **221.82** | 427.36% | 70.71% | -52.6% | 100.0% |
-| 8 | #645 | Sci04: Stable/Volatile Router [VIX<24 & B200>48%: Mom3 | Else: LGBM+GRN] + 9m Stale(±22%) | `regime_switch` | **218.35** | 421.46% | 61.09% | -52.0% | 100.0% |
-| 9 | #394 | Sci03: 12-1 Mom Top-3 + 9m WideStale(±22%) | `heuristic` | **218.06** | 467.08% | 67.44% | -52.4% | 72.7% |
-| 10 | #647 | Sci04: Stable/Volatile Router [VIX<22 & B200>52%: Mom3 | Else: LGBM+GRN] + 9m Stale(±22%) | `regime_switch` | **214.95** | 414.58% | 59.65% | -51.9% | 100.0% |
-| 11 | #850 | Sci05: Router [VIX<28.0 & B200>38%: Mom4 | Else: LGBM+GRN] + 9m Stale(±25%) | `regime_switch` | **213.98** | 415.94% | 61.93% | -51.8% | 100.0% |
-| 12 | #396 | Sci03: 12-1 Mom Top-4 + 9m WideStale(±28%) | `heuristic` | **211.36** | 449.19% | 66.7% | -52.2% | 72.7% |
-| 13 | #857 | Sci05: WIC Temporal-Attention LSTM + CrisisGuard [VIX28.5/B37, k=3] + 9m Stale(±24%) | `neural_grn` | **210.23** | 402.14% | 59.06% | -51.6% | 100.0% |
-| 14 | #858 | Sci05: WIC Temporal-Attention LSTM + CrisisGuard [VIX30/B35, k=3] + 9m Stale(±25%) | `neural_grn` | **209.72** | 402.16% | 58.41% | -51.6% | 100.0% |
-| 15 | #856 | Sci05: WIC Temporal-Attention LSTM + CrisisGuard [VIX27/B39, k=3] + 9m Stale(±24%) | `neural_grn` | **209.66** | 401.62% | 58.39% | -51.6% | 100.0% |
+| 1 | #25 | Calm-50% 12-1 Momentum Top-8 | `heuristic` | **50.02** | **21.26%** (27.42%) | **27.5%** (38.58%) | -34.0% | 95.5% |
+| 2 | #7 | Weekly (Thu) Dip-Buying Top-5 (5d Losers) | `heuristic` | **42.62** | **25.87%** (29.56%) | **23.08%** (28.85%) | -38.4% | 95.5% |
+| 3 | #18 | Single-Stock Gamble: Bottom-1 Weekly Loser (k=1) | `anti_pattern` | **40.38** | **30.64%** (39.32%) | **15.19%** (19.56%) | -37.3% | 90.9% |
+| 4 | #12 | Daily ($100/d) 1d Dip-Buying Top-5 | `heuristic` | **38.78** | **23.66%** (26.78%) | **25.45%** (29.15%) | -37.5% | 81.8% |
+| 5 | #13 | Daily ($100/d) 1d Momentum Top-5 | `heuristic` | **38.14** | **22.91%** (25.99%) | **26.33%** (32.49%) | -36.8% | 77.3% |
+| 6 | #4 | Weekly (Mon) Dip-Buying Top-5 (5d Losers) | `heuristic` | **37.99** | **25.44%** (29.64%) | **22.95%** (26.15%) | -38.2% | 81.8% |
+| 7 | #9 | Weekly (Mon) Momentum Top-5 (5d Gainers) | `heuristic` | **37.91** | **23.58%** (27.25%) | **26.99%** (36.76%) | -36.3% | 72.7% |
+| 8 | #8 | Weekly (Fri) Dip-Buying Top-5 (5d Losers) | `heuristic` | **37.51** | **25.27%** (29.42%) | **22.02%** (27.32%) | -39.4% | 86.4% |
+| 9 | #23 | Quality Sharpe-6m Top-8 (k=8) | `heuristic` | **37.35** | **20.2%** (25.4%) | **25.2%** (36.02%) | -32.9% | 63.6% |
+| 10 | #11 | Weekly (Fri) Momentum Top-5 (5d Gainers) | `heuristic` | **36.67** | **22.09%** (26.03%) | **25.77%** (33.76%) | -36.5% | 72.7% |
+| 11 | #6 | Weekly (Wed) Dip-Buying Top-5 (5d Losers) | `heuristic` | **36.59** | **23.58%** (27.35%) | **22.24%** (25.95%) | -38.2% | 81.8% |
+| 12 | #5 | Weekly (Tue) Dip-Buying Top-5 (5d Losers) | `heuristic` | **35.02** | **23.21%** (26.4%) | **21.1%** (23.72%) | -38.8% | 81.8% |
+| 13 | #3 | PIT S&P 500 Equal-Weight (Monthly $2094/mo) | `baseline` | **34.36** | **22.89%** (24.11%) | **26.61%** (28.49%) | -36.4% | 63.6% |
+| 14 | #27 | Weekly Dip Top-8 [Excl: NVDA, AMD, AVGO, LLY, TSLA] | `heuristic` | **34.02** | **23.44%** (26.85%) | **21.75%** (26.25%) | -38.0% | 72.7% |
+| 15 | #10 | Weekly (Wed) Momentum Top-5 (5d Gainers) | `heuristic` | **33.66** | **19.86%** (23.36%) | **26.6%** (35.85%) | -37.2% | 68.2% |
+
+## 💀 Top 5 Worst Investing Mistakes Discovered ('What NOT to Buy & When NOT to Sell')
+
+| Sim # | Mistake / Anti-Pattern | Score | Val Ex-Top2 (Raw) | Vault Ex-Top2 (Raw) | Worst DD | 5-Yr Win % |
+|---:|---|---:|---:|---:|---:|---:|
+| #19 | 12-1 Momentum Top-1 Single Stock (k=1) | **-0.50** | 7.88% (19.12%) | 12.07% (61.78%) | -41.9% | 54.5% |
+| #1 | PIT S&P 500 Equal-Weight Benchmark (Weekly Mon) | **14.72** | 22.49% (23.7%) | 26.5% (28.37%) | -35.7% | 0.0% |
+| #30 | TSL-8% -> Park in Cash (12-1 Mom Top-8) | **17.76** | 7.85% (8.36%) | 4.74% (5.38%) | -3.7% | 9.1% |
+| #20 | 12-1 Momentum Top-5 (k=5) | **19.82** | 16.53% (24.65%) | 14.35% (40.92%) | -35.7% | 63.6% |
+| #2 | PIT S&P 500 Equal-Weight (Daily $100/d) | **20.12** | 22.32% (23.52%) | 26.39% (28.25%) | -35.9% | 18.2% |
