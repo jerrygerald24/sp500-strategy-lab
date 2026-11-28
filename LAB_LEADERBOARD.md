@@ -1,6 +1,6 @@
 # Autonomous 1,000-Simulation Strategy & ML Leaderboard
 
-- **Updated:** 2026-11-27 23:19:19
+- **Updated:** 2026-11-27 23:19:22
 - **Total Simulations Completed:** 100
 - **Current #1 Glowing Lightbulb:** Sim #22 — **12-1 Momentum Top-5 + 9m Stale Rotation** (Score `183.799`, Val 2017–22 `377.13%`, Vault 2023–26 `68.23%`, 5-Yr Win Rate `72.7%`)
 
