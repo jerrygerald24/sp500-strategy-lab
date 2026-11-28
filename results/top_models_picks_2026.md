@@ -1,9 +1,9 @@
 # Anomaly-Proof Clean S&P 500 Model Predictions & 2026 Stock Picks
 
-- **Generated:** 2026-11-28 03:05:22
+- **Generated:** 2026-11-28 03:13:42
 - **Universe:** `304` Verified Point-in-Time S&P 500 Constituents (`$12` floor; pre-inclusion microcaps & ETFs/ADRs/SPACs purged)
 - **Data Through:** `2026-11-13` | **Regime:** PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)
-- **Simulations Audited:** 1269
+- **Simulations Audited:** 1309
 
 ## Sim #1117: Evo-W46.7: #632 [W, k=3, Stale=6m] (`gbdt_ml`)
 - **Score:** `116.713` | **Full 26-Yr ROI:** `27859.37%` | **Val Ex-Top2:** `82.94%` (Raw `114.68%`) | **Vault 23–26 Ex-Top2:** `50.53%` (Raw `110.42%`) | **5-Yr Win Rate:** `95.5%`
@@ -17,13 +17,9 @@
 - **Score:** `103.562` | **Full 26-Yr ROI:** `2082.0%` | **Val Ex-Top2:** `126.15%` (Raw `189.72%`) | **Vault 23–26 Ex-Top2:** `44.6%` (Raw `84.23%`) | **5-Yr Win Rate:** `86.4%`
 - **Latest Clean S&P 500 Picks (2026-11-09):** `EA, SWKS` (Rebalance: `42d`, Cash Shield: `0.0%`)
 
-## Sim #1257: Evo-W52.6: #830 [W, k=8, Stale=6m] (`neural_grn`)
-- **Score:** `97.392` | **Full 26-Yr ROI:** `955.53%` | **Val Ex-Top2:** `126.49%` (Raw `187.01%`) | **Vault 23–26 Ex-Top2:** `34.84%` (Raw `58.24%`) | **5-Yr Win Rate:** `77.3%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `LRCX, WDC, INTC, KLAC, GLW, NOW, RHI, EA` (Rebalance: `21d`, Cash Shield: `0.0%`)
-
-## Sim #757: PIT03 Golden-7 Tri-Ensemble [k=6, 42d Bi-Monthly, Keep2.2x, TSL25%] (`ensemble`)
-- **Score:** `95.353` | **Full 26-Yr ROI:** `12281.21%` | **Val Ex-Top2:** `80.82%` (Raw `116.09%`) | **Vault 23–26 Ex-Top2:** `19.3%` (Raw `77.63%`) | **5-Yr Win Rate:** `86.4%`
-- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, PAYC, EA, MTD, ACN, PM` (Rebalance: `42d`, Cash Shield: `0.0%`)
+## Sim #1277: PIT07 Hexa-Consensus [6 WIC Champs, Mean-0.30*Std, Fri, k=3, 21d, Keep2.0x, TSL25%] (`ensemble`)
+- **Score:** `102.346` | **Full 26-Yr ROI:** `7740.31%` | **Val Ex-Top2:** `49.95%` (Raw `104.08%`) | **Vault 23–26 Ex-Top2:** `80.29%` (Raw `161.36%`) | **5-Yr Win Rate:** `100.0%`
+- **Latest Clean S&P 500 Picks (2026-11-09):** `WBD, EA, PAYC` (Rebalance: `21d`, Cash Shield: `0.0%`)
 
 ## Sim #25: Calm-50% 12-1 Momentum Top-8 (`heuristic`)
 - **Score:** `50.023` | **Full 26-Yr ROI:** `323.27%` | **Val Ex-Top2:** `21.26%` (Raw `27.42%`) | **Vault 23–26 Ex-Top2:** `27.5%` (Raw `38.58%`) | **5-Yr Win Rate:** `95.5%`
