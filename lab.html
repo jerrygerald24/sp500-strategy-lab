@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous 1,000-Simulation Research Lab</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 20px; background: #0b1120; color: #e2e8f0; }
+        h1 { margin: 0 0 4px 0; font-size: 23px; color: #f8fafc; }
+        h3 { margin: 0 0 10px 0; font-size: 15px; color: #f1f5f9; }
+        .sub { color: #94a3b8; font-size: 13px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .nav-box { display: flex; align-items: center; gap: 10px; background: #1e293b; padding: 8px 12px; border: 1px solid #334155; border-radius: 10px; }
+        select, input, button { font-family: inherit; font-size: 13px; border-radius: 8px; }
+        select, input { background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 6px 10px; }
+        button { padding: 7px 12px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 600; }
+        button:hover { background: #334155; }
+        .btn-primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+        .btn-primary:hover { background: #0369a1; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .kpi { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 14px 16px; }
+        .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+        .kpi-val { font-size: 22px; font-weight: 700; color: #f8fafc; }
+        .kpi-sub { font-size: 12px; color: #64748b; margin-top: 4px; }
+        .progress-bar { width: 100%; height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #22c55e); width: 0%; transition: width 0.4s ease; }
+        .pulse { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; margin-right: 6px; animation: blink 1.6s infinite; }
+        .pulse.idle { background: #f59e0b; box-shadow: none; animation: none; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        .panel { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+        .charts-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .bottom-row { display: grid; grid-template-columns: 1fr 1.55fr; gap: 16px; }
+        @media (max-width: 1100px) { .charts-row, .bottom-row { grid-template-columns: 1fr; } }
+        .legend-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+        .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 99px; background: #1e293b; color: #cbd5e1; }
+        .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #1f2937; }
+        th { color: #94a3b8; font-weight: 600; background: #0f172a; position: sticky; top: 0; }
+        tr.clickable:hover { background: #1e293b; cursor: pointer; }
+        .note-card { background: #0f172a; border-left: 3px solid #38bdf8; border-radius: 8px; padding: 11px 13px; margin-bottom: 10px; }
+        .note-head { display: flex; justify-content: space-between; font-size: 11.5px; color: #38bdf8; font-weight: 600; margin-bottom: 4px; }
+        .note-body { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; white-space: pre-line; }
+        .badge { padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .help-tip { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 4px; border-radius: 50%; background: #334155; color: #cbd5e1; font-size: 10px; font-weight: 700; cursor: help; }
+        .help-tip .help-text { visibility: hidden; opacity: 0; position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%); width: 230px; background: #020617; border: 1px solid #334155; color: #f8fafc; font-size: 11px; font-weight: 400; line-height: 1.4; padding: 8px 10px; border-radius: 8px; z-index: 100; pointer-events: none; text-transform: none; }
+        .help-tip:hover .help-text { visibility: visible; opacity: 1; }
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.78); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+        .modal { background: #111827; border: 1px solid #334155; border-radius: 14px; max-width: 760px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 20px; }
+        .era-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 12px 0; }
+        .era-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 9px 11px; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div>
+            <h1>🔬 Autonomous 1,000-Simulation Strategy &amp; ML Lab</h1>
+            <div class="sub">Edison Discovery Loop: Train (2000–2016) → Validation (2017–2022) → Out-of-Sample Vault (2023–2026) + 22 Sliding 5-Yr Windows</div>
+        </div>
+        <div class="nav-box">
+            <span id="liveIndicator" class="pulse"></span>
+            <span id="liveStatusText" style="font-size:12.5px; font-weight:600;">Connecting...</span>
+            <button id="btnAutoRefresh" onclick="toggleAutoRefresh()">Auto-Refresh: ON (4s)</button>
+            <button onclick="fetchLabState(true)">Refresh Now</button>
+            <select onchange="if(this.value) window.location.href=this.value" style="font-weight:600; border-color:#0284c7;">
+                <option value="/lab" selected>🔬 Autonomous 1,000-Sim Research Lab</option>
+                <option value="/">📊 Interactive Strategy Simulator (2000–2026)</option>
+                <option value="/portfolio">💼 Weekly Live Portfolio Tracker</option>
+                <option value="/sell-strategy">🛡️ Stop-Loss &amp; Exit Research</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi">
+            <div class="kpi-label">Simulations Tested <span class="help-tip">?<span class="help-text">Every completed strategy/ML simulation from #1 upward. Target is 1,000+ across 6 hours.</span></span></div>
+            <div class="kpi-val" id="kpiCount">0 / 1000</div>
+            <div class="progress-bar"><div class="progress-fill" id="kpiProgress"></div></div>
+            <div class="kpi-sub" id="kpiRate">Waiting for Wave 1...</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">All-Time Glowing Lightbulb <span class="help-tip">?<span class="help-text">Highest-scoring simulation discovered so far (could be #42, #200, or #850!).</span></span></div>
+            <div class="kpi-val" id="kpiBestId" style="color:#38bdf8;">—</div>
+            <div class="kpi-sub" id="kpiBestName">No simulations yet</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Champion Val (2017–22) vs Vault (2023–26) <span class="help-tip">?<span class="help-text">Independent DCA return on Validation (2017–2022) and unseen Out-of-Sample Vault (2023–2026).</span></span></div>
+            <div class="kpi-val" id="kpiBestRoi" style="color:#22c55e;">—</div>
+            <div class="kpi-sub" id="kpiBestDd">Max Drawdown: —</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">5-Year Sliding Window Win Rate <span class="help-tip">?<span class="help-text">% of all 22 overlapping 5-year windows (2000–2005 through 2021–2026) where Champion beat S&P 500 Equal-Weight.</span></span></div>
+            <div class="kpi-val" id="kpiWin5yr" style="color:#eab308;">—</div>
+            <div class="kpi-sub" id="kpiWorst5yr">Worst 5-Yr Window: —</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Current Lab Activity &amp; 2026 Tape <span class="help-tip">?<span class="help-text">Active wave hypothesis currently running and current market regime diagnosis.</span></span></div>
+            <div class="kpi-val" id="kpiWave" style="font-size:16px; color:#f8fafc;">Initializing</div>
+            <div class="kpi-sub" id="kpiRegime">Regime: Computing...</div>
+        </div>
+    </div>
+
+    <div class="charts-row">
+        <div class="panel" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                <h3>1. Edison Discovery Curve — Filament Score Across Simulations (#1 → #N) <span class="help-tip">?<span class="help-text">Each dot is 1 simulation. Gold step-line tracks the best score found so far. Click any dot to inspect that model!</span></span></h3>
+            </div>
+            <div class="legend-pills" id="familyPills"></div>
+            <canvas id="progressChart" height="125"></canvas>
+        </div>
+        <div class="panel" style="margin-bottom:0;">
+            <h3>2. Risk vs. Reward Frontier (Out-of-Sample Return vs. Max Drawdown) <span class="help-tip">?<span class="help-text">Top-right = high return with shallow drawdown (best risk-adjusted strategies).</span></span></h3>
+            <div class="sub" style="margin-bottom:8px;">X: Worst OOS Max Drawdown % (right is safer) | Y: Avg Val+Vault ROI %</div>
+            <canvas id="paretoChart" height="145"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div>
+                <h3 style="margin-bottom:2px;">3. Top 5 Discovered Champions vs. S&amp;P 500 Benchmark (2000–2026 Full Market Compounding)</h3>
+                <div class="sub">Weekly $500 DCA from 2000-01-03 to 2026-11-13 | Includes Dot-Com Crash, 2008 GFC, 2020 COVID, 2022 Bear, and 2023–2026 Volatile Era</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button onclick="toggleLogScale()" id="btnScale">Scale: Logarithmic ($)</button>
+                <button onclick="exportLeaderboardCSV()">Export All Runs (CSV)</button>
+            </div>
+        </div>
+        <canvas id="championsChart" height="88"></canvas>
+    </div>
+
+    <div class="bottom-row">
+        <div class="panel" style="max-height:560px; overflow-y:auto;">
+            <h3>🧠 Scientist Lab Notebook (Wave Learnings &amp; Hypotheses)</h3>
+            <div class="sub" style="margin-bottom:10px;">Live takeaways after each batch of experiments—what worked, what failed, and what ML/regime idea is tested next.</div>
+            <div id="notebookFeed"></div>
+        </div>
+
+        <div class="panel" style="max-height:560px; overflow-y:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <h3 style="margin:0;">🏆 Strategy &amp; ML Leaderboard (Click any row to inspect)</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <select id="filterFamily" onchange="renderLeaderboard()">
+                        <option value="all">All Idea Families</option>
+                        <option value="baseline">Baseline / Benchmark</option>
+                        <option value="heuristic">Heuristic Dip / Mom</option>
+                        <option value="regime_switch">Regime Switcher</option>
+                        <option value="gbdt_ml">Gradient-Boosted ML</option>
+                        <option value="wic_macro">WIC Macro &amp; Durability</option>
+                        <option value="neural_grn">PyTorch Neural GRN/VSN</option>
+                        <option value="ensemble">Hybrid Ensemble</option>
+                    </select>
+                    <select id="sortMetric" onchange="renderLeaderboard()">
+                        <option value="filament_score">Sort: Filament Score</option>
+                        <option value="oos_roi_pct">Sort: Vault OOS ROI (2023–26)</option>
+                        <option value="val_roi_pct">Sort: Validation ROI (2017–22)</option>
+                        <option value="win_rate_5yr_pct">Sort: 5-Yr Window Win Rate %</option>
+                        <option value="full_roi_pct">Sort: Full 2000–2026 ROI %</option>
+                    </select>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sim #</th>
+                        <th>Strategy / ML Architecture</th>
+                        <th>Family</th>
+                        <th>Score <span class="help-tip">?<span class="help-text">Composite risk-adjusted discovery score across multi-regime eras, 5-yr windows, drawdown penalty, and anti-concentration.</span></span></th>
+                        <th>Val 17–22</th>
+                        <th>Vault 23–26</th>
+                        <th>OOS MaxDD</th>
+                        <th>5Yr Win%</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="expModal" onclick="if(event.target===this) closeModal()">
+        <div class="modal" id="expModalContent"></div>
+    </div>
+
+    <script>
+        const FAMILY_META = {
+            baseline:      { label: 'Baseline',            color: '#94a3b8' },
+            heuristic:     { label: 'Heuristic',           color: '#38bdf8' },
+            regime_switch: { label: 'Regime Switcher',     color: '#f59e0b' },
+            gbdt_ml:       { label: 'Gradient Boosted ML', color: '#22c55e' },
+            wic_macro:     { label: 'WIC Macro/Durability',color: '#a855f7' },
+            neural_grn:    { label: 'PyTorch Neural GRN',  color: '#f43f5e' },
+            ensemble:      { label: 'Hybrid Ensemble',     color: '#eab308' }
+        };
+
+        let allExps = [];
+        let lastSimId = 0;
+        let autoRefresh = true;
+        let useLogScale = true;
+        let progressChart = null;
+        let paretoChart = null;
+        let championsChart = null;
+        let lastChampKey = '';
+
+        function toggleAutoRefresh() {
+            autoRefresh = !autoRefresh;
+            document.getElementById('btnAutoRefresh').textContent = `Auto-Refresh: ${autoRefresh ? 'ON (4s)' : 'PAUSED'}`;
+        }
+
+        function toggleLogScale() {
+            useLogScale = !useLogScale;
+            document.getElementById('btnScale').textContent = `Scale: ${useLogScale ? 'Logarithmic ($)' : 'Linear ($)'}`;
+            lastChampKey = '';
+            fetchLabState(true);
+        }
+
+        async function fetchLabState(forceFull = false) {
+            try {
+                const url = forceFull ? '/api/lab/state?since_id=0' : `/api/lab/state?since_id=${lastSimId}`;
+                const res = await fetch(url);
+                const data = await res.json();
+
+                if (forceFull) {
+                    allExps = data.experiments || [];
+                } else if (data.experiments && data.experiments.length > 0) {
+                    const existing = new Set(allExps.map(e => e.sim_id));
+                    for (const e of data.experiments) {
+                        if (!existing.has(e.sim_id)) allExps.push(e);
+                    }
+                }
+                if (allExps.length > 0) {
+                    lastSimId = allExps[allExps.length - 1].sim_id;
+                }
+
+                updateKPIs(data);
+                renderFamilyPills(data.family_counts || {});
+                renderProgressAndPareto();
+                renderChampions(data.champions || {});
+                renderNotebook(data.notebook || []);
+                renderLeaderboard();
+            } catch (err) {
+                document.getElementById('liveStatusText').textContent = 'Reconnecting...';
+            }
+        }
+
+        function updateKPIs(data) {
+            const total = data.total_runs || 0;
+            const target = Math.max(data.target_runs || 1000, total);
+            document.getElementById('kpiCount').textContent = `${total} / ${target}`;
+            document.getElementById('kpiProgress').style.width = `${Math.min(100, (total / target) * 100).toFixed(1)}%`;
+
+            const st = data.status || {};
+            const running = st.state === 'running';
+            document.getElementById('liveIndicator').className = running ? 'pulse' : 'pulse idle';
+            document.getElementById('liveStatusText').textContent = running
+                ? `LIVE — Wave ${st.current_wave || 1}: Sim #${total + 1}`
+                : (st.state || 'Standby');
+            document.getElementById('kpiRate').textContent = st.rate_per_hour
+                ? `~${st.rate_per_hour} sims/hr | Elapsed: ${st.elapsed_min || 0}m`
+                : (st.message || 'Starting engine...');
+            document.getElementById('kpiWave').textContent = st.current_focus || `Wave ${st.current_wave || 1}`;
+            document.getElementById('kpiRegime').textContent = st.current_regime || '2026 Tape: Analyzing...';
+
+            const b = data.best;
+            if (b) {
+                document.getElementById('kpiBestId').textContent = `Sim #${b.sim_id} (Score ${Number(b.filament_score).toFixed(1)})`;
+                document.getElementById('kpiBestName').textContent = b.name;
+                document.getElementById('kpiBestRoi').textContent = `Val +${b.val_roi_pct}% | Vault +${b.oos_roi_pct}%`;
+                document.getElementById('kpiBestDd').textContent = `Val DD: ${b.val_max_dd_pct}% | Vault DD: ${b.oos_max_dd_pct}%`;
+                document.getElementById('kpiWin5yr').textContent = `${b.win_rate_5yr_pct}% vs S&P`;
+                document.getElementById('kpiWorst5yr').textContent = `Worst 5-Yr ROI: ${b.worst_5yr_roi_pct}%`;
+            }
+        }
+
+        function renderFamilyPills(counts) {
+            const el = document.getElementById('familyPills');
+            el.innerHTML = Object.entries(FAMILY_META).map(([k, meta]) => `
+                <span class="pill"><span class="dot" style="background:${meta.color}"></span>${meta.label}: <strong>${counts[k] || 0}</strong></span>
+            `).join('');
+        }
+
+        function renderProgressAndPareto() {
+            const byFam = {};
+            for (const k of Object.keys(FAMILY_META)) byFam[k] = [];
+            const frontier = [];
+            const paretoByFam = {};
+            for (const k of Object.keys(FAMILY_META)) paretoByFam[k] = [];
+
+            for (const e of allExps) {
+                const fam = FAMILY_META[e.family] ? e.family : 'heuristic';
+                byFam[fam].push({ x: e.sim_id, y: e.filament_score, exp: e });
+                frontier.push({ x: e.sim_id, y: e.best_so_far });
+                const worstDd = Math.min(e.val_max_dd_pct || 0, e.oos_max_dd_pct || 0);
+                const avgOosRoi = 0.55 * (e.val_roi_pct || 0) + 0.45 * (e.oos_roi_pct || 0);
+                paretoByFam[fam].push({ x: worstDd, y: Number(avgOosRoi.toFixed(2)), exp: e });
+            }
+
+            const progDatasets = [
+                {
+                    type: 'line',
+                    label: 'Best-So-Far Frontier',
+                    data: frontier,
+                    borderColor: '#facc15',
+                    borderWidth: 2.5,
+                    pointRadius: 0,
+                    stepped: true,
+                    order: 0
+                },
+                ...Object.entries(FAMILY_META).map(([k, m]) => ({
+                    type: 'scatter',
+                    label: m.label,
+                    data: byFam[k],
+                    backgroundColor: m.color,
+                    pointRadius: 4,
+                    pointHoverRadius: 7,
+                    order: 1
+                }))
+            ];
+
+            if (!progressChart) {
+                progressChart = new Chart(document.getElementById('progressChart').getContext('2d'), {
+                    data: { datasets: progDatasets },
+                    options: {
+                        animation: false,
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: ctx => {
+                                        const p = ctx.raw;
+                                        if (p && p.exp) return `Sim #${p.exp.sim_id} (${p.exp.name}): Score ${p.y} | Val ${p.exp.val_roi_pct}% | Vault ${p.exp.oos_roi_pct}%`;
+                                        return `Best So Far: ${p.y}`;
+                                    }
+                                }
+                            }
+                        },
+                        onClick: (evt, elems) => {
+                            if (elems.length > 0) {
+                                const ds = progressChart.data.datasets[elems[0].datasetIndex];
+                                const pt = ds.data[elems[0].index];
+                                if (pt && pt.exp) inspectExperiment(pt.exp.sim_id);
+                            }
+                        },
+                        scales: {
+                            x: { type: 'linear', title: { display: true, text: 'Simulation #', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+                            y: { title: { display: true, text: 'Filament Score', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
+                        }
+                    }
+                });
+            } else {
+                progressChart.data.datasets = progDatasets;
+                progressChart.update('none');
+            }
+
+            const paretoDatasets = Object.entries(FAMILY_META).map(([k, m]) => ({
+                label: m.label,
+                data: paretoByFam[k],
+                backgroundColor: m.color,
+                pointRadius: 4,
+                pointHoverRadius: 7
+            }));
+
+            if (!paretoChart) {
+                paretoChart = new Chart(document.getElementById('paretoChart').getContext('2d'), {
+                    type: 'scatter',
+                    data: { datasets: paretoDatasets },
+                    options: {
+                        animation: false,
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: ctx => {
+                                        const e = ctx.raw.exp;
+                                        return `Sim #${e.sim_id} (${e.name}): OOS Avg ROI ${ctx.raw.y}% | Worst DD ${ctx.raw.x}%`;
+                                    }
+                                }
+                            }
+                        },
+                        onClick: (evt, elems) => {
+                            if (elems.length > 0) {
+                                const pt = paretoChart.data.datasets[elems[0].datasetIndex].data[elems[0].index];
+                                if (pt && pt.exp) inspectExperiment(pt.exp.sim_id);
+                            }
+                        },
+                        scales: {
+                            x: { title: { display: true, text: 'Worst OOS Max Drawdown (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+                            y: { title: { display: true, text: 'Blended Val+Vault ROI (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
+                        }
+                    }
+                });
+            } else {
+                paretoChart.data.datasets = paretoDatasets;
+                paretoChart.update('none');
+            }
+        }
+
+        function renderChampions(champData) {
+            if (!champData || !champData.dates || !champData.series) return;
+            const key = JSON.stringify(champData.series.map(s => s.label)) + useLogScale;
+            if (key === lastChampKey) return;
+            lastChampKey = key;
+
+            const palette = ['#38bdf8', '#22c55e', '#facc15', '#a855f7', '#f43f5e', '#94a3b8', '#475569'];
+            const ds = champData.series.map((s, idx) => ({
+                label: s.label,
+                data: s.values.map(v => Math.max(v, 100)),
+                borderColor: s.is_benchmark ? '#94a3b8' : (s.is_cash ? '#475569' : palette[idx % 5]),
+                borderDash: s.is_cash ? [5, 5] : (s.is_benchmark ? [3, 3] : []),
+                borderWidth: s.is_benchmark || s.is_cash ? 1.8 : 2.4,
+                pointRadius: 0,
+                tension: 0.1
+            }));
+
+            if (championsChart) championsChart.destroy();
+            championsChart = new Chart(document.getElementById('championsChart').getContext('2d'), {
+                type: 'line',
+                data: { labels: champData.dates, datasets: ds },
+                options: {
+                    animation: false,
+                    responsive: true,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 14 } } },
+                    scales: {
+                        x: { ticks: { color: '#94a3b8', maxTicksLimit: 14 }, grid: { color: '#1e293b' } },
+                        y: {
+                            type: useLogScale ? 'logarithmic' : 'linear',
+                            ticks: { color: '#94a3b8', callback: v => '$' + Number(v).toLocaleString() },
+                            grid: { color: '#1e293b' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderNotebook(notes) {
+            const el = document.getElementById('notebookFeed');
+            if (!notes.length) {
+                el.innerHTML = '<div class="sub">Waiting for Wave 1 post-mortem...</div>';
+                return;
+            }
+            el.innerHTML = notes.map(n => `
+                <div class="note-card">
+                    <div class="note-head">
+                        <span>${n.title || ('Wave ' + n.wave)}</span>
+                        <span style="color:#64748b">${n.timestamp || ''}</span>
+                    </div>
+                    <div class="note-body">${n.body || ''}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderLeaderboard() {
+            const fam = document.getElementById('filterFamily').value;
+            const sortKey = document.getElementById('sortMetric').value;
+            let list = fam === 'all' ? [...allExps] : allExps.filter(e => e.family === fam);
+            list.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
+            const top = list.slice(0, 80);
+
+            const tbody = document.getElementById('leaderboardBody');
+            tbody.innerHTML = top.map(e => {
+                const meta = FAMILY_META[e.family] || FAMILY_META.heuristic;
+                const worstDd = Math.min(e.val_max_dd_pct || 0, e.oos_max_dd_pct || 0);
+                return `
+                    <tr class="clickable" onclick="inspectExperiment(${e.sim_id})">
+                        <td><strong>#${e.sim_id}</strong></td>
+                        <td><strong>${e.name}</strong><div class="sub" style="font-size:11px;">${e.summary || ''}</div></td>
+                        <td><span class="badge" style="background:${meta.color}22; color:${meta.color}; border:1px solid ${meta.color}55;">${meta.label}</span></td>
+                        <td style="color:#facc15; font-weight:700;">${Number(e.filament_score).toFixed(2)}</td>
+                        <td style="color:${e.val_roi_pct >= 0 ? '#22c55e' : '#f43f5e'}">${e.val_roi_pct}%</td>
+                        <td style="color:${e.oos_roi_pct >= 0 ? '#38bdf8' : '#f43f5e'}; font-weight:600;">${e.oos_roi_pct}%</td>
+                        <td style="color:#f87171">${worstDd.toFixed(1)}%</td>
+                        <td>${e.win_rate_5yr_pct}%</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function inspectExperiment(simId) {
+            const res = await fetch(`/api/lab/experiment/${simId}`);
+            if (!res.ok) return;
+            const e = await res.json();
+            const eras = e.eras || {};
+            const eraHtml = Object.entries(eras).map(([k, v]) => `
+                <div class="era-box">
+                    <div style="font-size:11px; color:#94a3b8; font-weight:600;">${k}</div>
+                    <div style="font-size:15px; font-weight:700; color:${v.roi_pct >= 0 ? '#22c55e' : '#f43f5e'}; margin-top:3px;">ROI: ${v.roi_pct}%</div>
+                    <div style="font-size:11.5px; color:#cbd5e1;">MaxDD: ${v.max_dd_pct}% | Final: $${Number(v.final_value).toLocaleString()}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('expModalContent').innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:start;">
+                    <div>
+                        <h2 style="margin:0 0 4px 0; color:#f8fafc;">Simulation #${e.sim_id}: ${e.name}</h2>
+                        <div class="sub">Wave ${e.wave} | Family: ${e.family} | Filament Score: <strong style="color:#facc15">${e.filament_score}</strong></div>
+                    </div>
+                    <button onclick="closeModal()">Close ✕</button>
+                </div>
+                <p style="font-size:13px; color:#cbd5e1; line-height:1.5;">${e.rationale || e.summary || ''}</p>
+                <h3>Performance Across Market Regimes (Independent $500/wk DCA per Era)</h3>
+                <div class="era-grid">${eraHtml}</div>
+                <div class="era-grid">
+                    <div class="era-box">
+                        <div style="font-size:11px; color:#94a3b8;">22 Sliding 5-Yr Windows Win Rate</div>
+                        <div style="font-size:16px; font-weight:700; color:#eab308;">${e.win_rate_5yr_pct}% vs S&amp;P</div>
+                        <div style="font-size:11.5px; color:#cbd5e1;">Worst 5-Yr ROI: ${e.worst_5yr_roi_pct}% | Median: ${e.median_5yr_roi_pct || '—'}%</div>
+                    </div>
+                    <div class="era-box">
+                        <div style="font-size:11px; color:#94a3b8;">Full 2000–2026 Compounding</div>
+                        <div style="font-size:16px; font-weight:700; color:#38bdf8;">$${Number(e.full_final_value || 0).toLocaleString()} (${e.full_roi_pct}%)</div>
+                        <div style="font-size:11.5px; color:#cbd5e1;">MaxDD: ${e.full_max_dd_pct}% | Top-1 Stock Share: ${e.top1_share_pct}%</div>
+                    </div>
+                </div>
+                <h3>Exact Strategy / ML Parameters</h3>
+                <pre style="background:#020617; padding:12px; border-radius:8px; font-size:12px; overflow-x:auto; color:#93c5fd;">${JSON.stringify(e.params || {}, null, 2)}</pre>
+            `;
+            document.getElementById('expModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('expModal').style.display = 'none';
+        }
+
+        function exportLeaderboardCSV() {
+            if (!allExps.length) return;
+            const cols = ['sim_id', 'wave', 'name', 'family', 'filament_score', 'val_roi_pct', 'val_max_dd_pct', 'oos_roi_pct', 'oos_max_dd_pct', 'full_roi_pct', 'full_max_dd_pct', 'win_rate_5yr_pct', 'worst_5yr_roi_pct', 'top1_share_pct'];
+            const lines = [cols.join(',')];
+            for (const e of allExps) {
+                lines.push(cols.map(c => `"${String(e[c] ?? '').replace(/"/g, '""')}"`).join(','));
+            }
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'autonomous_lab_1000_sims.csv';
+            a.click();
+        }
+
+        fetchLabState(true);
+        setInterval(() => { if (autoRefresh) fetchLabState(false); }, 4000);
+    </script>
+</body>
+</html>
