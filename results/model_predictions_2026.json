@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-28 01:57:01",
+  "generated_at": "2026-11-28 02:05:43",
   "universe": "Point-in-Time Clean S&P 500 (304 verified constituents, $12 buy floor, pre-inclusion masked)",
   "market_data_through": "2026-11-13",
   "current_regime": "PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)",
-  "total_simulations_evaluated": 889,
+  "total_simulations_evaluated": 1001,
   "models": [
     {
       "sim_id": 632,
@@ -676,6 +676,130 @@
       ]
     },
     {
+      "sim_id": 1001,
+      "name": "PIT04 6-Era Macro-Similarity Specialist Ensemble [2000-05..2010-16, k=6, 42d, TSL25%]",
+      "family": "wic_macro",
+      "filament_score": 46.134,
+      "full_26yr_roi_pct": 655.74,
+      "val_2017_22_ex_top2_roi_pct": 28.05,
+      "val_2017_22_raw_roi_pct": 36.46,
+      "vault_2023_26_ex_top2_roi_pct": 8.71,
+      "vault_2023_26_raw_roi_pct": 23.2,
+      "win_rate_5yr_pct": 77.3,
+      "top1_profit_share_pct": 37.49,
+      "params": {
+        "mode": "custom_callable",
+        "era_mode": "macro_similarity",
+        "top_n": 6,
+        "rebalance_days": 42,
+        "keep_mult": 2.2,
+        "keep_80_vol": true,
+        "temp_beta": 1.5,
+        "use_shield": false,
+        "tsl_pct": 25.0,
+        "tsl_reinvest": true,
+        "leverage": 1.0
+      },
+      "recent_weekly_predictions": [
+        {
+          "date": "2026-09-21",
+          "tickers": [
+            "SO",
+            "DUK",
+            "WEC",
+            "FE",
+            "TSCO",
+            "ATO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "DUK",
+            "FE",
+            "SO",
+            "WEC",
+            "ATO",
+            "DTE"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "DUK",
+            "FE",
+            "WEC",
+            "SO",
+            "ATO",
+            "DTE"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "WEC",
+            "ATO",
+            "DUK",
+            "SO",
+            "FE",
+            "CMS"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "ATO",
+            "CMS",
+            "REG",
+            "FHN",
+            "CMA",
+            "FLT"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "REG",
+            "FHN",
+            "FLT",
+            "K",
+            "NI",
+            "WRK"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "FLT",
+            "WRK",
+            "FHN",
+            "K",
+            "CMA",
+            "ATVI"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "K",
+            "WRK",
+            "CMA",
+            "FLT",
+            "ATVI",
+            "MTD"
+          ],
+          "cash_reserve_pct": 0.0
+        }
+      ]
+    },
+    {
       "sim_id": 89,
       "name": "RegimeRouter v6 [VIX<23/B200>40%, k=5, Stale=12m]",
       "family": "regime_switch",
@@ -817,131 +941,6 @@
             "TGT",
             "VLO",
             "WBD"
-          ],
-          "cash_reserve_pct": 0.0
-        }
-      ]
-    },
-    {
-      "sim_id": 79,
-      "name": "WIC Factor Blend v5 (k=6, Stale=0m \u00b115%)",
-      "family": "wic_macro",
-      "filament_score": 39.432,
-      "full_26yr_roi_pct": 271.65,
-      "val_2017_22_ex_top2_roi_pct": 20.06,
-      "val_2017_22_raw_roi_pct": 26.91,
-      "vault_2023_26_ex_top2_roi_pct": 23.69,
-      "vault_2023_26_raw_roi_pct": 32.23,
-      "win_rate_5yr_pct": 68.2,
-      "top1_profit_share_pct": 14.85,
-      "params": {
-        "mode": "wic_factor",
-        "weights": {
-          "6": 0.34,
-          "12": 0.34,
-          "11": 0.13,
-          "1": -0.17,
-          "8": -0.23
-        },
-        "stress_quality_boost": 0.28,
-        "top_n": 6,
-        "stale_months": 0,
-        "stale_bracket_pct": 15.0
-      },
-      "recent_weekly_predictions": [
-        {
-          "date": "2026-09-21",
-          "tickers": [
-            "CNC",
-            "NTRS",
-            "KO",
-            "AIZ",
-            "CSX",
-            "STT"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-09-28",
-          "tickers": [
-            "EXPD",
-            "BEN",
-            "NTRS",
-            "TRV",
-            "AIZ",
-            "STT"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-05",
-          "tickers": [
-            "TRV",
-            "KO",
-            "NTRS",
-            "TGT",
-            "VTRS",
-            "STT"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-12",
-          "tickers": [
-            "WST",
-            "TRV",
-            "VTRS",
-            "BEN",
-            "EXPD",
-            "STT"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-19",
-          "tickers": [
-            "FFIV",
-            "MRK",
-            "STT",
-            "TRV",
-            "AAPL",
-            "MET"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-10-26",
-          "tickers": [
-            "MRK",
-            "TRV",
-            "MET",
-            "AAPL",
-            "EXPD",
-            "KO"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-02",
-          "tickers": [
-            "KO",
-            "BDX",
-            "EXPD",
-            "CVX",
-            "HST",
-            "TRV"
-          ],
-          "cash_reserve_pct": 0.0
-        },
-        {
-          "date": "2026-11-09",
-          "tickers": [
-            "CVX",
-            "EXPD",
-            "MET",
-            "HST",
-            "KO",
-            "TRV"
           ],
           "cash_reserve_pct": 0.0
         }
