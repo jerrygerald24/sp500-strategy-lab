@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-28 01:28:13",
+  "generated_at": "2026-11-28 01:29:38",
   "universe": "Point-in-Time Clean S&P 500 (304 verified constituents, $12 buy floor, pre-inclusion masked)",
   "market_data_through": "2026-11-13",
   "current_regime": "PIT Clean S&P 500 (304 stocks) | Broad Bull (VIX 17.7, B200 65%)",
-  "total_simulations_evaluated": 497,
+  "total_simulations_evaluated": 513,
   "models": [
     {
       "sim_id": 416,
@@ -49,7 +49,100 @@
       },
       "recent_weekly_predictions": [
         {
-          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+          "date": "2026-09-21",
+          "tickers": [
+            "FLR",
+            "EA"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0414,
+            0.0253
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "FLR",
+            "GM"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0263,
+            0.0257
+          ]
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "SWKS",
+            "ETSY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0271,
+            0.0263
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "EA",
+            "ANET"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0372,
+            0.0329
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "WBD",
+            "EA"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0378,
+            0.0347
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "WBD",
+            "EA"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0479,
+            0.0477
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "EA",
+            "CNC"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0755,
+            0.0413
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "EA",
+            "SWKS"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0692,
+            0.0359
+          ]
         }
       ]
     },
@@ -89,7 +182,164 @@
       },
       "recent_weekly_predictions": [
         {
-          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+          "date": "2026-09-21",
+          "tickers": [
+            "CNC",
+            "VLO",
+            "HPE",
+            "BBY",
+            "WST",
+            "SWKS"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0345,
+            0.0175,
+            0.0156,
+            0.0081,
+            0.0079,
+            0.0061
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "HPE",
+            "CNC",
+            "ANET",
+            "FFIV",
+            "BBY",
+            "BEN"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.018,
+            0.0136,
+            0.0099,
+            0.0083,
+            0.0071,
+            0.0048
+          ]
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "HPE",
+            "ANET",
+            "SWKS",
+            "INTC",
+            "BBY",
+            "CNC"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0296,
+            0.0175,
+            0.0171,
+            0.0117,
+            0.0102,
+            0.0094
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "HPE",
+            "FFIV",
+            "VLO",
+            "EXPD",
+            "VTRS",
+            "ANET"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0236,
+            0.0113,
+            0.0106,
+            0.0083,
+            0.0069,
+            0.0069
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "WBD",
+            "VLO",
+            "CNC",
+            "AMGN",
+            "VTRS",
+            "LLY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0206,
+            0.0182,
+            0.0132,
+            0.0102,
+            0.0101,
+            0.0078
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "CNC",
+            "WBD",
+            "RHI",
+            "EA",
+            "BBY",
+            "PAYC"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0289,
+            0.0265,
+            0.0255,
+            0.0164,
+            0.0119,
+            0.0112
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "EA",
+            "RHI",
+            "ETSY",
+            "CNC",
+            "ZBRA",
+            "LLY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0372,
+            0.0225,
+            0.0206,
+            0.0173,
+            0.0161,
+            0.0158
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "EA",
+            "RHI",
+            "ETSY",
+            "CDW",
+            "SWK",
+            "CNC"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0197,
+            0.0169,
+            0.0023,
+            -0.0004,
+            -0.0012,
+            -0.0019
+          ]
         }
       ]
     },
@@ -129,55 +379,457 @@
       },
       "recent_weekly_predictions": [
         {
-          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+          "date": "2026-09-21",
+          "tickers": [
+            "CNC",
+            "HPE",
+            "NEM",
+            "VLO",
+            "EA",
+            "FLR",
+            "FCX",
+            "WST"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.129,
+            0.1133,
+            0.0993,
+            0.0977,
+            0.0924,
+            0.0882,
+            0.0872,
+            0.0862
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "CNC",
+            "HPE",
+            "ANET",
+            "INTC",
+            "EA",
+            "KMX",
+            "IVZ",
+            "VLO"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1209,
+            0.113,
+            0.1005,
+            0.0897,
+            0.0872,
+            0.086,
+            0.0803,
+            0.079
+          ]
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "HPE",
+            "CNC",
+            "ANET",
+            "INTC",
+            "EA",
+            "IVZ",
+            "VLO",
+            "BBY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1185,
+            0.1168,
+            0.1065,
+            0.0975,
+            0.0959,
+            0.0927,
+            0.0901,
+            0.0884
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "HPE",
+            "EA",
+            "CNC",
+            "VTRS",
+            "BBY",
+            "VLO",
+            "EXPD",
+            "WST"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1169,
+            0.1087,
+            0.108,
+            0.0995,
+            0.0973,
+            0.0966,
+            0.0954,
+            0.0923
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "CNC",
+            "EA",
+            "VLO",
+            "VTRS",
+            "KMX",
+            "LLY",
+            "BBY",
+            "WBD"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.112,
+            0.1087,
+            0.1056,
+            0.1014,
+            0.0964,
+            0.0953,
+            0.0911,
+            0.0888
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "CNC",
+            "RHI",
+            "EA",
+            "ZBRA",
+            "LLY",
+            "VTRS",
+            "WBD",
+            "EXPD"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1176,
+            0.1131,
+            0.1115,
+            0.0961,
+            0.0943,
+            0.0942,
+            0.092,
+            0.0907
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "EA",
+            "WBD",
+            "ZBRA",
+            "CNC",
+            "RHI",
+            "EXPD",
+            "SWK",
+            "ETSY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1312,
+            0.1128,
+            0.1054,
+            0.1027,
+            0.1023,
+            0.1008,
+            0.096,
+            0.0948
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "EA",
+            "WBD",
+            "RHI",
+            "CNC",
+            "BIIB",
+            "ZBRA",
+            "ETSY",
+            "SWK"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1219,
+            0.1069,
+            0.1027,
+            0.0867,
+            0.0848,
+            0.0847,
+            0.0832,
+            0.0793
+          ]
         }
       ]
     },
     {
-      "sim_id": 488,
-      "name": "Evo-W20.4: #342 [W, k=8, Stale=12m]",
+      "sim_id": 501,
+      "name": "PIT-NeuralGRN W20.4: d=48 [fwd_60d_rank, k=10, Stale=9m]",
       "family": "neural_grn",
-      "filament_score": 59.055,
-      "full_26yr_roi_pct": 1844.53,
-      "val_2017_22_ex_top2_roi_pct": 109.57,
-      "val_2017_22_raw_roi_pct": 149.42,
-      "vault_2023_26_ex_top2_roi_pct": -12.82,
-      "vault_2023_26_raw_roi_pct": 14.29,
-      "win_rate_5yr_pct": 81.8,
-      "top1_profit_share_pct": 26.51,
+      "filament_score": 60.007,
+      "full_26yr_roi_pct": 96.49,
+      "val_2017_22_ex_top2_roi_pct": 67.74,
+      "val_2017_22_raw_roi_pct": 84.35,
+      "vault_2023_26_ex_top2_roi_pct": 25.24,
+      "vault_2023_26_raw_roi_pct": 36.16,
+      "win_rate_5yr_pct": 68.2,
+      "top1_profit_share_pct": 10.45,
       "params": {
         "mode": "neural_grn",
         "target_mode": "fwd_60d_rank",
-        "d_model": 32,
-        "dropout": 0.16,
-        "epochs": 13,
+        "d_model": 48,
+        "dropout": 0.24,
+        "epochs": 14,
         "lr": 0.003,
         "weight_decay": 0.0015,
-        "shrinkage_prior": 0.1,
-        "top_n": 8,
-        "rebalance_days": 21,
-        "bear_cash_frac": 0.0,
-        "leverage": 1.25,
-        "seed": 2003,
-        "cadence": "weekly",
-        "weekday": 0,
-        "selection_model": "all",
-        "stale_months": 12,
-        "stale_bracket_pct": 24.0,
-        "tsl_pct": 25.0,
-        "tsl_reinvest": false,
-        "never_sell_tickers": "AAPL, MSFT, COST, LLY, BRK-B, LIN",
+        "shrinkage_prior": 0.29,
+        "top_n": 10,
+        "rebalance_days": 126,
+        "stale_months": 9,
+        "stale_bracket_pct": 18.0,
+        "seed": 10003,
         "learned_var_weights_pct": {
-          "vol_252d": 9.5,
-          "ret_126d": 8.9,
-          "ret_5d": 8.1,
-          "vol_20d": 7.8,
-          "dd_252d": 7.7
+          "vol_252d": 9.4,
+          "ret_20d": 7.9,
+          "mom_12_1": 7.8,
+          "ret_1d": 7.8,
+          "ret_126d": 7.8
         }
       },
       "recent_weekly_predictions": [
         {
-          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+          "date": "2026-09-21",
+          "tickers": [
+            "CNC",
+            "HPE",
+            "VLO",
+            "WST",
+            "VTRS",
+            "TGT",
+            "STT",
+            "BEN",
+            "INTC",
+            "BBY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1603,
+            0.1547,
+            0.1475,
+            0.1343,
+            0.1242,
+            0.1238,
+            0.1224,
+            0.1199,
+            0.1176,
+            0.1174
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "HPE",
+            "CNC",
+            "ANET",
+            "VLO",
+            "VTRS",
+            "FFIV",
+            "BEN",
+            "EXPD",
+            "INTC",
+            "LLY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1551,
+            0.1488,
+            0.1297,
+            0.1249,
+            0.1208,
+            0.1206,
+            0.1203,
+            0.1177,
+            0.1174,
+            0.1137
+          ]
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "HPE",
+            "CNC",
+            "VLO",
+            "ANET",
+            "EXPD",
+            "BEN",
+            "INTC",
+            "IVZ",
+            "EA",
+            "APH"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1629,
+            0.1485,
+            0.1423,
+            0.1348,
+            0.1291,
+            0.1244,
+            0.1239,
+            0.1234,
+            0.1203,
+            0.1193
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "HPE",
+            "VLO",
+            "VTRS",
+            "EA",
+            "EXPD",
+            "CNC",
+            "WST",
+            "BIIB",
+            "FFIV",
+            "TGT"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1463,
+            0.1382,
+            0.1339,
+            0.1326,
+            0.1306,
+            0.128,
+            0.1254,
+            0.1236,
+            0.1201,
+            0.1154
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "CNC",
+            "VLO",
+            "EA",
+            "VTRS",
+            "EXPD",
+            "LLY",
+            "WST",
+            "BIIB",
+            "CAH",
+            "AMGN"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.137,
+            0.1369,
+            0.1364,
+            0.13,
+            0.1239,
+            0.1227,
+            0.1203,
+            0.1143,
+            0.114,
+            0.1095
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "CNC",
+            "EA",
+            "RHI",
+            "EXPD",
+            "LLY",
+            "FFIV",
+            "BIIB",
+            "ZBRA",
+            "VLO",
+            "AMGN"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1438,
+            0.1436,
+            0.1337,
+            0.1287,
+            0.1206,
+            0.1185,
+            0.1177,
+            0.1153,
+            0.115,
+            0.1144
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "EA",
+            "EXPD",
+            "SWK",
+            "ZBRA",
+            "LLY",
+            "AMGN",
+            "RHI",
+            "WBD",
+            "CNC",
+            "ETSY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1641,
+            0.1448,
+            0.1316,
+            0.1305,
+            0.1286,
+            0.1255,
+            0.125,
+            0.1249,
+            0.1246,
+            0.1203
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "EA",
+            "WBD",
+            "BIIB",
+            "RHI",
+            "SWK",
+            "TGT",
+            "BBY",
+            "BDX",
+            "VTRS",
+            "MRK"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1629,
+            0.1295,
+            0.1293,
+            0.128,
+            0.1236,
+            0.1183,
+            0.1163,
+            0.1104,
+            0.1103,
+            0.1083
+          ]
         }
       ]
     },
@@ -227,7 +879,228 @@
       },
       "recent_weekly_predictions": [
         {
-          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+          "date": "2026-09-21",
+          "tickers": [
+            "STT",
+            "ENPH",
+            "INTC",
+            "FFIV",
+            "WDC",
+            "EA",
+            "VLO",
+            "TMO",
+            "ANET",
+            "SWKS"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1032,
+            0.0819,
+            0.0793,
+            0.0737,
+            0.0698,
+            0.0634,
+            0.0621,
+            0.0615,
+            0.0607,
+            0.0575
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "EA",
+            "ANET",
+            "STT",
+            "ZBRA",
+            "VLO",
+            "FFIV",
+            "PAYC",
+            "TMO",
+            "INTC",
+            "WST"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0788,
+            0.0728,
+            0.0725,
+            0.0672,
+            0.0659,
+            0.0645,
+            0.0629,
+            0.0626,
+            0.062,
+            0.0547
+          ]
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "WBD",
+            "HPE",
+            "ENPH",
+            "EA",
+            "TXN",
+            "ZBRA",
+            "FFIV",
+            "WST",
+            "EXPD",
+            "ANET"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1335,
+            0.0849,
+            0.0519,
+            0.0473,
+            0.0455,
+            0.0454,
+            0.0416,
+            0.0395,
+            0.0394,
+            0.039
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "WBD",
+            "HPE",
+            "ENPH",
+            "MET",
+            "WDC",
+            "EA",
+            "PAYC",
+            "TGT",
+            "FFIV",
+            "WST"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1411,
+            0.1078,
+            0.0655,
+            0.0481,
+            0.0467,
+            0.0464,
+            0.0427,
+            0.0422,
+            0.0388,
+            0.0387
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "WBD",
+            "WDC",
+            "ENPH",
+            "VLO",
+            "EA",
+            "INTC",
+            "PAYC",
+            "FFIV",
+            "ABBV",
+            "ETSY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.2557,
+            0.1293,
+            0.128,
+            0.0734,
+            0.0729,
+            0.0579,
+            0.0514,
+            0.047,
+            0.0457,
+            0.0415
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "WBD",
+            "ENPH",
+            "WDC",
+            "VLO",
+            "EA",
+            "HPE",
+            "ZBRA",
+            "FFIV",
+            "ALB",
+            "PAYC"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.2487,
+            0.1261,
+            0.1121,
+            0.0876,
+            0.0641,
+            0.0635,
+            0.0482,
+            0.0427,
+            0.0407,
+            0.04
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "WBD",
+            "ENPH",
+            "INTC",
+            "HPE",
+            "WDC",
+            "PAYC",
+            "RHI",
+            "ZBRA",
+            "FLR",
+            "EA"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.2692,
+            0.1977,
+            0.1265,
+            0.0633,
+            0.0606,
+            0.0586,
+            0.0579,
+            0.0532,
+            0.0473,
+            0.0471
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "WBD",
+            "ENPH",
+            "INTC",
+            "MOS",
+            "NOW",
+            "FLR",
+            "UAL",
+            "MTD",
+            "MGM",
+            "CMG"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.2634,
+            0.1817,
+            0.1613,
+            0.1177,
+            0.0932,
+            0.0915,
+            0.0834,
+            0.0746,
+            0.0688,
+            0.0635
+          ]
         }
       ]
     },
@@ -255,37 +1128,366 @@
       },
       "recent_weekly_predictions": [
         {
-          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+          "date": "2026-09-21",
+          "tickers": [
+            "BEN",
+            "XOM",
+            "BMY",
+            "CSX",
+            "AMGN",
+            "ROST",
+            "STT",
+            "FDX"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "CSX",
+            "ROST",
+            "BEN",
+            "CAH",
+            "BMY",
+            "AMGN",
+            "STT",
+            "FDX"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "ROST",
+            "AMGN",
+            "BMY",
+            "CAH",
+            "BEN",
+            "FDX",
+            "STT",
+            "MRK"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "HST",
+            "BMY",
+            "XOM",
+            "CAH",
+            "ROST",
+            "STT",
+            "FDX",
+            "MRK"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "HST",
+            "CAH",
+            "BMY",
+            "ROST",
+            "FDX",
+            "BEN",
+            "STT",
+            "MRK"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "HST",
+            "AMGN",
+            "BEN",
+            "BMY",
+            "ROST",
+            "FDX",
+            "STT",
+            "MRK"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "AMGN",
+            "ROST",
+            "FDX",
+            "XOM",
+            "HST",
+            "BEN",
+            "STT",
+            "MRK"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "ROST",
+            "FDX",
+            "BEN",
+            "EXPD",
+            "CVX",
+            "STT",
+            "XOM",
+            "MRK"
+          ],
+          "cash_reserve_pct": 0.0
         }
       ]
     },
     {
-      "sim_id": 456,
-      "name": "PIT-Ensemble W18.1: Blend [337, 322, 416, 376] (k=8)",
+      "sim_id": 506,
+      "name": "PIT-Ensemble W20.1: Blend [471, 376, 416] (k=10)",
       "family": "ensemble",
-      "filament_score": 45.14,
-      "full_26yr_roi_pct": 333.52,
-      "val_2017_22_ex_top2_roi_pct": 20.7,
-      "val_2017_22_raw_roi_pct": 27.54,
-      "vault_2023_26_ex_top2_roi_pct": 11.31,
-      "vault_2023_26_raw_roi_pct": 18.32,
+      "filament_score": 46.49,
+      "full_26yr_roi_pct": 329.68,
+      "val_2017_22_ex_top2_roi_pct": 20.57,
+      "val_2017_22_raw_roi_pct": 26.31,
+      "vault_2023_26_ex_top2_roi_pct": 13.88,
+      "vault_2023_26_raw_roi_pct": 18.84,
       "win_rate_5yr_pct": 100.0,
-      "top1_profit_share_pct": 22.44,
+      "top1_profit_share_pct": 21.61,
       "params": {
         "mode": "ensemble",
         "parent_ids": [
-          337,
-          322,
-          416,
-          376
+          471,
+          376,
+          416
         ],
-        "top_n": 8,
+        "top_n": 10,
         "stale_months": 12,
         "stale_bracket_pct": 18.0
       },
       "recent_weekly_predictions": [
         {
-          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+          "date": "2026-09-21",
+          "tickers": [
+            "CNC",
+            "VLO",
+            "STT",
+            "SWKS",
+            "FLR",
+            "EA",
+            "FFIV",
+            "ANET",
+            "WST",
+            "BBY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0322,
+            0.0305,
+            0.0303,
+            0.0276,
+            0.0276,
+            0.0253,
+            0.0237,
+            0.0236,
+            0.0234,
+            0.0225
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "ANET",
+            "EA",
+            "FFIV",
+            "CNC",
+            "BBY",
+            "SWKS",
+            "HPE",
+            "ZBRA",
+            "INTC",
+            "STT"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0331,
+            0.029,
+            0.0269,
+            0.0263,
+            0.025,
+            0.0229,
+            0.0221,
+            0.0219,
+            0.0192,
+            0.0184
+          ]
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "WBD",
+            "HPE",
+            "ANET",
+            "SWKS",
+            "EA",
+            "BBY",
+            "ZBRA",
+            "CNC",
+            "APH",
+            "FFIV"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0472,
+            0.0456,
+            0.0265,
+            0.0219,
+            0.0216,
+            0.0202,
+            0.0197,
+            0.0182,
+            0.017,
+            0.0163
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "WBD",
+            "HPE",
+            "EA",
+            "ANET",
+            "FFIV",
+            "ZBRA",
+            "WST",
+            "APH",
+            "BBY",
+            "VTRS"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0572,
+            0.0498,
+            0.0296,
+            0.0244,
+            0.0222,
+            0.0219,
+            0.0194,
+            0.018,
+            0.0173,
+            0.0171
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "WBD",
+            "EA",
+            "VLO",
+            "WDC",
+            "ENPH",
+            "CNC",
+            "KMX",
+            "PAYC",
+            "GM",
+            "LLY"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1047,
+            0.0364,
+            0.0337,
+            0.0322,
+            0.025,
+            0.0209,
+            0.0194,
+            0.0189,
+            0.0179,
+            0.0171
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "WBD",
+            "EA",
+            "RHI",
+            "CNC",
+            "ZBRA",
+            "WDC",
+            "VLO",
+            "PAYC",
+            "BBY",
+            "ENPH"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.1077,
+            0.0427,
+            0.0316,
+            0.0298,
+            0.0268,
+            0.0265,
+            0.0257,
+            0.0231,
+            0.0224,
+            0.0205
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "WBD",
+            "EA",
+            "ENPH",
+            "ZBRA",
+            "INTC",
+            "CNC",
+            "RHI",
+            "PAYC",
+            "ETSY",
+            "APH"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0987,
+            0.0532,
+            0.0526,
+            0.0367,
+            0.0323,
+            0.031,
+            0.0302,
+            0.0263,
+            0.0251,
+            0.0249
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "WBD",
+            "INTC",
+            "ENPH",
+            "EA",
+            "RHI",
+            "FLR",
+            "SWKS",
+            "HRB",
+            "MOS",
+            "CDW"
+          ],
+          "cash_reserve_pct": 0.0,
+          "scores": [
+            0.0906,
+            0.0478,
+            0.0471,
+            0.0425,
+            0.0313,
+            0.0224,
+            0.0189,
+            0.0183,
+            0.0157,
+            0.0155
+          ]
         }
       ]
     },
@@ -347,7 +1549,92 @@
       },
       "recent_weekly_predictions": [
         {
-          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+          "date": "2026-09-21",
+          "tickers": [
+            "TGT",
+            "CNC",
+            "INTC",
+            "HPE",
+            "VLO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "HPE",
+            "STT",
+            "VLO",
+            "INTC",
+            "CNC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "VTRS",
+            "VLO",
+            "TGT",
+            "INTC",
+            "HPE"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "TGT",
+            "VLO",
+            "HPE",
+            "INTC",
+            "EXPD"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "INTC",
+            "HPE",
+            "MRK",
+            "CNC",
+            "VLO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "VLO",
+            "EXPD",
+            "HPE",
+            "CNC",
+            "MRK"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "HPE",
+            "EXPD",
+            "WBD",
+            "VLO",
+            "CNC"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "HPE",
+            "MRK",
+            "TGT",
+            "VLO",
+            "WBD"
+          ],
+          "cash_reserve_pct": 0.0
         }
       ]
     },
@@ -379,7 +1666,100 @@
       },
       "recent_weekly_predictions": [
         {
-          "error": "cannot import name 'make_score_picker' from 'lab_engine' (C:\\Users\\JPF-Mini\\sp500_simulator\\lab_engine.py)"
+          "date": "2026-09-21",
+          "tickers": [
+            "CNC",
+            "NTRS",
+            "KO",
+            "AIZ",
+            "CSX",
+            "STT"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-09-28",
+          "tickers": [
+            "EXPD",
+            "BEN",
+            "NTRS",
+            "TRV",
+            "AIZ",
+            "STT"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-05",
+          "tickers": [
+            "TRV",
+            "KO",
+            "NTRS",
+            "TGT",
+            "VTRS",
+            "STT"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickers": [
+            "WST",
+            "TRV",
+            "VTRS",
+            "BEN",
+            "EXPD",
+            "STT"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickers": [
+            "FFIV",
+            "MRK",
+            "STT",
+            "TRV",
+            "AAPL",
+            "MET"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-10-26",
+          "tickers": [
+            "MRK",
+            "TRV",
+            "MET",
+            "AAPL",
+            "EXPD",
+            "KO"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-02",
+          "tickers": [
+            "KO",
+            "BDX",
+            "EXPD",
+            "CVX",
+            "HST",
+            "TRV"
+          ],
+          "cash_reserve_pct": 0.0
+        },
+        {
+          "date": "2026-11-09",
+          "tickers": [
+            "CVX",
+            "EXPD",
+            "MET",
+            "HST",
+            "KO",
+            "TRV"
+          ],
+          "cash_reserve_pct": 0.0
         }
       ]
     }
