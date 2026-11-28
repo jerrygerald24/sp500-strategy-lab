@@ -347,7 +347,11 @@ def _sim_interval(
     start_t: int,
     end_t: int,
     picks_by_t: dict[int, tuple[np.ndarray, float]],
+    contrib_mask: np.ndarray | None = None,
     contrib_amount: float = 482.0,
+    rebalance_days: int = 0,
+    leverage: float = 1.0,
+    cost_bps: float = 8.0,
     tsl_pct: float = 0.0,
     tsl_reinvest: bool = False,
     stale_months: int = 0,
@@ -356,26 +360,136 @@ def _sim_interval(
     record_curve: bool = False,
 ) -> dict:
     """
-    Fast vectorized DCA simulator supporting daily/weekly/monthly schedules,
-    TSL (park in cash OR reinvest), Stale Exit (including bracket=0 sell losers <=0%),
-    Never-Sell shields, AND Per-Era Leave-Top-2-Out (`ex_top2_roi_pct`) anomaly audit!
+    Supports BOTH:
+      1) Passive/Lot DCA (`rebalance_days == 0`)
+      2) High-Conviction Active Full-Portfolio Rotation (`rebalance_days > 0`), where
+         100% of accumulated equity rotates into the current Top-K picks (with optional
+         `leverage` 1.0x..2.0x, full-portfolio `cash_frac` de-risking, intra-period
+         stop-loss, and realistic `cost_bps` turnover friction!).
     """
     prices = data.prices
     prices_clean = data.prices_clean
     n_stocks = prices.shape[1]
-    daily_cash_rate = 1.03 ** (1.0 / 252.0)
     if never_sell_arr is None:
         never_sell_arr = np.zeros(n_stocks, dtype=bool)
 
-    use_lots = (tsl_pct > 0.0) or (stale_months > 0)
     n_span = end_t - start_t + 1
     eq_curve = np.zeros(n_span, dtype=np.float64) if record_curve else None
     co_curve = np.zeros(n_span, dtype=np.float64) if record_curve else None
 
-    contributed = 0.0
-    spare_cash = 0.0
-    running_max = 0.0
-    max_dd = 0.0
+    if rebalance_days > 0:
+        shares = np.zeros(n_stocks, dtype=np.float64)
+        entry_p = np.zeros(n_stocks, dtype=np.float64)
+        peak_p = np.zeros(n_stocks, dtype=np.float64)
+        cash = 0.0
+        debt = 0.0
+        daily_borrow_rate = (1.055 ** (1.0 / 252.0)) - 1.0  # 5.5% margin borrow cost when leverage > 1
+        contributed = 0.0
+        running_max = 0.0
+        max_dd = 0.0
+        net_by_stock = np.zeros(n_stocks, dtype=np.float64)
+        last_reb_t = -999999
+        sl_frac = tsl_pct / 100.0
+        cost_rate = cost_bps / 10000.0
+
+        for t in range(start_t, end_t + 1):
+            p_t = prices_clean[t]
+            if t > start_t:
+                p_prev = prices_clean[t - 1]
+                held = shares > 0
+                if np.any(held):
+                    valid_move = held & (p_prev > 0) & (p_t > 0)
+                    net_by_stock[valid_move] += shares[valid_move] * (p_t[valid_move] - p_prev[valid_move])
+
+            if debt > 0.0:
+                interest = debt * daily_borrow_rate
+                cash -= interest
+
+            if contrib_mask is not None and contrib_mask[t]:
+                cash += contrib_amount
+                contributed += contrib_amount
+            elif contrib_mask is None and t in picks_by_t:
+                cash += contrib_amount
+                contributed += contrib_amount
+
+            # Intra-period trailing stop on active positions if enabled
+            if tsl_pct > 0.0 and np.any(shares > 0):
+                held_idx = np.where((shares > 0) & (~never_sell_arr))[0]
+                if len(held_idx) > 0:
+                    cp = p_t[held_idx]
+                    peak_p[held_idx] = np.maximum(peak_p[held_idx], cp)
+                    hit = held_idx[(cp > 0) & (cp <= peak_p[held_idx] * (1.0 - sl_frac))]
+                    if len(hit) > 0:
+                        proc = float(np.sum(shares[hit] * p_t[hit])) * (1.0 - cost_rate)
+                        cash += proc
+                        shares[hit] = 0.0
+                        peak_p[hit] = 0.0
+
+            stock_val = float(np.dot(shares, p_t))
+            net_eq = stock_val + cash - debt
+
+            if net_eq <= 0.0 and contributed > 0.0:
+                # Margin wipeout on reckless leveraged bet
+                shares[:] = 0.0
+                cash = 0.0
+                debt = 0.0
+                net_eq = 0.0
+
+            if t in picks_by_t and net_eq > 0.0 and (t - last_reb_t >= rebalance_days or stock_val == 0.0):
+                chosen, cash_frac = picks_by_t[t]
+                p_now = prices[t]
+                chosen = chosen[np.isfinite(p_now[chosen]) & (p_now[chosen] >= MIN_BUY_PRICE)]
+                target_gross = net_eq * (1.0 - cash_frac) * leverage
+                new_shares = np.zeros(n_stocks, dtype=np.float64)
+                # Keep never_sell holdings untouched up to their current shares
+                if np.any(never_sell_arr & (shares > 0)):
+                    ns_idx = np.where(never_sell_arr & (shares > 0))[0]
+                    new_shares[ns_idx] = shares[ns_idx]
+                    ns_val = float(np.sum(new_shares[ns_idx] * p_t[ns_idx]))
+                    rem_gross = max(0.0, target_gross - ns_val)
+                else:
+                    rem_gross = target_gross
+
+                if len(chosen) > 0 and rem_gross > 0.0:
+                    alloc = rem_gross / len(chosen)
+                    new_shares[chosen] += alloc / p_now[chosen]
+
+                turnover = float(np.sum(np.abs(new_shares - shares) * np.where(p_t > 0, p_t, 0.0)))
+                fee = turnover * cost_rate
+                net_eq_after = max(0.0, net_eq - fee)
+                new_stock_val = float(np.dot(new_shares, p_t))
+                if new_stock_val > net_eq_after:
+                    debt = new_stock_val - net_eq_after
+                    cash = 0.0
+                else:
+                    debt = 0.0
+                    cash = net_eq_after - new_stock_val
+
+                newly_entered = (new_shares > 0) & (shares == 0)
+                entry_p[newly_entered] = p_t[newly_entered]
+                peak_p[newly_entered] = p_t[newly_entered]
+                shares = new_shares
+                last_reb_t = t
+                net_eq = net_eq_after
+
+            if net_eq > running_max:
+                running_max = net_eq
+            elif running_max > 0:
+                dd = (net_eq - running_max) / running_max * 100.0
+                if dd < max_dd:
+                    max_dd = dd
+            if record_curve:
+                eq_curve[t - start_t] = net_eq
+                co_curve[t - start_t] = contributed
+
+        final_val = max(0.0, float(np.dot(shares, prices_clean[end_t])) + cash - debt)
+    else:
+        daily_cash_rate = 1.0  # 0% idle cash rate so stopped-out cash doesn't get artificial free alpha
+        use_lots = (tsl_pct > 0.0) or (stale_months > 0)
+        contributed = 0.0
+        spare_cash = 0.0
+        running_max = 0.0
+        max_dd = 0.0
 
     if not use_lots:
         shares = np.zeros(n_stocks, dtype=np.float64)
@@ -569,6 +683,9 @@ def evaluate_picker(
     picker_fn: Callable[[int, int, np.ndarray], tuple[np.ndarray, float]],
     cadence: str = "weekly",
     weekday: int = 0,
+    rebalance_days: int = 0,
+    leverage: float = 1.0,
+    cost_bps: float = 8.0,
     tsl_pct: float = 0.0,
     tsl_reinvest: bool = False,
     stale_months: int = 0,
@@ -579,7 +696,7 @@ def evaluate_picker(
 ) -> dict:
     """
     Evaluate across all 6 market eras, 22 sliding 5-yr windows, and full 2000-2026 curve,
-    supporting ALL user StrategyConfig parameters and Leave-Top-2-Out (`Ex-Top-2`) scoring!
+    supporting BOTH passive DCA and high-conviction Active Full-Portfolio Rotation!
     """
     if cadence == "daily":
         c_mask = data.cadence_masks["daily"]
@@ -598,8 +715,9 @@ def evaluate_picker(
 
     picks_by_t: dict[int, tuple[np.ndarray, float]] = {}
     prices = data.prices
-    buy_days = np.where(c_mask)[0]
-    for t in buy_days:
+    # Evaluate signals on contribution days AND weekly Mondays if actively rebalancing
+    eval_mask = c_mask | data.cadence_masks["weekly_0"] if rebalance_days > 0 else c_mask
+    for t in np.where(eval_mask)[0]:
         t_int = int(t)
         p_now = prices[t_int]
         valid_idx = np.where(np.isfinite(p_now) & (p_now >= MIN_BUY_PRICE) & allowed_arr)[0]
@@ -607,10 +725,14 @@ def evaluate_picker(
             continue
         wi = int(data.day_to_wi[t_int])
         chosen, cash_frac = picker_fn(wi, t_int, valid_idx)
-        picks_by_t[t_int] = (chosen, float(np.clip(cash_frac, 0.0, 0.95)))
+        picks_by_t[t_int] = (chosen, float(np.clip(cash_frac, 0.0, 0.98)))
 
     sim_kw = dict(
+        contrib_mask=c_mask if rebalance_days > 0 else None,
         contrib_amount=contrib_amt,
+        rebalance_days=rebalance_days,
+        leverage=leverage,
+        cost_bps=cost_bps,
         tsl_pct=tsl_pct,
         tsl_reinvest=tsl_reinvest,
         stale_months=stale_months,
