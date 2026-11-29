@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" content="#0b1120">
+    <meta property="og:title" content="22-Window Top-5 Model Evolution & Out-of-Sample Performance (2000–2026)">
+    <meta property="og:description" content="1,496 Causal Window Simulations Across 68 Models & 22 Sliding Windows (2000–2026) + Continuous Out-of-Sample Compounding Graph.">
+    <meta property="og:type" content="website">
     <title>22-Window Top-5 Model Evolution &amp; Out-of-Sample Performance (2000–2026)</title>
+    <!-- CLOUD_MODE_MARKER -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { box-sizing: border-box; }
@@ -52,6 +56,21 @@
         @media (max-width: 1150px) {
             .charts-2col, .charts-equal { grid-template-columns: 1fr; }
         }
+        @media (max-width: 680px) {
+            body { padding: 12px; }
+            h1 { font-size: 19px; }
+            .nav-box { width: 100%; justify-content: space-between; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+            .kpi { padding: 11px 12px; }
+            .kpi-val { font-size: 17px; }
+            .panel { padding: 13px; }
+            .chart-box-xl { height: 350px; }
+            .chart-box-lg { height: 310px; }
+            .chart-box-md { height: 275px; }
+        }
+        @media (max-width: 400px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -62,10 +81,13 @@
             <div class="sub">22 Sliding Windows (<code>2000–2005</code> → <code>2021–2026</code>) × 68 Causal Models Across All 9 Families | $50 → $500 Career Ramp | Ranked by Pure Raw ROI % &amp; Final Dollar Value</div>
         </div>
         <div class="nav-box">
+            <a href="/tax" style="text-decoration:none;"><button style="background:#065f46; border-color:#10b981; color:#ecfdf5;">🛡️ Tax-Smart 366d Visual</button></a>
             <a href="/lab" style="text-decoration:none;"><button>⬅ Back to Research Lab</button></a>
             <button onclick="document.getElementById('oosGraphPanel').scrollIntoView({behavior:'smooth'})" class="active-toggle">📈 Jump to Performance Graph</button>
+            <button onclick="shareEvolutionLink()" id="btnShareEvo">🔗 Share</button>
             <select id="localNavSelect" onchange="if(this.value) window.location.href=this.value" style="font-weight:600; border-color:#0284c7;">
                 <option value="/evolution" selected>🧬 22-Window Model Evolution</option>
+                <option value="/tax">🛡️ Tax-Smart 366-Day Simulator</option>
                 <option value="/lab">🔬 Autonomous Research Lab</option>
                 <option value="/">📊 Interactive Strategy Simulator</option>
                 <option value="/portfolio">💼 Weekly Live Portfolio Tracker</option>
@@ -251,6 +273,35 @@
 </div>
 
 <script>
+    const IS_CLOUD_STATIC = Boolean(window.CLOUD_STATIC_MODE) || (window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost');
+    if (IS_CLOUD_STATIC) {
+        const navEl = document.getElementById('localNavSelect');
+        if (navEl) navEl.style.display = 'none';
+    }
+
+    async function shareEvolutionLink() {
+        const shareUrl = window.location.href;
+        const btn = document.getElementById('btnShareEvo');
+        try {
+            if (navigator.share) {
+                await navigator.share({
+                    title: '22-Window S&P 500 Model Evolution & Out-of-Sample Performance (2000–2026)',
+                    text: 'Explore 1,496 rolling 5-year causal window simulations and 2006–2026 out-of-sample compounding:',
+                    url: shareUrl
+                });
+                return;
+            }
+        } catch (_) {}
+        try {
+            await navigator.clipboard.writeText(shareUrl);
+            const old = btn.textContent;
+            btn.textContent = '✅ Link Copied!';
+            setTimeout(() => { btn.textContent = old; }, 2000);
+        } catch (_) {
+            window.prompt('Copy shareable link:', shareUrl);
+        }
+    }
+
     const FAMILY_META = {
         ensemble:      { label: 'Multi-Model Ensemble', color: '#eab308' },
         gbdt_ml:       { label: 'GBDT Tree ML',         color: '#22c55e' },
@@ -315,7 +366,7 @@
     async function loadEvolutionData() {
         renderLegendPills();
         try {
-            const resp = await fetch('/api/lab/rolling-evolution');
+            const resp = await fetch(IS_CLOUD_STATIC ? '/rolling_5yr_evolution.json' : '/api/lab/rolling-evolution');
             const data = await resp.json();
             if (!data || !data.ready) {
                 document.getElementById('kpiSimSub').textContent = 'Simulation still running — refresh in 30s...';
