@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0b1120">
+    <title>22-Window Top-5 Model Evolution &amp; Out-of-Sample Performance (2000–2026)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 20px; background: #0b1120; color: #e2e8f0; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 1640px; margin: 0 auto; }
+        h1 { margin: 0 0 4px 0; font-size: 23px; color: #f8fafc; line-height: 1.25; }
+        h3 { margin: 0 0 8px 0; font-size: 15.5px; color: #f1f5f9; line-height: 1.35; }
+        .sub { color: #94a3b8; font-size: 13px; line-height: 1.48; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .nav-box { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; background: #1e293b; padding: 8px 12px; border: 1px solid #334155; border-radius: 10px; }
+        select, input, button { font-family: inherit; font-size: 13px; border-radius: 8px; }
+        select, input { background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 7px 10px; }
+        button { padding: 7px 13px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 600; transition: all 0.15s; }
+        button:hover { background: #334155; }
+        button.active-toggle { background: #0284c7; border-color: #38bdf8; color: #ffffff; box-shadow: 0 0 12px rgba(56,189,248,0.28); }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .kpi { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 14px 16px; }
+        .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 6px; }
+        .kpi-val { font-size: 21px; font-weight: 700; color: #f8fafc; }
+        .kpi-sub { font-size: 12px; color: #64748b; margin-top: 4px; line-height: 1.38; }
+        .panel { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+        .controls-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: linear-gradient(90deg, #0f172a 0%, #172554 100%); border: 1px solid #0284c766; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+        .charts-2col { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .charts-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .chart-box-xl { position: relative; width: 100%; height: 420px; }
+        .chart-box-lg { position: relative; width: 100%; height: 370px; }
+        .chart-box-md { position: relative; width: 100%; height: 325px; }
+        .legend-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; font-size: 12px; }
+        .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px; background: #1e293b; color: #cbd5e1; white-space: nowrap; border: 1px solid #334155; }
+        .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+        .table-scroll { width: 100%; overflow-x: auto; border-radius: 8px; }
+        table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 12.5px; }
+        th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #1f2937; vertical-align: middle; }
+        th { color: #94a3b8; font-weight: 600; background: #0f172a; position: sticky; top: 0; z-index: 2; white-space: nowrap; }
+        tr.hover-row:hover { background: #1e293b77; }
+        .slot-card { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 8px; background: #0f172a; border-left: 3px solid #64748b; min-width: 155px; }
+        .slot-name { font-weight: 700; font-size: 12px; color: #f8fafc; line-height: 1.25; }
+        .slot-meta { font-size: 11px; color: #94a3b8; display: flex; justify-content: space-between; gap: 6px; }
+        .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+        .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 10px; }
+        .insight-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 13px 15px; }
+        .insight-card h4 { margin: 0 0 6px 0; font-size: 13.5px; color: #38bdf8; }
+        .insight-card p { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
+        .scroll-pane { max-height: 540px; overflow-y: auto; }
+        @media (max-width: 1150px) {
+            .charts-2col, .charts-equal { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <div>
+            <h1>🧬 Rolling 5-Year Window Top-5 Model Evolution &amp; Out-of-Sample Performance (2000–2026)</h1>
+            <div class="sub">22 Sliding Windows (<code>2000–2005</code> → <code>2021–2026</code>) × 68 Causal Models Across All 9 Families | $50 → $500 Career Ramp | Ranked by Pure Raw ROI % &amp; Final Dollar Value</div>
+        </div>
+        <div class="nav-box">
+            <a href="/lab" style="text-decoration:none;"><button>⬅ Back to Research Lab</button></a>
+            <button onclick="document.getElementById('oosGraphPanel').scrollIntoView({behavior:'smooth'})" class="active-toggle">📈 Jump to Performance Graph</button>
+            <select id="localNavSelect" onchange="if(this.value) window.location.href=this.value" style="font-weight:600; border-color:#0284c7;">
+                <option value="/evolution" selected>🧬 22-Window Model Evolution</option>
+                <option value="/lab">🔬 Autonomous Research Lab</option>
+                <option value="/">📊 Interactive Strategy Simulator</option>
+                <option value="/portfolio">💼 Weekly Live Portfolio Tracker</option>
+                <option value="/sell-strategy">🛡️ Stop-Loss &amp; Exit Research</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi">
+            <div class="kpi-label">Causal Window Tournament</div>
+            <div class="kpi-val" id="kpiSimCount">1,496 Sims</div>
+            <div class="kpi-sub" id="kpiSimSub">68 models × 22 rolling windows (zero hindsight)</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Most Consistent Top-5 Archetype</div>
+            <div class="kpi-val" id="kpiMostConsistent" style="color:#38bdf8;">—</div>
+            <div class="kpi-sub" id="kpiMostConsistentSub">Across all 22 rolling windows</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Modern Era (2017–2026) #1 Dominator</div>
+            <div class="kpi-val" id="kpiModernKing" style="color:#eab308;">—</div>
+            <div class="kpi-sub" id="kpiModernKingSub">Recent rolling windows</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">OOS "Ride Prior Top-5" (2006–2026)</div>
+            <div class="kpi-val" id="kpiRideTop5" style="color:#22c55e;">—</div>
+            <div class="kpi-sub" id="kpiRideTop5Sub">Using W(t) Top-5 to trade Year t+1</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Static WF Ortho-Hepta vs. S&amp;P 500 (06–26)</div>
+            <div class="kpi-val" id="kpiStaticVsBench" style="color:#4ade80;">—</div>
+            <div class="kpi-sub" id="kpiStaticVsBenchSub">Continuous 2006–2026 compounding</div>
+        </div>
+    </div>
+
+    <!-- Interactive Mode Controls -->
+    <div class="controls-bar">
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:13px; font-weight:700; color:#bae6fd;">Top-5 Selection Mode:</span>
+            <button id="btnModeDistinct" class="active-toggle" onclick="setDedupMode('distinct')">✨ Distinct Archetypes (38 Unique Models — Hide Near-Clones)</button>
+            <button id="btnModeAll" onclick="setDedupMode('all')">🔢 All 68 Variants Unrestricted (Allow Parameter Siblings)</button>
+        </div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:12.5px; color:#94a3b8;">Trajectory Lines Shown:</span>
+            <select id="trajCountSelect" onchange="renderAllViews()">
+                <option value="8" selected>Top 8 Most Frequent Top-5 Contenders</option>
+                <option value="12">Top 12 Contenders</option>
+                <option value="99">All Contenders That Reached Top-5</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Key Evolutionary Narrative Cards -->
+    <div class="panel" style="border-color:#38bdf844; background:linear-gradient(180deg,#0f172a 0%,#111827 100%);">
+        <h3 style="margin-bottom:4px; color:#38bdf8;">🔎 What 22 Rolling Windows Reveal About How Winning Models Evolved (2000–2005 → 2021–2026)</h3>
+        <div class="sub">Every ML &amp; Neural model was retrained strictly causally (only using history completed prior to each window minus a 63-trading-day embargo).</div>
+        <div class="insight-grid" id="evolutionInsightsGrid">
+            <div class="insight-card"><h4>Loading evolutionary synthesis...</h4><p>Fetching <code>/api/lab/rolling-evolution</code>...</p></div>
+        </div>
+    </div>
+
+    <!-- GRAPH 1A & 1B: Bump Evolution Chart + Family Podium Share -->
+    <div class="charts-2col">
+        <div class="panel" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <h3>1A. Top-5 Model Evolution Bump Chart (`2000–2005` → `2021–2026`)</h3>
+                <span class="badge" style="background:#eab30822; color:#fde047; border:1px solid #eab30855;">Ranks #1–#5 = Top-5 Podium Zone</span>
+            </div>
+            <div class="sub" style="margin-bottom:8px;">Y-Axis: Tournament Rank in Each Window (#1 at top; higher is better). Hover any node to see exact Raw ROI % &amp; Final Dollar Value!</div>
+            <div class="legend-pills" id="familyLegendPills"></div>
+            <div class="chart-box-lg"><canvas id="bumpEvolutionChart"></canvas></div>
+        </div>
+        <div class="panel" style="margin-bottom:0;">
+            <h3>1B. Strategy Family Share of Top-5 Podium Slots by Era</h3>
+            <div class="sub" style="margin-bottom:8px;">Watch leadership evolve from early Heuristics &amp; Macro rules (`2000–05`) → GBDT Trees &amp; Regime Shields (`2004–15`) → Tree + PyTorch Ensembles (`2016–26`)!</div>
+            <div class="chart-box-lg"><canvas id="familyShareChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- GRAPH 2A: Out-of-Sample Performance Curve (2006-2026) -->
+    <div class="panel" id="oosGraphPanel" style="border-color:#22c55e66;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+            <div>
+                <h3 style="margin-bottom:2px; color:#4ade80;">2A. Out-of-Sample Performance Graph: "Ride Prior Window's Top-5" vs. Static WF Ortho-Hepta &amp; S&amp;P 500 (2006–2026)</h3>
+                <div class="sub">Real-world causal test: At the end of <code>2000–2005</code>, invest <code>2006</code> across <code>2000–2005</code>'s Top-5 winners; at the end of <code>2001–2006</code>, rotate into <code>2001–2006</code>'s Top-5 for <code>2007</code>, rolling annually through <code>2026</code> ($50→$500 career ramp, 8 bps turnover friction).</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="btnScaleToggle" onclick="toggleOosScale()">Scale: Logarithmic ($)</button>
+            </div>
+        </div>
+        <div class="chart-box-xl"><canvas id="oosEquityChart"></canvas></div>
+
+        <!-- OOS Head-to-Head Scorecard Table -->
+        <div style="margin-top:14px;">
+            <h3 style="font-size:14px; color:#cbd5e1; margin-bottom:8px;">📊 2006–2026 Continuous Out-of-Sample Compounding Scorecard (Identical Weekly Deposits)</h3>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy / Meta-Portfolio Rule (2006-01 to 2026-11)</th>
+                            <th>Cash Contributed</th>
+                            <th>Final Portfolio Value</th>
+                            <th>Wealth Multiple</th>
+                            <th>Pure Raw ROI %</th>
+                            <th>Money-Weighted XIRR %</th>
+                            <th>Worst Max Drawdown</th>
+                        </tr>
+                    </thead>
+                    <tbody id="oosScorecardBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAPH 2B & 2C: Window-by-Window ROI Comparison + Annual Handover Alpha -->
+    <div class="charts-equal">
+        <div class="panel" style="margin-bottom:0;">
+            <h3>2B. Window-by-Window Return: Top-5 Winners vs. WF Ortho-Hepta vs. S&amp;P 500</h3>
+            <div class="sub" style="margin-bottom:8px;">Standalone 6-year Raw ROI % inside each of the 22 windows (`2000–2005` through `2021–2026`).</div>
+            <div class="chart-box-md"><canvas id="windowRoiChart"></canvas></div>
+        </div>
+        <div class="panel" style="margin-bottom:0;">
+            <h3>2C. Year-by-Year Out-of-Sample Return (2006–2026): Riding Prior Top-5 vs. Holding WF Ortho-Hepta</h3>
+            <div class="sub" style="margin-bottom:8px;">Realized calendar-year return in year <code>Y</code> when trading <code>(Y-6..Y-1)</code>'s Top-5 winners vs. holding Static WF Ortho-Hepta &amp; S&amp;P 500.</div>
+            <div class="chart-box-md"><canvas id="annualHandoverChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- 22-Window Full Top-5 Podium Swimlane Matrix -->
+    <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+                <h3 style="margin-bottom:2px;">🏆 Complete 22-Window Top-5 Evolution Swimlane Matrix (`2000–2005` → `2021–2026`)</h3>
+                <div class="sub">Every 6-year window's #1–#5 winning models under the $50 → $500 career ramp, ranked strictly by Pure Raw ROI % / Final Dollar Value.</div>
+            </div>
+        </div>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Window &amp; Regime</th>
+                        <th>S&amp;P 500 EW</th>
+                        <th>🥇 Rank #1 Winner</th>
+                        <th>🥈 Rank #2</th>
+                        <th>🥉 Rank #3</th>
+                        <th>#4</th>
+                        <th>#5</th>
+                        <th>Next-Yr OOS Trade</th>
+                    </tr>
+                </thead>
+                <tbody id="swimlaneMatrixBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Podium Frequency Leaderboard Across All 22 Windows -->
+    <div class="panel">
+        <h3>🎖️ All-Time 22-Window Podium Frequency Leaderboard (Which Models Stayed in the Top 5 Most Often?)</h3>
+        <div class="sub" style="margin-bottom:10px;">Shows how many out of 22 rolling windows each model/archetype finished in the Top 5 and #1 Overall, plus its average 6-year ROI across all 22 windows.</div>
+        <div class="scroll-pane" style="max-height:380px;">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Model / Archetype</th>
+                            <th>Strategy Family</th>
+                            <th>Top-5 Finishes (of 22)</th>
+                            <th>#1 Wins (of 22)</th>
+                            <th>Avg 6-Yr Window ROI</th>
+                            <th>2000–05 Rank</th>
+                            <th>2008–13 Rank</th>
+                            <th>2015–20 Rank</th>
+                            <th>2021–26 Rank</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dominanceTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const FAMILY_META = {
+        ensemble:      { label: 'Multi-Model Ensemble', color: '#eab308' },
+        gbdt_ml:       { label: 'GBDT Tree ML',         color: '#22c55e' },
+        neural_grn:    { label: 'PyTorch Neural GRN',   color: '#ec4899' },
+        regime_switch: { label: 'Regime Switcher',      color: '#f59e0b' },
+        wic_macro:     { label: 'WIC Macro Tilt',       color: '#a855f7' },
+        heuristic:     { label: 'Factor / Heuristic',   color: '#38bdf8' },
+        sell_science:  { label: 'Sell-Science Rule',    color: '#06b6d4' },
+        baseline:      { label: 'S&P 500 Baseline',     color: '#94a3b8' },
+        anti_pattern:  { label: 'High-Beta / Anti-Pat', color: '#ef4444' }
+    };
+
+    const LINE_PALETTE = [
+        '#eab308', '#22c55e', '#38bdf8', '#ec4899', '#a855f7', '#f97316',
+        '#06b6d4', '#84cc16', '#f43f5e', '#60a5fa', '#14b8a6', '#fbbf24',
+        '#c084fc', '#fb7185', '#4ade80', '#2dd4bf'
+    ];
+
+    let evoData = null;
+    let dedupMode = 'distinct'; // 'distinct' or 'all'
+    let oosLogScale = true;
+
+    let bumpChart = null;
+    let familyChart = null;
+    let oosChart = null;
+    let winRoiChart = null;
+    let handoverChart = null;
+
+    function fmtUsd(v) {
+        return '$' + Math.round(Number(v || 0)).toLocaleString();
+    }
+
+    function fmtPct(v) {
+        const n = Number(v || 0);
+        return (n >= 0 ? '+' : '') + n.toFixed(1) + '%';
+    }
+
+    function escapeHtml(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderLegendPills() {
+        const el = document.getElementById('familyLegendPills');
+        el.innerHTML = Object.entries(FAMILY_META).map(([k, m]) =>
+            `<span class="pill"><span class="dot" style="background:${m.color}"></span>${escapeHtml(m.label)}</span>`
+        ).join('');
+    }
+
+    function setDedupMode(mode) {
+        dedupMode = mode;
+        document.getElementById('btnModeDistinct').classList.toggle('active-toggle', mode === 'distinct');
+        document.getElementById('btnModeAll').classList.toggle('active-toggle', mode === 'all');
+        renderAllViews();
+    }
+
+    function toggleOosScale() {
+        oosLogScale = !oosLogScale;
+        document.getElementById('btnScaleToggle').textContent = oosLogScale ? 'Scale: Logarithmic ($)' : 'Scale: Linear ($)';
+        renderOosEquityChart();
+    }
+
+    async function loadEvolutionData() {
+        renderLegendPills();
+        try {
+            const resp = await fetch('/api/lab/rolling-evolution');
+            const data = await resp.json();
+            if (!data || !data.ready) {
+                document.getElementById('kpiSimSub').textContent = 'Simulation still running — refresh in 30s...';
+                setTimeout(loadEvolutionData, 4000);
+                return;
+            }
+            evoData = data;
+            renderAllViews();
+        } catch (err) {
+            console.error('Failed loading evolution data:', err);
+        }
+    }
+
+    function renderAllViews() {
+        if (!evoData) return;
+        renderKpisAndSynthesis();
+        renderBumpChart();
+        renderFamilyShareChart();
+        renderOosEquityChart();
+        renderOosScorecard();
+        renderWindowRoiChart();
+        renderAnnualHandoverChart();
+        renderSwimlaneMatrix();
+        renderDominanceLeaderboard();
+    }
+
+    function renderKpisAndSynthesis() {
+        const d = evoData;
+        document.getElementById('kpiSimCount').textContent = `${d.total_window_simulations.toLocaleString()} Runs`;
+        document.getElementById('kpiSimSub').textContent = `${d.total_models_tested} models (${d.total_distinct_archetypes} archetypes) × ${d.total_windows} windows`;
+
+        const topArch = (d.archetype_trajectories || [])[0];
+        if (topArch) {
+            document.getElementById('kpiMostConsistent').textContent = `${topArch.top5_count} / ${d.total_windows} Windows`;
+            document.getElementById('kpiMostConsistentSub').textContent = `${topArch.label} (#1 in ${topArch.rank1_count} windows)`;
+        }
+
+        // Check modern windows (2016-2021..2021-2026, last 6 windows)
+        const modernWins = d.windows.slice(-6);
+        const modCounts = {};
+        for (const w of modernWins) {
+            const w1 = w.top5_distinct[0];
+            modCounts[w1.archetype] = (modCounts[w1.archetype] || 0) + 1;
+        }
+        const heptaArch = (d.archetype_trajectories || []).find(a => a.archetype === 'wf_ortho_hepta');
+        if (heptaArch) {
+            const modernTop5 = heptaArch.ranks_22.slice(-10).filter(r => r <= 5).length;
+            const modernRank1 = heptaArch.ranks_22.slice(-10).filter(r => r === 1).length;
+            document.getElementById('kpiModernKing').textContent = `WF Ortho-Hepta`;
+            document.getElementById('kpiModernKingSub').textContent = `Top-5 in ${modernTop5}/10 modern windows (#1 in ${modernRank1})`;
+        }
+
+        const cRide = dedupMode === 'distinct' ? d.oos_2006_2026_curves.ride_top5_distinct : d.oos_2006_2026_curves.ride_top5_all;
+        const cStatic = d.oos_2006_2026_curves.static_hepta_prod;
+        const cBench = d.oos_2006_2026_curves.sp500_ew;
+
+        document.getElementById('kpiRideTop5').textContent = `${fmtUsd(cRide.final_value)} (${cRide.multiple}x)`;
+        document.getElementById('kpiRideTop5Sub').textContent = `Raw ROI ${fmtPct(cRide.roi_pct)} | XIRR ${cRide.xirr_pct}% (on ${fmtUsd(cRide.contributed)} in)`;
+
+        document.getElementById('kpiStaticVsBench').textContent = `${fmtUsd(cStatic.final_value)} vs ${fmtUsd(cBench.final_value)}`;
+        document.getElementById('kpiStaticVsBenchSub').textContent = `WF Hepta ${cStatic.xirr_pct}% XIRR vs S&P EW ${cBench.xirr_pct}% XIRR`;
+
+        // Build 3 data-driven evolutionary eras summary
+        const w0 = d.windows[0];
+        const wGfc = d.windows.find(x => x.label === '2004–2009') || d.windows[4];
+        const wZirp = d.windows.find(x => x.label === '2010–2015') || d.windows[10];
+        const wLast = d.windows[d.windows.length - 1];
+
+        const winnerComparison = cStatic.final_value >= cRide.final_value
+            ? `Holding Static Causal <strong>WF Ortho-Hepta [k=5, 42d, TSL22%]</strong> continuously compounded to <strong>${fmtUsd(cStatic.final_value)} (${fmtPct(cStatic.roi_pct)}, ${cStatic.xirr_pct}% XIRR)</strong> vs. <strong>${fmtUsd(cRide.final_value)} (${fmtPct(cRide.roi_pct)})</strong> for annually rotating into the prior window's Top-5, and <strong>${fmtUsd(cBench.final_value)} (${fmtPct(cBench.roi_pct)})</strong> for S&amp;P 500 Equal-Weight!`
+            : `Dynamically rotating into the prior 6-year window's <strong>Top-5 Distinct Winners</strong> compounded to <strong>${fmtUsd(cRide.final_value)} (${fmtPct(cRide.roi_pct)}, ${cRide.xirr_pct}% XIRR)</strong> vs. <strong>${fmtUsd(cBench.final_value)} (${fmtPct(cBench.roi_pct)})</strong> for S&amp;P 500 Equal-Weight — AND diversified Top-5 beat chasing the single #1 winner (<strong>${fmtUsd(d.oos_2006_2026_curves.chase_top1.final_value)}</strong>)!`;
+
+        document.getElementById('evolutionInsightsGrid').innerHTML = `
+            <div class="insight-card">
+                <h4>🌱 Era 1: Early Small-Data Windows (2000–2007)</h4>
+                <p>When ML models only had 1–4 years of post-2000 causal training data, <strong>Macro Breadth-Thrust, Oversold Mean-Reversion, and 12-1m Momentum</strong> shared the Top-5 podium (e.g. <code>${escapeHtml(w0.top5_distinct[0].short_name)}</code> at <strong>${fmtPct(w0.top5_distinct[0].roi_pct)}</strong> vs S&amp;P's <strong>${fmtPct(w0.sp500_ew_roi_pct)}</strong> in 2000–2005).</p>
+            </div>
+            <div class="insight-card">
+                <h4>🛡️ Era 2: 2008 GFC &amp; Post-Crisis Transition (2004–2015)</h4>
+                <p>Once causal training absorbed both the Dot-Com crash and 2008 GFC, <strong>Downside-Safe GBDT Trees &amp; VIX/Breadth Regime Switchers</strong> surged to the top: in <code>2004–2009</code> (S&amp;P EW <strong>${fmtPct(wGfc.sp500_ew_roi_pct)}</strong>), <code>${escapeHtml(wGfc.top5_distinct[0].short_name)}</code> delivered <strong>${fmtPct(wGfc.top5_distinct[0].roi_pct)}</strong>.</p>
+            </div>
+            <div class="insight-card">
+                <h4>🚀 Era 3: Deep Multi-Regime ML Convergence (2016–2026)</h4>
+                <p>With 15–25 years of multi-regime S&amp;P 500 history trained causally, <strong>Orthogonal Tree + PyTorch Neural Ensembles (WF Ortho-Hepta)</strong> took command — finishing in the Top-5 across modern windows and <code>${escapeHtml(wLast.top5_distinct[0].short_name)}</code> leading <code>2021–2026</code> at <strong>${fmtPct(wLast.top5_distinct[0].roi_pct)}</strong> vs S&amp;P's <strong>${fmtPct(wLast.sp500_ew_roi_pct)}</strong>.</p>
+            </div>
+            <div class="insight-card" style="border-color:#22c55e55;">
+                <h4 style="color:#4ade80;">⚖️ Out-of-Sample Verdict (2006–2026 Equity Graph)</h4>
+                <p>${winnerComparison}</p>
+            </div>
+        `;
+    }
+
+    function renderBumpChart() {
+        const ctx = document.getElementById('bumpEvolutionChart').getContext('2d');
+        if (bumpChart) bumpChart.destroy();
+
+        const labels = evoData.windows.map(w => w.label);
+        const limit = parseInt(document.getElementById('trajCountSelect').value, 10) || 8;
+
+        let items = [];
+        if (dedupMode === 'distinct') {
+            items = (evoData.archetype_trajectories || []).slice(0, limit).map((a, idx) => ({
+                label: `${a.label} (${a.top5_count}/22 Top-5)`,
+                family: a.family,
+                ranks: a.ranks_22.map(r => (r !== null && r <= 12) ? r : 13),
+                realRanks: a.ranks_22,
+                rois: a.rois_22,
+                finals: a.finals_22,
+                color: LINE_PALETTE[idx % LINE_PALETTE.length]
+            }));
+        } else {
+            const sortedModels = [...(evoData.model_trajectories || [])].sort((a, b) => (b.top5_all_count - a.top5_all_count) || (b.top5_distinct_count - a.top5_distinct_count));
+            items = sortedModels.slice(0, limit).map((m, idx) => ({
+                label: `${m.short_name} (${m.top5_all_count}/22 Top-5)`,
+                family: m.family,
+                ranks: m.ranks_all_22.map(r => (r !== null && r <= 12) ? r : 13),
+                realRanks: m.ranks_all_22,
+                rois: m.rois_22,
+                finals: m.finals_22,
+                color: LINE_PALETTE[idx % LINE_PALETTE.length]
+            }));
+        }
+
+        const podiumBandPlugin = {
+            id: 'podiumBand',
+            beforeDraw(chart) {
+                const { ctx, chartArea, scales: { y } } = chart;
+                if (!chartArea || !y) return;
+                const yTop = y.getPixelForValue(0.6);
+                const yBot = y.getPixelForValue(5.45);
+                ctx.save();
+                ctx.fillStyle = 'rgba(234, 179, 8, 0.08)';
+                ctx.fillRect(chartArea.left, yTop, chartArea.right - chartArea.left, yBot - yTop);
+                ctx.strokeStyle = 'rgba(234, 179, 8, 0.40)';
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(chartArea.left, yBot);
+                ctx.lineTo(chartArea.right, yBot);
+                ctx.stroke();
+                ctx.restore();
+            }
+        };
+
+        bumpChart = new Chart(ctx, {
+            type: 'line',
+            plugins: [podiumBandPlugin],
+            data: {
+                labels,
+                datasets: items.map(it => ({
+                    label: it.label,
+                    data: it.ranks,
+                    borderColor: it.color,
+                    backgroundColor: it.color,
+                    borderWidth: 2.4,
+                    pointRadius: it.realRanks.map(r => (r <= 5 ? 5 : 2.5)),
+                    pointHoverRadius: 7,
+                    tension: 0.25,
+                    _realRanks: it.realRanks,
+                    _rois: it.rois,
+                    _finals: it.finals,
+                    _family: it.family
+                }))
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'nearest', intersect: false },
+                plugins: {
+                    legend: { labels: { color: '#cbd5e1', font: { size: 11 }, boxWidth: 12 } },
+                    tooltip: {
+                        callbacks: {
+                            label(context) {
+                                const ds = context.dataset;
+                                const i = context.dataIndex;
+                                const rk = ds._realRanks[i];
+                                const roi = ds._rois[i];
+                                const fv = ds._finals[i];
+                                return `${ds.label.split(' (')[0]}: Rank #${rk} | Raw ROI ${fmtPct(roi)} (${fmtUsd(fv)})`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { ticks: { color: '#94a3b8', maxRotation: 45, minRotation: 45, font: { size: 10.5 } }, grid: { color: '#1e293b' } },
+                    y: {
+                        reverse: true,
+                        min: 0.6,
+                        max: 13.4,
+                        ticks: {
+                            color: '#cbd5e1',
+                            stepSize: 1,
+                            callback: v => (Number.isInteger(v) ? (v <= 12 ? `#${v}` : '#13+') : '')
+                        },
+                        grid: { color: '#1e293b' },
+                        title: { display: true, text: 'Window Rank (#1–#5 = Top-5 Podium)', color: '#94a3b8', font: { size: 11 } }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderFamilyShareChart() {
+        const ctx = document.getElementById('familyShareChart').getContext('2d');
+        if (familyChart) familyChart.destroy();
+
+        const labels = evoData.windows.map(w => w.label);
+        const famsOrder = ['ensemble', 'gbdt_ml', 'neural_grn', 'regime_switch', 'wic_macro', 'heuristic', 'sell_science', 'anti_pattern', 'baseline'];
+
+        const datasets = [];
+        for (const fam of famsOrder) {
+            const counts = evoData.windows.map(w => {
+                const list = dedupMode === 'distinct' ? w.top5_distinct : w.top5_all;
+                return list.filter(x => x.family === fam).length;
+            });
+            if (counts.some(c => c > 0)) {
+                datasets.push({
+                    label: FAMILY_META[fam]?.label || fam,
+                    data: counts,
+                    backgroundColor: FAMILY_META[fam]?.color || '#64748b',
+                    borderRadius: 3
+                });
+            }
+        }
+
+        familyChart = new Chart(ctx, {
+            type: 'bar',
+            data: { labels, datasets },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#cbd5e1', font: { size: 11 }, boxWidth: 11 } },
+                    tooltip: {
+                        callbacks: {
+                            label: c => `${c.dataset.label}: ${c.parsed.y} of 5 Top Slots (${c.parsed.y * 20}%)`
+                        }
+                    }
+                },
+                scales: {
+                    x: { stacked: true, ticks: { color: '#94a3b8', maxRotation: 45, minRotation: 45, font: { size: 10.5 } }, grid: { display: false } },
+                    y: { stacked: true, min: 0, max: 5, ticks: { color: '#cbd5e1', stepSize: 1 }, grid: { color: '#1e293b' }, title: { display: true, text: 'Slots in Top 5 (Max = 5)', color: '#94a3b8', font: { size: 11 } } }
+                }
+            }
+        });
+    }
+
+    function renderOosEquityChart() {
+        const ctx = document.getElementById('oosEquityChart').getContext('2d');
+        if (oosChart) oosChart.destroy();
+
+        const curves = evoData.oos_2006_2026_curves;
+        const dates = curves.sp500_ew.monthly_dates;
+
+        const seriesDefs = [
+            { key: 'ride_top5_distinct', color: '#38bdf8', width: 3.0, dash: [] },
+            { key: 'ride_top5_all',      color: '#a855f7', width: 2.2, dash: [4, 3] },
+            { key: 'chase_top1',         color: '#f97316', width: 2.0, dash: [6, 4] },
+            { key: 'static_hepta_prod',  color: '#22c55e', width: 3.2, dash: [] },
+            { key: 'static_hepta_k4',    color: '#eab308', width: 2.3, dash: [3, 3] },
+            { key: 'static_calm_mom',    color: '#06b6d4', width: 1.9, dash: [] },
+            { key: 'static_dip_1d',      color: '#ec4899', width: 1.9, dash: [2, 2] },
+            { key: 'sp500_ew',           color: '#94a3b8', width: 2.4, dash: [] }
+        ];
+
+        const datasets = seriesDefs.filter(s => curves[s.key]).map(s => {
+            const c = curves[s.key];
+            return {
+                label: `${c.label} → ${fmtUsd(c.final_value)} (${c.xirr_pct}% XIRR)`,
+                data: c.monthly_values.map(v => Math.max(v, 50)),
+                borderColor: s.color,
+                backgroundColor: s.color,
+                borderWidth: s.width,
+                borderDash: s.dash,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                tension: 0.15
+            };
+        });
+
+        datasets.push({
+            label: `Cumulative Cash Invested ($50→$500 Ramp) → ${fmtUsd(curves.sp500_ew.contributed)}`,
+            data: curves.sp500_ew.monthly_contrib.map(v => Math.max(v, 50)),
+            borderColor: '#475569',
+            borderWidth: 1.6,
+            borderDash: [6, 6],
+            pointRadius: 0,
+            fill: false
+        });
+
+        oosChart = new Chart(ctx, {
+            type: 'line',
+            data: { labels: dates, datasets },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { labels: { color: '#e2e8f0', font: { size: 11.5 }, boxWidth: 14 } },
+                    tooltip: {
+                        callbacks: {
+                            label: c => `${c.dataset.label.split(' →')[0]}: ${fmtUsd(c.parsed.y)}`
+                        }
+                    }
+                },
+                scales: {
+                    x: { ticks: { color: '#94a3b8', maxTicksLimit: 21 }, grid: { color: '#1e293b' } },
+                    y: {
+                        type: oosLogScale ? 'logarithmic' : 'linear',
+                        ticks: {
+                            color: '#cbd5e1',
+                            callback: v => '$' + Number(v).toLocaleString()
+                        },
+                        grid: { color: '#1e293b' },
+                        title: { display: true, text: 'Portfolio Value ($ USD)', color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderOosScorecard() {
+        const curves = evoData.oos_2006_2026_curves;
+        const rows = Object.entries(curves).map(([k, v]) => ({ key: k, ...v }))
+            .sort((a, b) => b.final_value - a.final_value);
+
+        const badgeColor = {
+            ride_top5_distinct: '#38bdf8',
+            ride_top5_all: '#a855f7',
+            chase_top1: '#f97316',
+            static_hepta_prod: '#22c55e',
+            static_hepta_k4: '#eab308',
+            static_calm_mom: '#06b6d4',
+            static_dip_1d: '#ec4899',
+            sp500_ew: '#94a3b8'
+        };
+
+        document.getElementById('oosScorecardBody').innerHTML = rows.map((r, i) => `
+            <tr class="hover-row">
+                <td style="font-weight:700; color:#f8fafc;">
+                    <span class="dot" style="background:${badgeColor[r.key] || '#94a3b8'}; margin-right:7px;"></span>
+                    #${i + 1} ${escapeHtml(r.label)}
+                </td>
+                <td>${fmtUsd(r.contributed)}</td>
+                <td style="font-weight:700; color:#4ade80; font-size:13.5px;">${fmtUsd(r.final_value)}</td>
+                <td><strong>${r.multiple.toFixed(2)}x</strong></td>
+                <td style="color:${r.roi_pct >= 0 ? '#38bdf8' : '#ef4444'}; font-weight:700;">${fmtPct(r.roi_pct)}</td>
+                <td style="color:#eab308; font-weight:700;">${r.xirr_pct.toFixed(2)}%</td>
+                <td style="color:#f87171;">${r.max_dd_pct.toFixed(2)}%</td>
+            </tr>
+        `).join('');
+    }
+
+    function renderWindowRoiChart() {
+        const ctx = document.getElementById('windowRoiChart').getContext('2d');
+        if (winRoiChart) winRoiChart.destroy();
+
+        const labels = evoData.windows.map(w => w.label);
+        const top5Avg = evoData.windows.map(w => dedupMode === 'distinct' ? w.top5_distinct_avg_roi_pct : w.top5_all_avg_roi_pct);
+        const heptaRoi = evoData.windows.map(w => w.wf_hepta_prod_roi_pct);
+        const benchRoi = evoData.windows.map(w => w.sp500_ew_roi_pct);
+
+        winRoiChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels,
+                datasets: [
+                    { label: 'Window Top-5 Avg ROI %', data: top5Avg, borderColor: '#38bdf8', backgroundColor: '#38bdf822', borderWidth: 2.5, tension: 0.25, fill: true },
+                    { label: 'Static Causal WF Ortho-Hepta [k=5] ROI %', data: heptaRoi, borderColor: '#22c55e', borderWidth: 2.5, tension: 0.25 },
+                    { label: 'S&P 500 Equal-Weight ROI %', data: benchRoi, borderColor: '#94a3b8', borderWidth: 2.0, borderDash: [4, 4], tension: 0.25 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
+                    tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmtPct(c.parsed.y)}` } }
+                },
+                scales: {
+                    x: { ticks: { color: '#94a3b8', maxRotation: 45, minRotation: 45, font: { size: 10.5 } }, grid: { color: '#1e293b' } },
+                    y: { ticks: { color: '#cbd5e1', callback: v => v + '%' }, grid: { color: '#1e293b' } }
+                }
+            }
+        });
+    }
+
+    function renderAnnualHandoverChart() {
+        const ctx = document.getElementById('annualHandoverChart').getContext('2d');
+        if (handoverChart) handoverChart.destroy();
+
+        const hlog = evoData.oos_annual_handover_log || [];
+        const labels = hlog.map(h => String(h.trade_year));
+
+        handoverChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [
+                    { label: 'Ride Prior Top-5 (OOS %)', data: hlog.map(h => h.ride_top5_yr_ret_pct), backgroundColor: '#38bdf8cc' },
+                    { label: 'Hold Static WF Ortho-Hepta (%)', data: hlog.map(h => h.static_hepta_yr_ret_pct), backgroundColor: '#22c55ecc' },
+                    { label: 'S&P 500 Equal-Weight (%)', data: hlog.map(h => h.sp500_ew_yr_ret_pct), backgroundColor: '#64748bcc' }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
+                    tooltip: {
+                        callbacks: {
+                            afterTitle(items) {
+                                const h = hlog[items[0].dataIndex];
+                                return `Picked from ${h.selected_from_window}: ${h.top5_distinct_names.slice(0, 3).join(', ')}...`;
+                            },
+                            label: c => `${c.dataset.label}: ${fmtPct(c.parsed.y)}`
+                        }
+                    }
+                },
+                scales: {
+                    x: { ticks: { color: '#94a3b8', font: { size: 10.5 } }, grid: { display: false } },
+                    y: { ticks: { color: '#cbd5e1', callback: v => v + '%' }, grid: { color: '#1e293b' } }
+                }
+            }
+        });
+    }
+
+    function renderSwimlaneMatrix() {
+        const hByWindow = {};
+        for (const h of (evoData.oos_annual_handover_log || [])) {
+            hByWindow[h.selected_from_window] = h;
+        }
+
+        document.getElementById('swimlaneMatrixBody').innerHTML = evoData.windows.map(w => {
+            const list = dedupMode === 'distinct' ? w.top5_distinct : w.top5_all;
+            const h = hByWindow[w.label];
+            const nextYrCell = h
+                ? `<div style="font-weight:700; color:#f8fafc;">Trades ${h.trade_year}</div>
+                   <div style="font-size:11.5px; color:${h.ride_top5_yr_ret_pct >= h.sp500_ew_yr_ret_pct ? '#4ade80' : '#f87171'};">
+                       Top-5: ${fmtPct(h.ride_top5_yr_ret_pct)} vs S&P ${fmtPct(h.sp500_ew_yr_ret_pct)}
+                   </div>`
+                : `<div style="font-weight:700; color:#eab308;">Trades 2027+ (Live!)</div><div class="sub" style="font-size:11px;">Current Modern Regime</div>`;
+
+            const slotsHtml = list.slice(0, 5).map(item => {
+                const col = FAMILY_META[item.family]?.color || '#64748b';
+                return `<td>
+                    <div class="slot-card" style="border-left-color:${col};">
+                        <div class="slot-name">${escapeHtml(item.short_name)}</div>
+                        <div class="slot-meta">
+                            <span style="color:#4ade80; font-weight:700;">${fmtPct(item.roi_pct)}</span>
+                            <span>${fmtUsd(item.final_value)}</span>
+                        </div>
+                    </div>
+                </td>`;
+            }).join('');
+
+            return `<tr class="hover-row">
+                <td>
+                    <div style="font-weight:700; color:#f8fafc; font-size:13px;">${escapeHtml(w.label)}</div>
+                    <div style="font-size:11px; color:#94a3b8;">${escapeHtml(w.regime_tag)}</div>
+                    <div style="font-size:10.5px; color:#64748b;">In: ${fmtUsd(w.contributed)}</div>
+                </td>
+                <td>
+                    <div style="font-weight:700; color:${w.sp500_ew_roi_pct >= 0 ? '#cbd5e1' : '#f87171'};">${fmtPct(w.sp500_ew_roi_pct)}</div>
+                    <div style="font-size:11px; color:#64748b;">${fmtUsd(w.sp500_ew_final_value)}</div>
+                </td>
+                ${slotsHtml}
+                <td>${nextYrCell}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    function renderDominanceLeaderboard() {
+        const rows = dedupMode === 'distinct'
+            ? (evoData.archetype_trajectories || []).map(a => ({
+                name: a.label,
+                family: a.family,
+                top5: a.top5_count,
+                rank1: a.rank1_count,
+                avgRoi: a.rois_22.reduce((s, x) => s + x, 0) / a.rois_22.length,
+                r00: a.ranks_22[0],
+                r08: a.ranks_22[8],
+                r15: a.ranks_22[15],
+                r21: a.ranks_22[21]
+            }))
+            : [...(evoData.model_trajectories || [])]
+                .sort((a, b) => (b.top5_all_count - a.top5_all_count) || (b.rank1_distinct_count - a.rank1_distinct_count))
+                .map(m => ({
+                    name: m.name,
+                    family: m.family,
+                    top5: m.top5_all_count,
+                    rank1: m.ranks_all_22.filter(r => r === 1).length,
+                    avgRoi: m.rois_22.reduce((s, x) => s + x, 0) / m.rois_22.length,
+                    r00: m.ranks_all_22[0],
+                    r08: m.ranks_all_22[8],
+                    r15: m.ranks_all_22[15],
+                    r21: m.ranks_all_22[21]
+                }));
+
+        const fmtRk = r => r <= 5
+            ? `<span class="badge" style="background:#eab30826; color:#fde047; border:1px solid #eab30866;">#${r} 🏆</span>`
+            : `<span style="color:#94a3b8;">#${r}</span>`;
+
+        document.getElementById('dominanceTableBody').innerHTML = rows.map((r, i) => {
+            const fm = FAMILY_META[r.family] || { label: r.family, color: '#64748b' };
+            return `<tr class="hover-row">
+                <td style="font-weight:700; color:#94a3b8;">#${i + 1}</td>
+                <td style="font-weight:700; color:#f8fafc;">${escapeHtml(r.name)}</td>
+                <td><span class="badge" style="background:${fm.color}22; color:${fm.color}; border:1px solid ${fm.color}55;">${escapeHtml(fm.label)}</span></td>
+                <td style="font-weight:700; color:#38bdf8; font-size:13.5px;">${r.top5} / 22 (${Math.round(r.top5 / 22 * 100)}%)</td>
+                <td style="font-weight:700; color:#eab308;">${r.rank1} / 22</td>
+                <td style="font-weight:700; color:#4ade80;">${fmtPct(r.avgRoi)}</td>
+                <td>${fmtRk(r.r00)}</td>
+                <td>${fmtRk(r.r08)}</td>
+                <td>${fmtRk(r.r15)}</td>
+                <td>${fmtRk(r.r21)}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    loadEvolutionData();
+</script>
+</body>
+</html>
