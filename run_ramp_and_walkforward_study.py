@@ -686,43 +686,59 @@ def generate_monday_500_plan(u: dict, prod_models: list[object]) -> dict:
 
     order = np.argsort(consensus)[::-1]
     top15 = []
-    for rank_pos, loc_i in enumerate(order[:15], 1):
+    all_ranked = []
+    for rank_pos, loc_i in enumerate(order, 1):
         gi = int(valid[loc_i])
         sym = u["tickers"][gi]
         pr = float(p_now[gi])
-        r1m = float(u["feats"][3, t_last, gi] * 100.0)
-        r6m = float(u["feats"][5, t_last, gi] * 100.0)
-        sh6m = float(u["feats"][12, t_last, gi])
-        d200 = float(u["feats"][10, t_last, gi] * 100.0)
-        top15.append({
+        comp = meta_map.get(sym, {}).get("name", sym)
+        sec = meta_map.get(sym, {}).get("sector", "")
+        sc_val = round(float(consensus[loc_i]), 3)
+        all_ranked.append({
             "rank": rank_pos,
             "ticker": sym,
-            "company": meta_map.get(sym, {}).get("name", sym),
-            "sector": meta_map.get(sym, {}).get("sector", ""),
-            "close_price_2026_11_27": round(pr, 2),
-            "monday_alloc_usd": 100.0 if rank_pos <= 5 else 0.0,
-            "est_fractional_shares": round(100.0 / pr, 4) if rank_pos <= 5 else 0.0,
-            "stop_loss_22pct_price": round(pr * 0.78, 2),
-            "stop_loss_25pct_price": round(pr * 0.75, 2),
-            "consensus_score": round(float(consensus[loc_i]), 3),
-            "tree_mean_z": round(float(np.mean(z_experts[:4, loc_i])), 3),
-            "neural_mean_z": round(float(np.mean(z_experts[4:, loc_i])), 3),
-            "disagreement_std": round(float(std_z[loc_i]), 3),
-            "ret_1m_pct": round(r1m, 1),
-            "ret_6m_pct": round(r6m, 1),
-            "sharpe_6m": round(sh6m, 2),
-            "dist_sma200_pct": round(d200, 1),
-            "zone": "BUY MONDAY ($100)" if rank_pos <= 5 else ("KEEP-CUSHION ZONE (Hold if owned)" if rank_pos <= 11 else "Backup Watchlist"),
+            "company": comp,
+            "sector": sec,
+            "close_price": round(pr, 2),
+            "consensus_score": sc_val,
         })
+        if rank_pos <= 15:
+            r1m = float(u["feats"][3, t_last, gi] * 100.0)
+            r6m = float(u["feats"][5, t_last, gi] * 100.0)
+            sh6m = float(u["feats"][12, t_last, gi])
+            d200 = float(u["feats"][10, t_last, gi] * 100.0)
+            top15.append({
+                "rank": rank_pos,
+                "ticker": sym,
+                "company": comp,
+                "sector": sec,
+                "close_price": round(pr, 2),
+                "close_price_2026_11_27": round(pr, 2),
+                "monday_alloc_usd": 100.0 if rank_pos <= 5 else 0.0,
+                "est_fractional_shares": round(100.0 / pr, 4) if rank_pos <= 5 else 0.0,
+                "stop_loss_22pct_price": round(pr * 0.78, 2),
+                "stop_loss_25pct_price": round(pr * 0.75, 2),
+                "consensus_score": sc_val,
+                "tree_mean_z": round(float(np.mean(z_experts[:4, loc_i])), 3),
+                "neural_mean_z": round(float(np.mean(z_experts[4:, loc_i])), 3),
+                "disagreement_std": round(float(std_z[loc_i]), 3),
+                "ret_1m_pct": round(r1m, 1),
+                "ret_6m_pct": round(r6m, 1),
+                "sharpe_6m": round(sh6m, 2),
+                "dist_sma200_pct": round(d200, 1),
+                "zone": "BUY MONDAY ($100)" if rank_pos <= 5 else ("KEEP-CUSHION ZONE (Hold if owned)" if rank_pos <= 11 else "Backup Watchlist"),
+            })
 
+    next_mon = (pd.Timestamp(last_date_str) + pd.offsets.BDay(1)).strftime("%Y-%m-%d")
     return {
         "as_of_friday_close": last_date_str,
-        "for_monday_session": "2026-11-30",
+        "for_monday_session": next_mon,
         "eligible_sp500_count": nv,
         "vix": round(float(u["vix"][t_last]), 2),
         "breadth_200_pct": round(float(u["breadth_200"][t_last] * 100.0), 1),
         "excluded_pinned_buyouts": meta_info.get("pinned_merger_buyout_suspects", []),
         "top_15_ranked": top15,
+        "all_ranked": all_ranked,
     }
 
 
@@ -902,5 +918,22 @@ def main() -> None:
         )
 
 
+def run_live_plan_only() -> dict:
+    """Fast ~22s live production scorer: trains the 7 orthogonal experts up to T_last - 63d and writes full S&P 500 rankings."""
+    u = load_clean_fresh_universe()
+    t0 = time.time()
+    print(f"Training Production 7-Expert Walk-Forward Ensemble strictly <= {u['dates'][-1].date()} minus 63d embargo...")
+    _, prod_models = _fit_7_experts_at_cutoff(u, str(u["dates"][-1].date()))
+    monday_plan = generate_monday_500_plan(u, prod_models)
+    RESULTS_DIR.mkdir(exist_ok=True)
+    (RESULTS_DIR / "monday_500_live_plan.json").write_text(json.dumps(monday_plan, indent=2), encoding="utf-8")
+    print(f"Saved full {monday_plan['eligible_sp500_count']}-stock live Monday rankings to results/monday_500_live_plan.json in {time.time() - t0:.1f}s!")
+    return monday_plan
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--live-only" in sys.argv:
+        run_live_plan_only()
+    else:
+        main()
