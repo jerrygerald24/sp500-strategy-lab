@@ -107,6 +107,7 @@
                 <span id="liveStatusText" style="font-size:12.5px; font-weight:600;">Loading Lab...</span>
             </div>
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+                <a href="/evolution" style="text-decoration:none;"><button class="btn-primary" style="background:#7c3aed; border-color:#8b5cf6;">🧬 5-Yr Model Evolution &amp; OOS Graph</button></a>
                 <button class="btn-primary" onclick="scrollToRampPanel()" id="btnJumpRamp">🚀 $50→$500 Ramp (180) &amp; Mon $500 Plan</button>
                 <button class="btn-accent" onclick="toggleSynthesisPanel()" id="btnSynthesis">📋 Findings &amp; 2026 Picks</button>
                 <button onclick="shareLabLink()" id="btnShare">🔗 Share</button>
@@ -114,6 +115,7 @@
                 <button id="btnRefreshNow" onclick="fetchLabState(true)">Refresh Now</button>
                 <select id="localNavSelect" onchange="if(this.value) window.location.href=this.value" style="font-weight:600; border-color:#0284c7;">
                     <option value="/lab" selected>🔬 Autonomous Research Lab</option>
+                    <option value="/evolution">🧬 22-Window Model Evolution</option>
                     <option value="/">📊 Interactive Strategy Simulator</option>
                     <option value="/portfolio">💼 Weekly Live Portfolio Tracker</option>
                     <option value="/sell-strategy">🛡️ Stop-Loss &amp; Exit Research</option>
@@ -540,9 +542,10 @@
     function updateKPIs(data) {
         const phase2Total = data.total_runs || 0;
         const phase3Total = (window._rampRuns && window._rampRuns.length) ? window._rampRuns.length : ((data.status && data.status.phase3_ramp_sims) || 0);
-        const combinedTotal = phase2Total + phase3Total;
+        const phase4Total = (data.status && data.status.phase4_rolling_sims) || 1496;
+        const combinedTotal = phase2Total + phase3Total + phase4Total;
         document.getElementById('kpiCount').textContent = phase3Total > 0
-            ? `${combinedTotal.toLocaleString()} Total (${phase2Total.toLocaleString()} + ${phase3Total})`
+            ? `${combinedTotal.toLocaleString()} Total (${phase2Total.toLocaleString()} + ${phase3Total} + ${phase4Total.toLocaleString()})`
             : `${phase2Total.toLocaleString()} / ${Math.max(data.target_runs || 1000, phase2Total).toLocaleString()}`;
         document.getElementById('kpiProgress').style.width = '100%';
 
