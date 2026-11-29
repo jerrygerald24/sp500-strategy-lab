@@ -107,6 +107,7 @@
                 <span id="liveStatusText" style="font-size:12.5px; font-weight:600;">Loading Lab...</span>
             </div>
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+                <a href="/tax" style="text-decoration:none;"><button class="btn-primary" style="background:#059669; border-color:#34d399;">🛡️ Tax-Smart 366d Visual</button></a>
                 <a href="/evolution" style="text-decoration:none;"><button class="btn-primary" style="background:#7c3aed; border-color:#8b5cf6;">🧬 5-Yr Model Evolution &amp; OOS Graph</button></a>
                 <button class="btn-primary" onclick="scrollToRampPanel()" id="btnJumpRamp">🚀 $50→$500 Ramp (180) &amp; Mon $500 Plan</button>
                 <button class="btn-accent" onclick="toggleSynthesisPanel()" id="btnSynthesis">📋 Findings &amp; 2026 Picks</button>
@@ -115,6 +116,7 @@
                 <button id="btnRefreshNow" onclick="fetchLabState(true)">Refresh Now</button>
                 <select id="localNavSelect" onchange="if(this.value) window.location.href=this.value" style="font-weight:600; border-color:#0284c7;">
                     <option value="/lab" selected>🔬 Autonomous Research Lab</option>
+                    <option value="/tax">🛡️ Tax-Smart 366-Day Simulator</option>
                     <option value="/evolution">🧬 22-Window Model Evolution</option>
                     <option value="/">📊 Interactive Strategy Simulator</option>
                     <option value="/portfolio">💼 Weekly Live Portfolio Tracker</option>
@@ -555,7 +557,7 @@
         document.getElementById('liveIndicator').className = running ? 'pulse' : (completed ? 'pulse done' : 'pulse idle');
         document.getElementById('liveStatusText').textContent = running
             ? `LIVE — Wave ${st.current_wave || 1}: Sim #${combinedTotal + 1}`
-            : (completed ? `Completed · ${combinedTotal.toLocaleString()} Clean PIT Sims (Phases 2+3)` : (st.state || 'Standby'));
+            : (completed ? `Completed · ${combinedTotal.toLocaleString()} Clean PIT Sims (Phases 2+3+4)` : (st.state || 'Standby'));
         document.getElementById('kpiRate').textContent = st.rate_per_hour
             ? `${st.current_wave || 89} Waves | ~${st.rate_per_hour} sims/hr | ${st.elapsed_min || 0}m run`
             : (st.message || 'Ready');
@@ -1065,9 +1067,11 @@
             renderRampTable();
             if (allExps.length > 0) {
                 const phase2Total = allExps.length;
-                const combined = phase2Total + window._rampRuns.length;
-                document.getElementById('kpiCount').textContent = `${combined.toLocaleString()} Total (${phase2Total.toLocaleString()} + ${window._rampRuns.length})`;
-                document.getElementById('liveStatusText').textContent = `Completed · ${combined.toLocaleString()} Clean PIT Sims (Phases 2+3)`;
+                const phase3Total = window._rampRuns.length;
+                const phase4Total = 1496;
+                const combined = phase2Total + phase3Total + phase4Total;
+                document.getElementById('kpiCount').textContent = `${combined.toLocaleString()} Total (${phase2Total.toLocaleString()} + ${phase3Total} + ${phase4Total.toLocaleString()})`;
+                document.getElementById('liveStatusText').textContent = `Completed · ${combined.toLocaleString()} Clean PIT Sims (Phases 2+3+4)`;
             }
         } catch (_) {}
     }
