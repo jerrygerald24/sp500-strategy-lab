@@ -1,7 +1,7 @@
 """
-Build and deploy the standalone S&P 500 Autonomous Strategy & ML Lab to the existing
-AWS S3 + CloudFront site (https://d34da6h6uhivj0.cloudfront.net) with ZERO personal
-portfolio / share-purchase data included.
+Build and deploy the standalone S&P 500 Autonomous Strategy & ML Lab (Phases 2, 3 & 4,
+including /lab and /evolution) to the existing AWS S3 + CloudFront site
+(https://d34da6h6uhivj0.cloudfront.net) with ZERO personal portfolio / share-purchase data.
 
 Usage:
   python deploy_aws_lab.py --dry-run   # Build bundle in memory and verify integrity
@@ -41,9 +41,23 @@ def _read_jsonl(path: Path) -> list[dict]:
     return rows
 
 
+def _to_cloud_html(html_path: Path) -> bytes:
+    raw_html = html_path.read_text(encoding="utf-8")
+    cloud_html = raw_html.replace(
+        "<!-- CLOUD_MODE_MARKER -->",
+        "<script>window.CLOUD_STATIC_MODE = true;</script>",
+    )
+    nav_start = cloud_html.find('<select id="localNavSelect"')
+    if nav_start != -1:
+        nav_end = cloud_html.find("</select>", nav_start)
+        if nav_end != -1:
+            cloud_html = cloud_html[:nav_start] + cloud_html[nav_end + len("</select>"):]
+    return cloud_html.encode("utf-8")
+
+
 def build_static_bundle() -> tuple[dict[str, tuple[bytes, str, str]], dict]:
     """
-    Build all static S3 objects in memory.
+    Build all static S3 objects in memory across Phases 2, 3, and 4.
     Returns (objects_map, stats) where objects_map[key] = (body_bytes, content_type, cache_control).
     """
     exp_src = DATA_DIR / "lab_experiments.jsonl"
@@ -119,40 +133,67 @@ def build_static_bundle() -> tuple[dict[str, tuple[bytes, str, str]], dict]:
 
     objects: dict[str, tuple[bytes, str, str]] = {}
 
-    lab_state_bytes = json.dumps(lab_state, separators=(",", ":")).encode("utf-8")
+    # Phase 2 state + 22 detail chunks
+    lab_state_bytes = json.dumps(lab_state, separators=(",", ":"), allow_nan=False).encode("utf-8")
     objects["lab_state.json"] = (lab_state_bytes, "application/json", "public, max-age=300")
 
     for chunk_idx, mapping in sorted(chunks.items()):
-        c_bytes = json.dumps(mapping, separators=(",", ":")).encode("utf-8")
+        c_bytes = json.dumps(mapping, separators=(",", ":"), allow_nan=False).encode("utf-8")
         objects[f"details/chunk_{chunk_idx}.json"] = (c_bytes, "application/json", "public, max-age=3600")
 
+    # 2026 Champion Model Predictions
     pred_src = RESULTS_DIR / "model_predictions_2026.json"
     preds = json.loads(pred_src.read_text(encoding="utf-8")) if pred_src.exists() else {"models": []}
-    pred_bytes = json.dumps(preds, separators=(",", ":")).encode("utf-8")
-    objects["model_predictions_2026.json"] = (pred_bytes, "application/json", "public, max-age=300")
-
-    raw_html = (BASE_DIR / "lab.html").read_text(encoding="utf-8")
-    cloud_html = raw_html.replace(
-        "<!-- CLOUD_MODE_MARKER -->",
-        "<script>window.CLOUD_STATIC_MODE = true;</script>",
+    objects["model_predictions_2026.json"] = (
+        json.dumps(preds, separators=(",", ":"), allow_nan=False).encode("utf-8"),
+        "application/json",
+        "public, max-age=300",
     )
-    nav_start = cloud_html.find('<select id="localNavSelect"')
-    if nav_start != -1:
-        nav_end = cloud_html.find("</select>", nav_start)
-        if nav_end != -1:
-            cloud_html = cloud_html[:nav_start] + cloud_html[nav_end + len("</select>"):]
 
-    html_bytes = cloud_html.encode("utf-8")
-    objects["index.html"] = (html_bytes, "text/html; charset=utf-8", "public, max-age=60")
-    objects["lab"] = (html_bytes, "text/html; charset=utf-8", "public, max-age=60")
-    objects["lab/index.html"] = (html_bytes, "text/html; charset=utf-8", "public, max-age=60")
+    # Phase 3: $50 -> $500 Ramp Study (180 sims) + Algorithmic Monday $500 Ranked Plan (no personal portfolio data)
+    ramp_src = RESULTS_DIR / "ramp_50_to_500_study.json"
+    monday_src = RESULTS_DIR / "monday_500_live_plan.json"
+    ramp_runs = json.loads(ramp_src.read_text(encoding="utf-8")) if ramp_src.exists() else []
+    monday_raw = json.loads(monday_src.read_text(encoding="utf-8")) if monday_src.exists() else {}
+    # Keep top_15_ranked + metadata (omit bulky 492-row all_ranked table not needed by UI)
+    monday_ui = {k: v for k, v in monday_raw.items() if k != "all_ranked"}
+    ramp_payload = {
+        "total_phase3_runs": len(ramp_runs),
+        "runs": ramp_runs,
+        "monday_plan": monday_ui,
+    }
+    objects["ramp_50_to_500_study.json"] = (
+        json.dumps(ramp_payload, separators=(",", ":"), allow_nan=False).encode("utf-8"),
+        "application/json",
+        "public, max-age=300",
+    )
+
+    # Phase 4: 22-Window Rolling Top-5 Evolution & Out-of-Sample Performance (1,496 sims)
+    evo_src = RESULTS_DIR / "rolling_5yr_evolution.json"
+    evo_data = json.loads(evo_src.read_text(encoding="utf-8")) if evo_src.exists() else {}
+    evo_data["ready"] = bool(evo_data)
+    evo_bytes = json.dumps(evo_data, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    objects["rolling_5yr_evolution.json"] = (evo_bytes, "application/json", "public, max-age=300")
+
+    # Cloud HTML pages: / (Lab), /lab (Lab), and /evolution (Rolling 5-Yr Evolution)
+    lab_html_bytes = _to_cloud_html(BASE_DIR / "lab.html")
+    objects["index.html"] = (lab_html_bytes, "text/html; charset=utf-8", "public, max-age=60")
+    objects["lab"] = (lab_html_bytes, "text/html; charset=utf-8", "public, max-age=60")
+    objects["lab/index.html"] = (lab_html_bytes, "text/html; charset=utf-8", "public, max-age=60")
+
+    evo_html_bytes = _to_cloud_html(BASE_DIR / "evolution.html")
+    objects["evolution"] = (evo_html_bytes, "text/html; charset=utf-8", "public, max-age=60")
+    objects["evolution/index.html"] = (evo_html_bytes, "text/html; charset=utf-8", "public, max-age=60")
 
     stats = {
-        "simulations": len(exps),
+        "phase2_sims": len(exps),
+        "phase3_ramp_sims": len(ramp_runs),
+        "phase4_evolution_sims": int(evo_data.get("total_window_simulations", 0)),
         "notebook_entries": len(notes),
         "detail_chunks": len(chunks),
-        "total_objects": len(objects),
+        "total_s3_objects": len(objects),
         "lab_state_kb": round(len(lab_state_bytes) / 1024, 1),
+        "evolution_kb": round(len(evo_bytes) / 1024, 1),
     }
     return objects, stats
 
@@ -172,7 +213,7 @@ def deploy_to_aws(objects: dict[str, tuple[bytes, str, str]]) -> str:
             s3.delete_object(Bucket=BUCKET_NAME, Key=key)
             print(f"[S3] Deleted personal portfolio file: s3://{BUCKET_NAME}/{key}")
 
-    # 2. Upload all static Lab objects
+    # 2. Upload all static Lab & Evolution objects
     for key, (body, content_type, cache_ctrl) in objects.items():
         s3.put_object(
             Bucket=BUCKET_NAME,
@@ -181,7 +222,7 @@ def deploy_to_aws(objects: dict[str, tuple[bytes, str, str]]) -> str:
             ContentType=content_type,
             CacheControl=cache_ctrl,
         )
-    print(f"[S3] Uploaded {len(objects)} static Lab objects to s3://{BUCKET_NAME}/")
+    print(f"[S3] Uploaded {len(objects)} static Lab & Evolution objects to s3://{BUCKET_NAME}/")
 
     # 3. Locate existing CloudFront distribution, enable Compress=True, and invalidate /*
     origin_domain = f"{BUCKET_NAME}.s3.{REGION}.amazonaws.com"
@@ -217,7 +258,7 @@ def deploy_to_aws(objects: dict[str, tuple[bytes, str, str]]) -> str:
         DistributionId=dist_id,
         InvalidationBatch={
             "Paths": {"Quantity": 1, "Items": ["/*"]},
-            "CallerReference": f"lab-deploy-{int(time.time())}",
+            "CallerReference": f"lab-evo-deploy-{int(time.time())}",
         },
     )
     print(f"[CloudFront] Created cache invalidation {inv['Invalidation']['Id']} for /*")
@@ -225,7 +266,7 @@ def deploy_to_aws(objects: dict[str, tuple[bytes, str, str]]) -> str:
 
 
 def verify_bundle(objects: dict[str, tuple[bytes, str, str]]) -> None:
-    """Verify strict JSON compliance and run the cloud HTML JS in Node to confirm all runs render."""
+    """Verify strict JSON compliance and execute BOTH lab.html and evolution.html in Node.js."""
     import re
     import subprocess
 
@@ -236,22 +277,27 @@ def verify_bundle(objects: dict[str, tuple[bytes, str, str]]) -> None:
                 parse_constant=lambda c: (_ for _ in ()).throw(ValueError(f"Invalid JSON token {c} in {key}")),
             )
 
-    html = objects["index.html"][0].decode("utf-8")
-    assert "/portfolio" not in html, "Unexpected /portfolio reference in cloud HTML!"
-    assert "window.CLOUD_STATIC_MODE = true;" in html, "Missing CLOUD_STATIC_MODE flag!"
+    files_js_dict = json.dumps({
+        "/lab_state.json": objects["lab_state.json"][0].decode("utf-8"),
+        "/model_predictions_2026.json": objects["model_predictions_2026.json"][0].decode("utf-8"),
+        "/ramp_50_to_500_study.json": objects["ramp_50_to_500_study.json"][0].decode("utf-8"),
+        "/rolling_5yr_evolution.json": objects["rolling_5yr_evolution.json"][0].decode("utf-8"),
+        "/details/chunk_17.json": objects["details/chunk_17.json"][0].decode("utf-8"),
+    })
 
-    ids = sorted(set(re.findall(r'id="([^"]+)"', html)))
-    scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
-    js_harness = (
-        "const validIds = new Set(" + json.dumps(ids) + ");\n"
-        "const files = {\n"
-        "  '/lab_state.json': " + json.dumps(objects["lab_state.json"][0].decode("utf-8")) + ",\n"
-        "  '/model_predictions_2026.json': " + json.dumps(objects["model_predictions_2026.json"][0].decode("utf-8")) + ",\n"
-        "  '/details/chunk_17.json': " + json.dumps(objects["details/chunk_17.json"][0].decode("utf-8")) + "\n"
-        "};\n"
+    # 1. Verify /lab (index.html)
+    lab_html = objects["index.html"][0].decode("utf-8")
+    assert "/portfolio" not in lab_html, "Unexpected /portfolio reference in lab cloud HTML!"
+    assert "window.CLOUD_STATIC_MODE = true;" in lab_html, "Missing CLOUD_STATIC_MODE in lab!"
+
+    lab_ids = sorted(set(re.findall(r'id="([^"]+)"', lab_html)))
+    lab_scripts = re.findall(r"<script>(.*?)</script>", lab_html, re.S)
+    lab_harness = (
+        "const validIds = new Set(" + json.dumps(lab_ids) + ");\n"
+        "const files = " + files_js_dict + ";\n"
         "const els = {};\n"
         "for (const id of validIds) {\n"
-        "  els[id] = { id, textContent: '', innerHTML: '', value: id==='filterFamily'?'all':(id==='sortMetric'?'filament_score':''), style: {}, className: '', getContext: () => ({}) };\n"
+        "  els[id] = { id, textContent: '', innerHTML: '', value: id==='filterFamily'?'all':(id==='sortMetric'?'filament_score':(id==='rampScheduleFilter'?'ramp_50_500_exp':'')), style: {}, className: '', classList: { toggle: () => {} }, getContext: () => ({}), scrollIntoView: () => {} };\n"
         "}\n"
         "global.window = { location: { hostname: 'd34da6h6uhivj0.cloudfront.net', href: 'https://d34da6h6uhivj0.cloudfront.net/' }, innerWidth: 390 };\n"
         "global.navigator = {};\n"
@@ -261,20 +307,62 @@ def verify_bundle(objects: dict[str, tuple[bytes, str, str]]) -> None:
         "  if (!(url in files)) throw new Error('Missing mock URL: ' + url);\n"
         "  return { ok: true, json: async () => JSON.parse(files[url]) };\n"
         "};\n"
-        + "\n".join(scripts) + "\n"
+        + "\n".join(lab_scripts) + "\n"
         "(async () => {\n"
         "  await new Promise(r => setTimeout(r, 150));\n"
         "  await inspectExperiment(1766);\n"
-        "  console.log(JSON.stringify({ kpiCount: els.kpiCount.textContent, status: els.liveStatusText.textContent, best: els.kpiBestId.textContent, lbCount: els.lbCountLbl.textContent, notes: els.noteCountLbl.textContent, modalOk: els.expModalContent.innerHTML.includes('Simulation #1766') }));\n"
+        "  const modal1766 = els.expModalContent.innerHTML.includes('Plain-English Strategy Decoder');\n"
+        "  inspectRampRun(97);\n"
+        "  const modalRamp97 = els.expModalContent.innerHTML.includes('Phase 3 Run #97');\n"
+        "  console.log(JSON.stringify({ kpiCount: els.kpiCount.textContent, status: els.liveStatusText.textContent, rampShown: els.rampCountLbl.textContent, mondayHasCRL: els.mondayLivePicksBox.innerHTML.includes('CRL'), notes: els.noteCountLbl.textContent, modal1766, modalRamp97 }));\n"
         "})();\n"
     )
-    proc = subprocess.run(["node"], input=js_harness.encode("utf-8"), capture_output=True)
-    if proc.returncode != 0:
-        raise RuntimeError(f"Cloud HTML JS runtime check failed:\n{proc.stderr.decode('utf-8')}")
-    out = json.loads(proc.stdout.decode("utf-8").strip().splitlines()[-1])
-    print(f"[Verify] Simulated browser render OK: {out}")
-    assert not out["kpiCount"].startswith("0 "), f"Expected non-zero runs, got {out['kpiCount']}"
-    assert out["modalOk"], "Modal inspection failed for #1766!"
+    proc_lab = subprocess.run(["node"], input=lab_harness.encode("utf-8"), capture_output=True)
+    if proc_lab.returncode != 0:
+        raise RuntimeError(f"Lab HTML JS runtime check failed:\n{proc_lab.stderr.decode('utf-8')}")
+    out_lab = json.loads(proc_lab.stdout.decode("utf-8").strip().splitlines()[-1])
+    print(f"[Verify /lab] {out_lab}")
+    assert "3,821" in out_lab["kpiCount"], f"Expected 3,821 combined runs, got {out_lab['kpiCount']}"
+    assert out_lab["rampShown"] == "60 of 180", f"Expected 60 of 180 ramp rows, got {out_lab['rampShown']}"
+    assert out_lab["mondayHasCRL"], "Monday $500 plan failed to render #1 CRL!"
+    assert out_lab["modal1766"] and out_lab["modalRamp97"], "Modal decoder verification failed!"
+
+    # 2. Verify /evolution (evolution.html)
+    evo_html = objects["evolution"][0].decode("utf-8")
+    assert "/portfolio" not in evo_html, "Unexpected /portfolio reference in evolution cloud HTML!"
+    assert "window.CLOUD_STATIC_MODE = true;" in evo_html, "Missing CLOUD_STATIC_MODE in evolution!"
+
+    evo_ids = sorted(set(re.findall(r'id="([^"]+)"', evo_html)))
+    evo_scripts = re.findall(r"<script>(.*?)</script>", evo_html, re.S)
+    evo_harness = (
+        "const validIds = new Set(" + json.dumps(evo_ids) + ");\n"
+        "const files = " + files_js_dict + ";\n"
+        "const els = {};\n"
+        "for (const id of validIds) {\n"
+        "  els[id] = { id, textContent: '', innerHTML: '', value: id==='trajCountSelect'?'8':'', style: {}, className: '', classList: { toggle: () => {} }, getContext: () => ({}), scrollIntoView: () => {} };\n"
+        "}\n"
+        "global.window = { location: { hostname: 'd34da6h6uhivj0.cloudfront.net', href: 'https://d34da6h6uhivj0.cloudfront.net/evolution' }, innerWidth: 390 };\n"
+        "global.navigator = {};\n"
+        "global.document = { getElementById: (id) => (id in els ? els[id] : null), addEventListener: () => {} };\n"
+        "global.Chart = function(ctx, cfg) { this.data = cfg.data; this.update = () => {}; this.destroy = () => {}; };\n"
+        "global.fetch = async (url) => {\n"
+        "  if (!(url in files)) throw new Error('Missing mock URL: ' + url);\n"
+        "  return { ok: true, json: async () => JSON.parse(files[url]) };\n"
+        "};\n"
+        + "\n".join(evo_scripts) + "\n"
+        "(async () => {\n"
+        "  await new Promise(r => setTimeout(r, 150));\n"
+        "  console.log(JSON.stringify({ kpiSimCount: els.kpiSimCount.textContent, modernKing: els.kpiModernKing.textContent, rideTop5: els.kpiRideTop5.textContent, swimlaneWindows: (els.swimlaneMatrixBody.innerHTML.match(/<tr/g) || []).length, scorecardRows: (els.oosScorecardBody.innerHTML.match(/<tr/g) || []).length }));\n"
+        "})();\n"
+    )
+    proc_evo = subprocess.run(["node"], input=evo_harness.encode("utf-8"), capture_output=True)
+    if proc_evo.returncode != 0:
+        raise RuntimeError(f"Evolution HTML JS runtime check failed:\n{proc_evo.stderr.decode('utf-8')}")
+    out_evo = json.loads(proc_evo.stdout.decode("utf-8").strip().splitlines()[-1])
+    print(f"[Verify /evolution] {out_evo}")
+    assert out_evo["kpiSimCount"] == "1,496 Runs", f"Expected 1,496 Runs, got {out_evo['kpiSimCount']}"
+    assert out_evo["swimlaneWindows"] == 22, f"Expected 22 swimlane windows, got {out_evo['swimlaneWindows']}"
+    assert out_evo["scorecardRows"] >= 8, f"Expected >=8 OOS scorecard rows, got {out_evo['scorecardRows']}"
 
 
 if __name__ == "__main__":
@@ -284,9 +372,10 @@ if __name__ == "__main__":
 
     objs, stats = build_static_bundle()
     verify_bundle(objs)
-    print(f"[Build] Verified static Lab bundle in memory: {stats}")
+    print(f"[Build] Verified static Lab + Evolution bundle in memory: {stats}")
 
     if not args.dry_run:
         live_url = deploy_to_aws(objs)
-        print(f"[Live] Root URL: {live_url}")
-        print(f"[Live] /lab URL: {live_url}/lab")
+        print(f"[Live] Root URL:      {live_url}")
+        print(f"[Live] /lab URL:      {live_url}/lab")
+        print(f"[Live] /evolution URL:{live_url}/evolution")
