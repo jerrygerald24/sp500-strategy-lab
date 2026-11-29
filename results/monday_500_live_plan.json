@@ -33,6 +33,7 @@
       "ticker": "CRL",
       "company": "Charles River Laboratories",
       "sector": "Health Care",
+      "close_price": 337.39,
       "close_price_2026_11_27": 337.39,
       "monday_alloc_usd": 100.0,
       "est_fractional_shares": 0.2964,
@@ -53,6 +54,7 @@
       "ticker": "MRNA",
       "company": "Moderna",
       "sector": "Health Care",
+      "close_price": 228.64,
       "close_price_2026_11_27": 228.64,
       "monday_alloc_usd": 100.0,
       "est_fractional_shares": 0.4374,
@@ -73,6 +75,7 @@
       "ticker": "BBY",
       "company": "Best Buy",
       "sector": "Consumer Discretionary",
+      "close_price": 104.18,
       "close_price_2026_11_27": 104.18,
       "monday_alloc_usd": 100.0,
       "est_fractional_shares": 0.9599,
@@ -93,6 +96,7 @@
       "ticker": "REGN",
       "company": "Regeneron Pharmaceuticals",
       "sector": "Health Care",
+      "close_price": 992.14,
       "close_price_2026_11_27": 992.14,
       "monday_alloc_usd": 100.0,
       "est_fractional_shares": 0.1008,
@@ -113,6 +117,7 @@
       "ticker": "PANW",
       "company": "Palo Alto Networks",
       "sector": "Information Technology",
+      "close_price": 366.76,
       "close_price_2026_11_27": 366.76,
       "monday_alloc_usd": 100.0,
       "est_fractional_shares": 0.2727,
@@ -133,6 +138,7 @@
       "ticker": "CDW",
       "company": "CDW Corporation",
       "sector": "Information Technology",
+      "close_price": 179.1,
       "close_price_2026_11_27": 179.1,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -153,6 +159,7 @@
       "ticker": "APA",
       "company": "APA Corporation",
       "sector": "Energy",
+      "close_price": 46.1,
       "close_price_2026_11_27": 46.1,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -173,6 +180,7 @@
       "ticker": "CNC",
       "company": "Centene Corporation",
       "sector": "Health Care",
+      "close_price": 65.78,
       "close_price_2026_11_27": 65.78,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -193,6 +201,7 @@
       "ticker": "SWK",
       "company": "Stanley Black & Decker",
       "sector": "Industrials",
+      "close_price": 110.92,
       "close_price_2026_11_27": 110.92,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -213,6 +222,7 @@
       "ticker": "VEEV",
       "company": "Veeva Systems",
       "sector": "Health Care",
+      "close_price": 271.6,
       "close_price_2026_11_27": 271.6,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -233,6 +243,7 @@
       "ticker": "ACN",
       "company": "Accenture",
       "sector": "Information Technology",
+      "close_price": 241.84,
       "close_price_2026_11_27": 241.84,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -253,6 +264,7 @@
       "ticker": "HUM",
       "company": "Humana",
       "sector": "Health Care",
+      "close_price": 405.46,
       "close_price_2026_11_27": 405.46,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -273,6 +285,7 @@
       "ticker": "VLO",
       "company": "Valero Energy",
       "sector": "Energy",
+      "close_price": 329.39,
       "close_price_2026_11_27": 329.39,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -293,6 +306,7 @@
       "ticker": "DLTR",
       "company": "Dollar Tree",
       "sector": "Consumer Staples",
+      "close_price": 148.53,
       "close_price_2026_11_27": 148.53,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -313,6 +327,7 @@
       "ticker": "URI",
       "company": "United Rentals",
       "sector": "Industrials",
+      "close_price": 1042.35,
       "close_price_2026_11_27": 1042.35,
       "monday_alloc_usd": 0.0,
       "est_fractional_shares": 0.0,
@@ -327,6 +342,3944 @@
       "sharpe_6m": 0.43,
       "dist_sma200_pct": 5.2,
       "zone": "Backup Watchlist"
+    }
+  ],
+  "all_ranked": [
+    {
+      "rank": 1,
+      "ticker": "CRL",
+      "company": "Charles River Laboratories",
+      "sector": "Health Care",
+      "close_price": 337.39,
+      "consensus_score": 2.96
+    },
+    {
+      "rank": 2,
+      "ticker": "MRNA",
+      "company": "Moderna",
+      "sector": "Health Care",
+      "close_price": 228.64,
+      "consensus_score": 2.7
+    },
+    {
+      "rank": 3,
+      "ticker": "BBY",
+      "company": "Best Buy",
+      "sector": "Consumer Discretionary",
+      "close_price": 104.18,
+      "consensus_score": 1.492
+    },
+    {
+      "rank": 4,
+      "ticker": "REGN",
+      "company": "Regeneron Pharmaceuticals",
+      "sector": "Health Care",
+      "close_price": 992.14,
+      "consensus_score": 1.132
+    },
+    {
+      "rank": 5,
+      "ticker": "PANW",
+      "company": "Palo Alto Networks",
+      "sector": "Information Technology",
+      "close_price": 366.76,
+      "consensus_score": 1.105
+    },
+    {
+      "rank": 6,
+      "ticker": "CDW",
+      "company": "CDW Corporation",
+      "sector": "Information Technology",
+      "close_price": 179.1,
+      "consensus_score": 0.97
+    },
+    {
+      "rank": 7,
+      "ticker": "APA",
+      "company": "APA Corporation",
+      "sector": "Energy",
+      "close_price": 46.1,
+      "consensus_score": 0.962
+    },
+    {
+      "rank": 8,
+      "ticker": "CNC",
+      "company": "Centene Corporation",
+      "sector": "Health Care",
+      "close_price": 65.78,
+      "consensus_score": 0.954
+    },
+    {
+      "rank": 9,
+      "ticker": "SWK",
+      "company": "Stanley Black & Decker",
+      "sector": "Industrials",
+      "close_price": 110.92,
+      "consensus_score": 0.943
+    },
+    {
+      "rank": 10,
+      "ticker": "VEEV",
+      "company": "Veeva Systems",
+      "sector": "Health Care",
+      "close_price": 271.6,
+      "consensus_score": 0.939
+    },
+    {
+      "rank": 11,
+      "ticker": "ACN",
+      "company": "Accenture",
+      "sector": "Information Technology",
+      "close_price": 241.84,
+      "consensus_score": 0.936
+    },
+    {
+      "rank": 12,
+      "ticker": "HUM",
+      "company": "Humana",
+      "sector": "Health Care",
+      "close_price": 405.46,
+      "consensus_score": 0.902
+    },
+    {
+      "rank": 13,
+      "ticker": "VLO",
+      "company": "Valero Energy",
+      "sector": "Energy",
+      "close_price": 329.39,
+      "consensus_score": 0.898
+    },
+    {
+      "rank": 14,
+      "ticker": "DLTR",
+      "company": "Dollar Tree",
+      "sector": "Consumer Staples",
+      "close_price": 148.53,
+      "consensus_score": 0.852
+    },
+    {
+      "rank": 15,
+      "ticker": "URI",
+      "company": "United Rentals",
+      "sector": "Industrials",
+      "close_price": 1042.35,
+      "consensus_score": 0.823
+    },
+    {
+      "rank": 16,
+      "ticker": "RVTY",
+      "company": "Revvity",
+      "sector": "Health Care",
+      "close_price": 151.27,
+      "consensus_score": 0.815
+    },
+    {
+      "rank": 17,
+      "ticker": "CPAY",
+      "company": "Corpay",
+      "sector": "Financials",
+      "close_price": 458.3,
+      "consensus_score": 0.774
+    },
+    {
+      "rank": 18,
+      "ticker": "CRWD",
+      "company": "CrowdStrike",
+      "sector": "Information Technology",
+      "close_price": 217.2,
+      "consensus_score": 0.771
+    },
+    {
+      "rank": 19,
+      "ticker": "HPE",
+      "company": "Hewlett Packard Enterprise",
+      "sector": "Information Technology",
+      "close_price": 42.76,
+      "consensus_score": 0.76
+    },
+    {
+      "rank": 20,
+      "ticker": "GPN",
+      "company": "Global Payments",
+      "sector": "Financials",
+      "close_price": 97.04,
+      "consensus_score": 0.755
+    },
+    {
+      "rank": 21,
+      "ticker": "BAX",
+      "company": "Baxter International",
+      "sector": "Health Care",
+      "close_price": 26.79,
+      "consensus_score": 0.753
+    },
+    {
+      "rank": 22,
+      "ticker": "RCL",
+      "company": "Royal Caribbean Group",
+      "sector": "Consumer Discretionary",
+      "close_price": 315.35,
+      "consensus_score": 0.743
+    },
+    {
+      "rank": 23,
+      "ticker": "LUV",
+      "company": "Southwest Airlines",
+      "sector": "Industrials",
+      "close_price": 47.21,
+      "consensus_score": 0.736
+    },
+    {
+      "rank": 24,
+      "ticker": "EL",
+      "company": "Est\u00e9e Lauder Companies (The)",
+      "sector": "Consumer Staples",
+      "close_price": 112.02,
+      "consensus_score": 0.732
+    },
+    {
+      "rank": 25,
+      "ticker": "FDS",
+      "company": "FactSet",
+      "sector": "Financials",
+      "close_price": 323.12,
+      "consensus_score": 0.706
+    },
+    {
+      "rank": 26,
+      "ticker": "DG",
+      "company": "Dollar General",
+      "sector": "Consumer Staples",
+      "close_price": 138.84,
+      "consensus_score": 0.698
+    },
+    {
+      "rank": 27,
+      "ticker": "DELL",
+      "company": "Dell Technologies",
+      "sector": "Information Technology",
+      "close_price": 316.96,
+      "consensus_score": 0.655
+    },
+    {
+      "rank": 28,
+      "ticker": "CF",
+      "company": "CF Industries",
+      "sector": "Materials",
+      "close_price": 119.5,
+      "consensus_score": 0.654
+    },
+    {
+      "rank": 29,
+      "ticker": "MAS",
+      "company": "Masco",
+      "sector": "Industrials",
+      "close_price": 87.23,
+      "consensus_score": 0.628
+    },
+    {
+      "rank": 30,
+      "ticker": "PSX",
+      "company": "Phillips 66",
+      "sector": "Energy",
+      "close_price": 242.12,
+      "consensus_score": 0.613
+    },
+    {
+      "rank": 31,
+      "ticker": "GEN",
+      "company": "Gen Digital",
+      "sector": "Information Technology",
+      "close_price": 30.47,
+      "consensus_score": 0.594
+    },
+    {
+      "rank": 32,
+      "ticker": "MPC",
+      "company": "Marathon Petroleum",
+      "sector": "Energy",
+      "close_price": 359.8,
+      "consensus_score": 0.587
+    },
+    {
+      "rank": 33,
+      "ticker": "Q",
+      "company": "Qnity Electronics",
+      "sector": "Information Technology",
+      "close_price": 111.0,
+      "consensus_score": 0.581
+    },
+    {
+      "rank": 34,
+      "ticker": "GEV",
+      "company": "GE Vernova",
+      "sector": "Industrials",
+      "close_price": 735.31,
+      "consensus_score": 0.567
+    },
+    {
+      "rank": 35,
+      "ticker": "SWKS",
+      "company": "Skyworks Solutions",
+      "sector": "Information Technology",
+      "close_price": 86.66,
+      "consensus_score": 0.562
+    },
+    {
+      "rank": 36,
+      "ticker": "PWR",
+      "company": "Quanta Services",
+      "sector": "Industrials",
+      "close_price": 580.6,
+      "consensus_score": 0.555
+    },
+    {
+      "rank": 37,
+      "ticker": "CBOE",
+      "company": "Cboe Global Markets",
+      "sector": "Financials",
+      "close_price": 351.12,
+      "consensus_score": 0.55
+    },
+    {
+      "rank": 38,
+      "ticker": "WSM",
+      "company": "Williams-Sonoma, Inc.",
+      "sector": "Consumer Discretionary",
+      "close_price": 212.86,
+      "consensus_score": 0.546
+    },
+    {
+      "rank": 39,
+      "ticker": "ABNB",
+      "company": "Airbnb",
+      "sector": "Consumer Discretionary",
+      "close_price": 179.16,
+      "consensus_score": 0.536
+    },
+    {
+      "rank": 40,
+      "ticker": "NTAP",
+      "company": "NetApp",
+      "sector": "Information Technology",
+      "close_price": 172.67,
+      "consensus_score": 0.535
+    },
+    {
+      "rank": 41,
+      "ticker": "TGT",
+      "company": "Target Corporation",
+      "sector": "Consumer Staples",
+      "close_price": 171.97,
+      "consensus_score": 0.533
+    },
+    {
+      "rank": 42,
+      "ticker": "DAL",
+      "company": "Delta Air Lines",
+      "sector": "Industrials",
+      "close_price": 84.82,
+      "consensus_score": 0.529
+    },
+    {
+      "rank": 43,
+      "ticker": "LLY",
+      "company": "Lilly (Eli)",
+      "sector": "Health Care",
+      "close_price": 1392.38,
+      "consensus_score": 0.527
+    },
+    {
+      "rank": 44,
+      "ticker": "DVA",
+      "company": "DaVita",
+      "sector": "Health Care",
+      "close_price": 164.49,
+      "consensus_score": 0.515
+    },
+    {
+      "rank": 45,
+      "ticker": "FTNT",
+      "company": "Fortinet",
+      "sector": "Information Technology",
+      "close_price": 139.48,
+      "consensus_score": 0.507
+    },
+    {
+      "rank": 46,
+      "ticker": "WAT",
+      "company": "Waters Corporation",
+      "sector": "Health Care",
+      "close_price": 460.88,
+      "consensus_score": 0.5
+    },
+    {
+      "rank": 47,
+      "ticker": "CCL",
+      "company": "Carnival Corporation",
+      "sector": "Consumer Discretionary",
+      "close_price": 28.15,
+      "consensus_score": 0.499
+    },
+    {
+      "rank": 48,
+      "ticker": "ANET",
+      "company": "Arista Networks",
+      "sector": "Information Technology",
+      "close_price": 174.73,
+      "consensus_score": 0.496
+    },
+    {
+      "rank": 49,
+      "ticker": "AMD",
+      "company": "Advanced Micro Devices",
+      "sector": "Information Technology",
+      "close_price": 424.54,
+      "consensus_score": 0.493
+    },
+    {
+      "rank": 50,
+      "ticker": "HPQ",
+      "company": "HP Inc.",
+      "sector": "Information Technology",
+      "close_price": 32.15,
+      "consensus_score": 0.477
+    },
+    {
+      "rank": 51,
+      "ticker": "ZBH",
+      "company": "Zimmer Biomet",
+      "sector": "Health Care",
+      "close_price": 110.43,
+      "consensus_score": 0.477
+    },
+    {
+      "rank": 52,
+      "ticker": "ROP",
+      "company": "Roper Technologies",
+      "sector": "Information Technology",
+      "close_price": 484.45,
+      "consensus_score": 0.473
+    },
+    {
+      "rank": 53,
+      "ticker": "BIIB",
+      "company": "Biogen",
+      "sector": "Health Care",
+      "close_price": 264.2,
+      "consensus_score": 0.473
+    },
+    {
+      "rank": 54,
+      "ticker": "BDX",
+      "company": "Becton Dickinson",
+      "sector": "Health Care",
+      "close_price": 219.36,
+      "consensus_score": 0.471
+    },
+    {
+      "rank": 55,
+      "ticker": "APH",
+      "company": "Amphenol",
+      "sector": "Information Technology",
+      "close_price": 75.14,
+      "consensus_score": 0.465
+    },
+    {
+      "rank": 56,
+      "ticker": "ON",
+      "company": "ON Semiconductor",
+      "sector": "Information Technology",
+      "close_price": 66.24,
+      "consensus_score": 0.461
+    },
+    {
+      "rank": 57,
+      "ticker": "GRMN",
+      "company": "Garmin",
+      "sector": "Consumer Discretionary",
+      "close_price": 287.46,
+      "consensus_score": 0.456
+    },
+    {
+      "rank": 58,
+      "ticker": "INTC",
+      "company": "Intel",
+      "sector": "Information Technology",
+      "close_price": 57.4,
+      "consensus_score": 0.442
+    },
+    {
+      "rank": 59,
+      "ticker": "NCLH",
+      "company": "Norwegian Cruise Line Holdings",
+      "sector": "Consumer Discretionary",
+      "close_price": 16.97,
+      "consensus_score": 0.436
+    },
+    {
+      "rank": 60,
+      "ticker": "PYPL",
+      "company": "PayPal",
+      "sector": "Financials",
+      "close_price": 59.14,
+      "consensus_score": 0.434
+    },
+    {
+      "rank": 61,
+      "ticker": "ULTA",
+      "company": "Ulta Beauty",
+      "sector": "Consumer Discretionary",
+      "close_price": 642.5,
+      "consensus_score": 0.433
+    },
+    {
+      "rank": 62,
+      "ticker": "KLAC",
+      "company": "KLA Corporation",
+      "sector": "Information Technology",
+      "close_price": 140.86,
+      "consensus_score": 0.431
+    },
+    {
+      "rank": 63,
+      "ticker": "TYL",
+      "company": "Tyler Technologies",
+      "sector": "Information Technology",
+      "close_price": 422.47,
+      "consensus_score": 0.43
+    },
+    {
+      "rank": 64,
+      "ticker": "EXPE",
+      "company": "Expedia Group",
+      "sector": "Consumer Discretionary",
+      "close_price": 246.62,
+      "consensus_score": 0.425
+    },
+    {
+      "rank": 65,
+      "ticker": "MPWR",
+      "company": "Monolithic Power Systems",
+      "sector": "Information Technology",
+      "close_price": 1265.02,
+      "consensus_score": 0.421
+    },
+    {
+      "rank": 66,
+      "ticker": "GLW",
+      "company": "Corning Inc.",
+      "sector": "Information Technology",
+      "close_price": 105.08,
+      "consensus_score": 0.414
+    },
+    {
+      "rank": 67,
+      "ticker": "DXCM",
+      "company": "Dexcom",
+      "sector": "Health Care",
+      "close_price": 85.15,
+      "consensus_score": 0.413
+    },
+    {
+      "rank": 68,
+      "ticker": "MU",
+      "company": "Micron Technology",
+      "sector": "Information Technology",
+      "close_price": 646.95,
+      "consensus_score": 0.412
+    },
+    {
+      "rank": 69,
+      "ticker": "ZBRA",
+      "company": "Zebra Technologies",
+      "sector": "Information Technology",
+      "close_price": 331.5,
+      "consensus_score": 0.404
+    },
+    {
+      "rank": 70,
+      "ticker": "XYZ",
+      "company": "Block, Inc.",
+      "sector": "Financials",
+      "close_price": 77.68,
+      "consensus_score": 0.403
+    },
+    {
+      "rank": 71,
+      "ticker": "A",
+      "company": "Agilent Technologies",
+      "sector": "Health Care",
+      "close_price": 180.05,
+      "consensus_score": 0.401
+    },
+    {
+      "rank": 72,
+      "ticker": "BEN",
+      "company": "Franklin Resources",
+      "sector": "Financials",
+      "close_price": 34.18,
+      "consensus_score": 0.396
+    },
+    {
+      "rank": 73,
+      "ticker": "OMC",
+      "company": "Omnicom Group",
+      "sector": "Communication Services",
+      "close_price": 92.23,
+      "consensus_score": 0.383
+    },
+    {
+      "rank": 74,
+      "ticker": "DVN",
+      "company": "Devon Energy",
+      "sector": "Energy",
+      "close_price": 42.84,
+      "consensus_score": 0.38
+    },
+    {
+      "rank": 75,
+      "ticker": "LYB",
+      "company": "LyondellBasell",
+      "sector": "Materials",
+      "close_price": 57.77,
+      "consensus_score": 0.377
+    },
+    {
+      "rank": 76,
+      "ticker": "RL",
+      "company": "Ralph Lauren Corporation",
+      "sector": "Consumer Discretionary",
+      "close_price": 399.88,
+      "consensus_score": 0.372
+    },
+    {
+      "rank": 77,
+      "ticker": "AMAT",
+      "company": "Applied Materials",
+      "sector": "Information Technology",
+      "close_price": 322.04,
+      "consensus_score": 0.37
+    },
+    {
+      "rank": 78,
+      "ticker": "JCI",
+      "company": "Johnson Controls",
+      "sector": "Industrials",
+      "close_price": 137.16,
+      "consensus_score": 0.365
+    },
+    {
+      "rank": 79,
+      "ticker": "BF-B",
+      "company": "Brown\u2013Forman",
+      "sector": "Consumer Staples",
+      "close_price": 29.28,
+      "consensus_score": 0.351
+    },
+    {
+      "rank": 80,
+      "ticker": "CVNA",
+      "company": "Carvana",
+      "sector": "Consumer Discretionary",
+      "close_price": 70.08,
+      "consensus_score": 0.349
+    },
+    {
+      "rank": 81,
+      "ticker": "TXN",
+      "company": "Texas Instruments",
+      "sector": "Information Technology",
+      "close_price": 281.85,
+      "consensus_score": 0.349
+    },
+    {
+      "rank": 82,
+      "ticker": "WAB",
+      "company": "Wabtec",
+      "sector": "Industrials",
+      "close_price": 296.15,
+      "consensus_score": 0.346
+    },
+    {
+      "rank": 83,
+      "ticker": "DE",
+      "company": "Deere & Company",
+      "sector": "Industrials",
+      "close_price": 654.24,
+      "consensus_score": 0.344
+    },
+    {
+      "rank": 84,
+      "ticker": "TER",
+      "company": "Teradyne",
+      "sector": "Information Technology",
+      "close_price": 222.96,
+      "consensus_score": 0.338
+    },
+    {
+      "rank": 85,
+      "ticker": "WDC",
+      "company": "Western Digital",
+      "sector": "Information Technology",
+      "close_price": 292.11,
+      "consensus_score": 0.333
+    },
+    {
+      "rank": 86,
+      "ticker": "IQV",
+      "company": "IQVIA",
+      "sector": "Health Care",
+      "close_price": 249.39,
+      "consensus_score": 0.333
+    },
+    {
+      "rank": 87,
+      "ticker": "OXY",
+      "company": "Occidental Petroleum",
+      "sector": "Energy",
+      "close_price": 54.17,
+      "consensus_score": 0.331
+    },
+    {
+      "rank": 88,
+      "ticker": "COP",
+      "company": "ConocoPhillips",
+      "sector": "Energy",
+      "close_price": 136.8,
+      "consensus_score": 0.325
+    },
+    {
+      "rank": 89,
+      "ticker": "FFIV",
+      "company": "F5, Inc.",
+      "sector": "Information Technology",
+      "close_price": 322.86,
+      "consensus_score": 0.324
+    },
+    {
+      "rank": 90,
+      "ticker": "EMR",
+      "company": "Emerson Electric",
+      "sector": "Industrials",
+      "close_price": 162.29,
+      "consensus_score": 0.324
+    },
+    {
+      "rank": 91,
+      "ticker": "PHM",
+      "company": "PulteGroup",
+      "sector": "Consumer Discretionary",
+      "close_price": 134.49,
+      "consensus_score": 0.322
+    },
+    {
+      "rank": 92,
+      "ticker": "VTRS",
+      "company": "Viatris",
+      "sector": "Health Care",
+      "close_price": 20.2,
+      "consensus_score": 0.317
+    },
+    {
+      "rank": 93,
+      "ticker": "HAS",
+      "company": "Hasbro",
+      "sector": "Consumer Discretionary",
+      "close_price": 109.09,
+      "consensus_score": 0.316
+    },
+    {
+      "rank": 94,
+      "ticker": "IDXX",
+      "company": "Idexx Laboratories",
+      "sector": "Health Care",
+      "close_price": 719.23,
+      "consensus_score": 0.316
+    },
+    {
+      "rank": 95,
+      "ticker": "DOW",
+      "company": "Dow Inc.",
+      "sector": "Materials",
+      "close_price": 30.2,
+      "consensus_score": 0.309
+    },
+    {
+      "rank": 96,
+      "ticker": "AMGN",
+      "company": "Amgen",
+      "sector": "Health Care",
+      "close_price": 474.08,
+      "consensus_score": 0.301
+    },
+    {
+      "rank": 97,
+      "ticker": "GDDY",
+      "company": "GoDaddy",
+      "sector": "Information Technology",
+      "close_price": 103.07,
+      "consensus_score": 0.3
+    },
+    {
+      "rank": 98,
+      "ticker": "SMCI",
+      "company": "Supermicro",
+      "sector": "Information Technology",
+      "close_price": 23.76,
+      "consensus_score": 0.299
+    },
+    {
+      "rank": 99,
+      "ticker": "GNRC",
+      "company": "Generac",
+      "sector": "Industrials",
+      "close_price": 219.17,
+      "consensus_score": 0.297
+    },
+    {
+      "rank": 100,
+      "ticker": "FERG",
+      "company": "Ferguson Enterprises",
+      "sector": "Industrials",
+      "close_price": 261.91,
+      "consensus_score": 0.291
+    },
+    {
+      "rank": 101,
+      "ticker": "AJG",
+      "company": "Arthur J. Gallagher & Co.",
+      "sector": "Financials",
+      "close_price": 292.5,
+      "consensus_score": 0.288
+    },
+    {
+      "rank": 102,
+      "ticker": "IFF",
+      "company": "International Flavors & Fragrances",
+      "sector": "Materials",
+      "close_price": 85.22,
+      "consensus_score": 0.274
+    },
+    {
+      "rank": 103,
+      "ticker": "MSFT",
+      "company": "Microsoft",
+      "sector": "Information Technology",
+      "close_price": 492.85,
+      "consensus_score": 0.274
+    },
+    {
+      "rank": 104,
+      "ticker": "ERIE",
+      "company": "Erie Indemnity",
+      "sector": "Financials",
+      "close_price": 280.35,
+      "consensus_score": 0.269
+    },
+    {
+      "rank": 105,
+      "ticker": "WST",
+      "company": "West Pharmaceutical Services",
+      "sector": "Health Care",
+      "close_price": 366.17,
+      "consensus_score": 0.266
+    },
+    {
+      "rank": 106,
+      "ticker": "NXPI",
+      "company": "NXP Semiconductors",
+      "sector": "Information Technology",
+      "close_price": 253.19,
+      "consensus_score": 0.255
+    },
+    {
+      "rank": 107,
+      "ticker": "GEHC",
+      "company": "GE HealthCare",
+      "sector": "Health Care",
+      "close_price": 84.62,
+      "consensus_score": 0.252
+    },
+    {
+      "rank": 108,
+      "ticker": "AAPL",
+      "company": "Apple Inc.",
+      "sector": "Information Technology",
+      "close_price": 358.54,
+      "consensus_score": 0.251
+    },
+    {
+      "rank": 109,
+      "ticker": "PLTR",
+      "company": "Palantir Technologies",
+      "sector": "Information Technology",
+      "close_price": 172.17,
+      "consensus_score": 0.25
+    },
+    {
+      "rank": 110,
+      "ticker": "STX",
+      "company": "Seagate Technology",
+      "sector": "Information Technology",
+      "close_price": 509.66,
+      "consensus_score": 0.241
+    },
+    {
+      "rank": 111,
+      "ticker": "J",
+      "company": "Jacobs Solutions",
+      "sector": "Industrials",
+      "close_price": 146.57,
+      "consensus_score": 0.225
+    },
+    {
+      "rank": 112,
+      "ticker": "GM",
+      "company": "General Motors",
+      "sector": "Consumer Discretionary",
+      "close_price": 85.2,
+      "consensus_score": 0.224
+    },
+    {
+      "rank": 113,
+      "ticker": "TRGP",
+      "company": "Targa Resources",
+      "sector": "Energy",
+      "close_price": 280.55,
+      "consensus_score": 0.22
+    },
+    {
+      "rank": 114,
+      "ticker": "MCK",
+      "company": "McKesson",
+      "sector": "Health Care",
+      "close_price": 1075.66,
+      "consensus_score": 0.219
+    },
+    {
+      "rank": 115,
+      "ticker": "ARES",
+      "company": "Ares Management",
+      "sector": "Financials",
+      "close_price": 136.46,
+      "consensus_score": 0.219
+    },
+    {
+      "rank": 116,
+      "ticker": "IVZ",
+      "company": "Invesco",
+      "sector": "Financials",
+      "close_price": 28.99,
+      "consensus_score": 0.217
+    },
+    {
+      "rank": 117,
+      "ticker": "HCA",
+      "company": "HCA Healthcare",
+      "sector": "Health Care",
+      "close_price": 500.97,
+      "consensus_score": 0.217
+    },
+    {
+      "rank": 118,
+      "ticker": "EOG",
+      "company": "EOG Resources",
+      "sector": "Energy",
+      "close_price": 148.7,
+      "consensus_score": 0.216
+    },
+    {
+      "rank": 119,
+      "ticker": "CTSH",
+      "company": "Cognizant",
+      "sector": "Information Technology",
+      "close_price": 63.42,
+      "consensus_score": 0.215
+    },
+    {
+      "rank": 120,
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "sector": "Information Technology",
+      "close_price": 150.49,
+      "consensus_score": 0.209
+    },
+    {
+      "rank": 121,
+      "ticker": "PPG",
+      "company": "PPG Industries",
+      "sector": "Materials",
+      "close_price": 124.88,
+      "consensus_score": 0.208
+    },
+    {
+      "rank": 122,
+      "ticker": "IT",
+      "company": "Gartner",
+      "sector": "Information Technology",
+      "close_price": 186.56,
+      "consensus_score": 0.207
+    },
+    {
+      "rank": 123,
+      "ticker": "STLD",
+      "company": "Steel Dynamics",
+      "sector": "Materials",
+      "close_price": 222.01,
+      "consensus_score": 0.205
+    },
+    {
+      "rank": 124,
+      "ticker": "INCY",
+      "company": "Incyte",
+      "sector": "Health Care",
+      "close_price": 122.63,
+      "consensus_score": 0.204
+    },
+    {
+      "rank": 125,
+      "ticker": "ELV",
+      "company": "Elevance Health",
+      "sector": "Health Care",
+      "close_price": 393.22,
+      "consensus_score": 0.202
+    },
+    {
+      "rank": 126,
+      "ticker": "VRTX",
+      "company": "Vertex Pharmaceuticals",
+      "sector": "Health Care",
+      "close_price": 534.57,
+      "consensus_score": 0.202
+    },
+    {
+      "rank": 127,
+      "ticker": "MTD",
+      "company": "Mettler Toledo",
+      "sector": "Health Care",
+      "close_price": 1680.49,
+      "consensus_score": 0.192
+    },
+    {
+      "rank": 128,
+      "ticker": "VRT",
+      "company": "Vertiv",
+      "sector": "Industrials",
+      "close_price": 178.71,
+      "consensus_score": 0.191
+    },
+    {
+      "rank": 129,
+      "ticker": "VRSK",
+      "company": "Verisk Analytics",
+      "sector": "Industrials",
+      "close_price": 203.76,
+      "consensus_score": 0.188
+    },
+    {
+      "rank": 130,
+      "ticker": "DHI",
+      "company": "D. R. Horton",
+      "sector": "Consumer Discretionary",
+      "close_price": 156.8,
+      "consensus_score": 0.186
+    },
+    {
+      "rank": 131,
+      "ticker": "WDAY",
+      "company": "Workday, Inc.",
+      "sector": "Information Technology",
+      "close_price": 181.93,
+      "consensus_score": 0.178
+    },
+    {
+      "rank": 132,
+      "ticker": "DDOG",
+      "company": "Datadog",
+      "sector": "Information Technology",
+      "close_price": 165.75,
+      "consensus_score": 0.173
+    },
+    {
+      "rank": 133,
+      "ticker": "DD",
+      "company": "DuPont",
+      "sector": "Industrials",
+      "close_price": 157.28,
+      "consensus_score": 0.173
+    },
+    {
+      "rank": 134,
+      "ticker": "MRK",
+      "company": "Merck & Co.",
+      "sector": "Health Care",
+      "close_price": 141.32,
+      "consensus_score": 0.171
+    },
+    {
+      "rank": 135,
+      "ticker": "EXPD",
+      "company": "Expeditors International",
+      "sector": "Industrials",
+      "close_price": 199.46,
+      "consensus_score": 0.165
+    },
+    {
+      "rank": 136,
+      "ticker": "SLB",
+      "company": "Schlumberger",
+      "sector": "Energy",
+      "close_price": 49.62,
+      "consensus_score": 0.164
+    },
+    {
+      "rank": 137,
+      "ticker": "KEYS",
+      "company": "Keysight Technologies",
+      "sector": "Information Technology",
+      "close_price": 278.74,
+      "consensus_score": 0.163
+    },
+    {
+      "rank": 138,
+      "ticker": "DRI",
+      "company": "Darden Restaurants",
+      "sector": "Consumer Discretionary",
+      "close_price": 243.26,
+      "consensus_score": 0.155
+    },
+    {
+      "rank": 139,
+      "ticker": "NUE",
+      "company": "Nucor",
+      "sector": "Materials",
+      "close_price": 256.75,
+      "consensus_score": 0.144
+    },
+    {
+      "rank": 140,
+      "ticker": "ALLE",
+      "company": "Allegion",
+      "sector": "Industrials",
+      "close_price": 191.77,
+      "consensus_score": 0.144
+    },
+    {
+      "rank": 141,
+      "ticker": "EBAY",
+      "company": "eBay Inc.",
+      "sector": "Consumer Discretionary",
+      "close_price": 113.33,
+      "consensus_score": 0.141
+    },
+    {
+      "rank": 142,
+      "ticker": "NDSN",
+      "company": "Nordson Corporation",
+      "sector": "Industrials",
+      "close_price": 324.17,
+      "consensus_score": 0.138
+    },
+    {
+      "rank": 143,
+      "ticker": "BLK",
+      "company": "BlackRock",
+      "sector": "Financials",
+      "close_price": 1166.96,
+      "consensus_score": 0.131
+    },
+    {
+      "rank": 144,
+      "ticker": "FCX",
+      "company": "Freeport-McMoRan",
+      "sector": "Materials",
+      "close_price": 50.77,
+      "consensus_score": 0.127
+    },
+    {
+      "rank": 145,
+      "ticker": "FANG",
+      "company": "Diamondback Energy",
+      "sector": "Energy",
+      "close_price": 182.26,
+      "consensus_score": 0.126
+    },
+    {
+      "rank": 146,
+      "ticker": "AMCR",
+      "company": "Amcor",
+      "sector": "Materials",
+      "close_price": 45.56,
+      "consensus_score": 0.106
+    },
+    {
+      "rank": 147,
+      "ticker": "SJM",
+      "company": "J.M. Smucker Company (The)",
+      "sector": "Consumer Staples",
+      "close_price": 126.86,
+      "consensus_score": 0.105
+    },
+    {
+      "rank": 148,
+      "ticker": "TMO",
+      "company": "Thermo Fisher Scientific",
+      "sector": "Health Care",
+      "close_price": 683.04,
+      "consensus_score": 0.103
+    },
+    {
+      "rank": 149,
+      "ticker": "LMT",
+      "company": "Lockheed Martin",
+      "sector": "Industrials",
+      "close_price": 605.88,
+      "consensus_score": 0.1
+    },
+    {
+      "rank": 150,
+      "ticker": "BRO",
+      "company": "Brown & Brown",
+      "sector": "Financials",
+      "close_price": 78.38,
+      "consensus_score": 0.097
+    },
+    {
+      "rank": 151,
+      "ticker": "BALL",
+      "company": "Ball Corporation",
+      "sector": "Materials",
+      "close_price": 67.05,
+      "consensus_score": 0.094
+    },
+    {
+      "rank": 152,
+      "ticker": "CSCO",
+      "company": "Cisco",
+      "sector": "Information Technology",
+      "close_price": 97.04,
+      "consensus_score": 0.089
+    },
+    {
+      "rank": 153,
+      "ticker": "ADP",
+      "company": "Automatic Data Processing",
+      "sector": "Industrials",
+      "close_price": 319.43,
+      "consensus_score": 0.087
+    },
+    {
+      "rank": 154,
+      "ticker": "CMG",
+      "company": "Chipotle Mexican Grill",
+      "sector": "Consumer Discretionary",
+      "close_price": 37.32,
+      "consensus_score": 0.085
+    },
+    {
+      "rank": 155,
+      "ticker": "LYV",
+      "company": "Live Nation Entertainment",
+      "sector": "Communication Services",
+      "close_price": 182.39,
+      "consensus_score": 0.083
+    },
+    {
+      "rank": 156,
+      "ticker": "KDP",
+      "company": "Keurig Dr Pepper",
+      "sector": "Consumer Staples",
+      "close_price": 35.45,
+      "consensus_score": 0.073
+    },
+    {
+      "rank": 157,
+      "ticker": "ETN",
+      "company": "Eaton Corporation",
+      "sector": "Industrials",
+      "close_price": 325.92,
+      "consensus_score": 0.07
+    },
+    {
+      "rank": 158,
+      "ticker": "LRCX",
+      "company": "Lam Research",
+      "sector": "Information Technology",
+      "close_price": 192.69,
+      "consensus_score": 0.068
+    },
+    {
+      "rank": 159,
+      "ticker": "SBUX",
+      "company": "Starbucks",
+      "sector": "Consumer Discretionary",
+      "close_price": 108.8,
+      "consensus_score": 0.066
+    },
+    {
+      "rank": 160,
+      "ticker": "DASH",
+      "company": "DoorDash",
+      "sector": "Consumer Discretionary",
+      "close_price": 167.9,
+      "consensus_score": 0.061
+    },
+    {
+      "rank": 161,
+      "ticker": "WTW",
+      "company": "Willis Towers Watson",
+      "sector": "Financials",
+      "close_price": 359.85,
+      "consensus_score": 0.061
+    },
+    {
+      "rank": 162,
+      "ticker": "IRM",
+      "company": "Iron Mountain",
+      "sector": "Real Estate",
+      "close_price": 104.36,
+      "consensus_score": 0.057
+    },
+    {
+      "rank": 163,
+      "ticker": "UAL",
+      "company": "United Airlines Holdings",
+      "sector": "Industrials",
+      "close_price": 108.09,
+      "consensus_score": 0.051
+    },
+    {
+      "rank": 164,
+      "ticker": "PKG",
+      "company": "Packaging Corporation of America",
+      "sector": "Materials",
+      "close_price": 251.23,
+      "consensus_score": 0.05
+    },
+    {
+      "rank": 165,
+      "ticker": "VRSN",
+      "company": "Verisign",
+      "sector": "Information Technology",
+      "close_price": 320.2,
+      "consensus_score": 0.047
+    },
+    {
+      "rank": 166,
+      "ticker": "IR",
+      "company": "Ingersoll Rand",
+      "sector": "Industrials",
+      "close_price": 85.11,
+      "consensus_score": 0.042
+    },
+    {
+      "rank": 167,
+      "ticker": "NDAQ",
+      "company": "Nasdaq, Inc.",
+      "sector": "Financials",
+      "close_price": 109.14,
+      "consensus_score": 0.038
+    },
+    {
+      "rank": 168,
+      "ticker": "FOX",
+      "company": "Fox Corporation (Class B)",
+      "sector": "Communication Services",
+      "close_price": 58.87,
+      "consensus_score": 0.036
+    },
+    {
+      "rank": 169,
+      "ticker": "GILD",
+      "company": "Gilead Sciences",
+      "sector": "Health Care",
+      "close_price": 177.0,
+      "consensus_score": 0.028
+    },
+    {
+      "rank": 170,
+      "ticker": "SNPS",
+      "company": "Synopsys",
+      "sector": "Information Technology",
+      "close_price": 420.07,
+      "consensus_score": 0.028
+    },
+    {
+      "rank": 171,
+      "ticker": "MET",
+      "company": "MetLife",
+      "sector": "Financials",
+      "close_price": 101.07,
+      "consensus_score": 0.027
+    },
+    {
+      "rank": 172,
+      "ticker": "EME",
+      "company": "Emcor",
+      "sector": "Industrials",
+      "close_price": 634.97,
+      "consensus_score": 0.026
+    },
+    {
+      "rank": 173,
+      "ticker": "JKHY",
+      "company": "Jack Henry & Associates",
+      "sector": "Financials",
+      "close_price": 182.04,
+      "consensus_score": 0.026
+    },
+    {
+      "rank": 174,
+      "ticker": "MSI",
+      "company": "Motorola Solutions",
+      "sector": "Information Technology",
+      "close_price": 544.83,
+      "consensus_score": 0.011
+    },
+    {
+      "rank": 175,
+      "ticker": "NEM",
+      "company": "Newmont",
+      "sector": "Materials",
+      "close_price": 106.87,
+      "consensus_score": 0.009
+    },
+    {
+      "rank": 176,
+      "ticker": "MCHP",
+      "company": "Microchip Technology",
+      "sector": "Information Technology",
+      "close_price": 60.37,
+      "consensus_score": 0.007
+    },
+    {
+      "rank": 177,
+      "ticker": "CRM",
+      "company": "Salesforce",
+      "sector": "Information Technology",
+      "close_price": 198.21,
+      "consensus_score": 0.004
+    },
+    {
+      "rank": 178,
+      "ticker": "UNH",
+      "company": "UnitedHealth Group",
+      "sector": "Health Care",
+      "close_price": 351.41,
+      "consensus_score": 0.004
+    },
+    {
+      "rank": 179,
+      "ticker": "MAR",
+      "company": "Marriott International",
+      "sector": "Consumer Discretionary",
+      "close_price": 421.01,
+      "consensus_score": -0.003
+    },
+    {
+      "rank": 180,
+      "ticker": "CLX",
+      "company": "Clorox",
+      "sector": "Consumer Staples",
+      "close_price": 111.26,
+      "consensus_score": -0.004
+    },
+    {
+      "rank": 181,
+      "ticker": "ADSK",
+      "company": "Autodesk",
+      "sector": "Information Technology",
+      "close_price": 251.88,
+      "consensus_score": -0.006
+    },
+    {
+      "rank": 182,
+      "ticker": "CDNS",
+      "company": "Cadence Design Systems",
+      "sector": "Information Technology",
+      "close_price": 303.91,
+      "consensus_score": -0.006
+    },
+    {
+      "rank": 183,
+      "ticker": "MO",
+      "company": "Altria",
+      "sector": "Consumer Staples",
+      "close_price": 76.89,
+      "consensus_score": -0.011
+    },
+    {
+      "rank": 184,
+      "ticker": "SHW",
+      "company": "Sherwin-Williams",
+      "sector": "Materials",
+      "close_price": 363.24,
+      "consensus_score": -0.013
+    },
+    {
+      "rank": 185,
+      "ticker": "FOXA",
+      "company": "Fox Corporation (Class A)",
+      "sector": "Communication Services",
+      "close_price": 65.62,
+      "consensus_score": -0.015
+    },
+    {
+      "rank": 186,
+      "ticker": "ABBV",
+      "company": "AbbVie",
+      "sector": "Health Care",
+      "close_price": 291.88,
+      "consensus_score": -0.015
+    },
+    {
+      "rank": 187,
+      "ticker": "HSIC",
+      "company": "Henry Schein",
+      "sector": "Health Care",
+      "close_price": 89.25,
+      "consensus_score": -0.016
+    },
+    {
+      "rank": 188,
+      "ticker": "EFX",
+      "company": "Equifax",
+      "sector": "Industrials",
+      "close_price": 185.45,
+      "consensus_score": -0.017
+    },
+    {
+      "rank": 189,
+      "ticker": "ADI",
+      "company": "Analog Devices",
+      "sector": "Information Technology",
+      "close_price": 346.0,
+      "consensus_score": -0.019
+    },
+    {
+      "rank": 190,
+      "ticker": "COR",
+      "company": "Cencora",
+      "sector": "Health Care",
+      "close_price": 354.34,
+      "consensus_score": -0.022
+    },
+    {
+      "rank": 191,
+      "ticker": "CAH",
+      "company": "Cardinal Health",
+      "sector": "Health Care",
+      "close_price": 282.86,
+      "consensus_score": -0.024
+    },
+    {
+      "rank": 192,
+      "ticker": "XOM",
+      "company": "ExxonMobil",
+      "sector": "Energy",
+      "close_price": 160.18,
+      "consensus_score": -0.026
+    },
+    {
+      "rank": 193,
+      "ticker": "TEL",
+      "company": "TE Connectivity",
+      "sector": "Information Technology",
+      "close_price": 217.82,
+      "consensus_score": -0.033
+    },
+    {
+      "rank": 194,
+      "ticker": "SOLV",
+      "company": "Solventum",
+      "sector": "Health Care",
+      "close_price": 87.3,
+      "consensus_score": -0.038
+    },
+    {
+      "rank": 195,
+      "ticker": "MMM",
+      "company": "3M",
+      "sector": "Industrials",
+      "close_price": 191.23,
+      "consensus_score": -0.05
+    },
+    {
+      "rank": 196,
+      "ticker": "GWW",
+      "company": "W. W. Grainger",
+      "sector": "Industrials",
+      "close_price": 1431.87,
+      "consensus_score": -0.052
+    },
+    {
+      "rank": 197,
+      "ticker": "DHR",
+      "company": "Danaher Corporation",
+      "sector": "Health Care",
+      "close_price": 228.89,
+      "consensus_score": -0.057
+    },
+    {
+      "rank": 198,
+      "ticker": "GPC",
+      "company": "Genuine Parts Company",
+      "sector": "Consumer Discretionary",
+      "close_price": 124.0,
+      "consensus_score": -0.057
+    },
+    {
+      "rank": 199,
+      "ticker": "MRSH",
+      "company": "Marsh McLennan",
+      "sector": "Financials",
+      "close_price": 218.04,
+      "consensus_score": -0.063
+    },
+    {
+      "rank": 200,
+      "ticker": "META",
+      "company": "Meta Platforms",
+      "sector": "Communication Services",
+      "close_price": 628.96,
+      "consensus_score": -0.066
+    },
+    {
+      "rank": 201,
+      "ticker": "PM",
+      "company": "Philip Morris International",
+      "sector": "Consumer Staples",
+      "close_price": 187.8,
+      "consensus_score": -0.071
+    },
+    {
+      "rank": 202,
+      "ticker": "ALL",
+      "company": "Allstate",
+      "sector": "Financials",
+      "close_price": 272.51,
+      "consensus_score": -0.075
+    },
+    {
+      "rank": 203,
+      "ticker": "KHC",
+      "company": "Kraft Heinz",
+      "sector": "Consumer Staples",
+      "close_price": 26.49,
+      "consensus_score": -0.079
+    },
+    {
+      "rank": 204,
+      "ticker": "SPGI",
+      "company": "S&P Global",
+      "sector": "Financials",
+      "close_price": 461.24,
+      "consensus_score": -0.082
+    },
+    {
+      "rank": 205,
+      "ticker": "CVX",
+      "company": "Chevron Corporation",
+      "sector": "Energy",
+      "close_price": 212.45,
+      "consensus_score": -0.082
+    },
+    {
+      "rank": 206,
+      "ticker": "COHR",
+      "company": "Coherent Corp.",
+      "sector": "Information Technology",
+      "close_price": 223.79,
+      "consensus_score": -0.088
+    },
+    {
+      "rank": 207,
+      "ticker": "FISV",
+      "company": "Fiserv",
+      "sector": "Financials",
+      "close_price": 61.49,
+      "consensus_score": -0.088
+    },
+    {
+      "rank": 208,
+      "ticker": "PGR",
+      "company": "Progressive Corporation",
+      "sector": "Financials",
+      "close_price": 239.14,
+      "consensus_score": -0.091
+    },
+    {
+      "rank": 209,
+      "ticker": "HST",
+      "company": "Host Hotels & Resorts",
+      "sector": "Real Estate",
+      "close_price": 25.07,
+      "consensus_score": -0.092
+    },
+    {
+      "rank": 210,
+      "ticker": "UPS",
+      "company": "United Parcel Service",
+      "sector": "Industrials",
+      "close_price": 112.63,
+      "consensus_score": -0.093
+    },
+    {
+      "rank": 211,
+      "ticker": "UHS",
+      "company": "Universal Health Services",
+      "sector": "Health Care",
+      "close_price": 192.96,
+      "consensus_score": -0.096
+    },
+    {
+      "rank": 212,
+      "ticker": "BMY",
+      "company": "Bristol Myers Squibb",
+      "sector": "Health Care",
+      "close_price": 61.12,
+      "consensus_score": -0.1
+    },
+    {
+      "rank": 213,
+      "ticker": "CSX",
+      "company": "CSX Corporation",
+      "sector": "Industrials",
+      "close_price": 51.38,
+      "consensus_score": -0.101
+    },
+    {
+      "rank": 214,
+      "ticker": "LH",
+      "company": "Labcorp",
+      "sector": "Health Care",
+      "close_price": 370.42,
+      "consensus_score": -0.103
+    },
+    {
+      "rank": 215,
+      "ticker": "CASY",
+      "company": "Casey's",
+      "sector": "Consumer Staples",
+      "close_price": 715.02,
+      "consensus_score": -0.11
+    },
+    {
+      "rank": 216,
+      "ticker": "FTV",
+      "company": "Fortive",
+      "sector": "Industrials",
+      "close_price": 66.03,
+      "consensus_score": -0.111
+    },
+    {
+      "rank": 217,
+      "ticker": "JNJ",
+      "company": "Johnson & Johnson",
+      "sector": "Health Care",
+      "close_price": 275.51,
+      "consensus_score": -0.112
+    },
+    {
+      "rank": 218,
+      "ticker": "CSGP",
+      "company": "CoStar Group",
+      "sector": "Real Estate",
+      "close_price": 34.92,
+      "consensus_score": -0.113
+    },
+    {
+      "rank": 219,
+      "ticker": "NOW",
+      "company": "ServiceNow",
+      "sector": "Information Technology",
+      "close_price": 92.8,
+      "consensus_score": -0.116
+    },
+    {
+      "rank": 220,
+      "ticker": "IEX",
+      "company": "IDEX Corporation",
+      "sector": "Industrials",
+      "close_price": 227.42,
+      "consensus_score": -0.117
+    },
+    {
+      "rank": 221,
+      "ticker": "DGX",
+      "company": "Quest Diagnostics",
+      "sector": "Health Care",
+      "close_price": 263.29,
+      "consensus_score": -0.119
+    },
+    {
+      "rank": 222,
+      "ticker": "TRV",
+      "company": "Travelers Companies (The)",
+      "sector": "Financials",
+      "close_price": 407.29,
+      "consensus_score": -0.12
+    },
+    {
+      "rank": 223,
+      "ticker": "DIS",
+      "company": "Walt Disney Company (The)",
+      "sector": "Communication Services",
+      "close_price": 127.24,
+      "consensus_score": -0.131
+    },
+    {
+      "rank": 224,
+      "ticker": "NWSA",
+      "company": "News Corp (Class A)",
+      "sector": "Communication Services",
+      "close_price": 26.3,
+      "consensus_score": -0.131
+    },
+    {
+      "rank": 225,
+      "ticker": "APD",
+      "company": "Air Products",
+      "sector": "Materials",
+      "close_price": 319.09,
+      "consensus_score": -0.132
+    },
+    {
+      "rank": 226,
+      "ticker": "ALGN",
+      "company": "Align Technology",
+      "sector": "Health Care",
+      "close_price": 165.97,
+      "consensus_score": -0.139
+    },
+    {
+      "rank": 227,
+      "ticker": "STT",
+      "company": "State Street Corporation",
+      "sector": "Financials",
+      "close_price": 164.69,
+      "consensus_score": -0.14
+    },
+    {
+      "rank": 228,
+      "ticker": "UNP",
+      "company": "Union Pacific Corporation",
+      "sector": "Industrials",
+      "close_price": 297.89,
+      "consensus_score": -0.141
+    },
+    {
+      "rank": 229,
+      "ticker": "GE",
+      "company": "GE Aerospace",
+      "sector": "Industrials",
+      "close_price": 323.94,
+      "consensus_score": -0.142
+    },
+    {
+      "rank": 230,
+      "ticker": "ECHO",
+      "company": "EchoStar",
+      "sector": "Communication Services",
+      "close_price": 88.77,
+      "consensus_score": -0.143
+    },
+    {
+      "rank": 231,
+      "ticker": "RMD",
+      "company": "ResMed",
+      "sector": "Health Care",
+      "close_price": 242.92,
+      "consensus_score": -0.152
+    },
+    {
+      "rank": 232,
+      "ticker": "CCI",
+      "company": "Crown Castle",
+      "sector": "Real Estate",
+      "close_price": 84.2,
+      "consensus_score": -0.157
+    },
+    {
+      "rank": 233,
+      "ticker": "MSCI",
+      "company": "MSCI",
+      "sector": "Financials",
+      "close_price": 637.41,
+      "consensus_score": -0.16
+    },
+    {
+      "rank": 234,
+      "ticker": "FAST",
+      "company": "Fastenal",
+      "sector": "Industrials",
+      "close_price": 53.41,
+      "consensus_score": -0.161
+    },
+    {
+      "rank": 235,
+      "ticker": "SW",
+      "company": "Smurfit Westrock",
+      "sector": "Materials",
+      "close_price": 43.59,
+      "consensus_score": -0.162
+    },
+    {
+      "rank": 236,
+      "ticker": "HII",
+      "company": "Huntington Ingalls Industries",
+      "sector": "Industrials",
+      "close_price": 304.48,
+      "consensus_score": -0.163
+    },
+    {
+      "rank": 237,
+      "ticker": "FIX",
+      "company": "Comfort Systems USA",
+      "sector": "Industrials",
+      "close_price": 1128.64,
+      "consensus_score": -0.163
+    },
+    {
+      "rank": 238,
+      "ticker": "FDXF",
+      "company": "FedEx Freight",
+      "sector": "Industrials",
+      "close_price": 121.07,
+      "consensus_score": -0.164
+    },
+    {
+      "rank": 239,
+      "ticker": "KMB",
+      "company": "Kimberly-Clark",
+      "sector": "Consumer Staples",
+      "close_price": 109.11,
+      "consensus_score": -0.164
+    },
+    {
+      "rank": 240,
+      "ticker": "LITE",
+      "company": "Lumentum",
+      "sector": "Information Technology",
+      "close_price": 514.63,
+      "consensus_score": -0.165
+    },
+    {
+      "rank": 241,
+      "ticker": "MA",
+      "company": "Mastercard",
+      "sector": "Financials",
+      "close_price": 666.96,
+      "consensus_score": -0.167
+    },
+    {
+      "rank": 242,
+      "ticker": "HAL",
+      "company": "Halliburton",
+      "sector": "Energy",
+      "close_price": 32.39,
+      "consensus_score": -0.167
+    },
+    {
+      "rank": 243,
+      "ticker": "CTAS",
+      "company": "Cintas",
+      "sector": "Industrials",
+      "close_price": 228.58,
+      "consensus_score": -0.172
+    },
+    {
+      "rank": 244,
+      "ticker": "OKE",
+      "company": "Oneok",
+      "sector": "Energy",
+      "close_price": 87.74,
+      "consensus_score": -0.175
+    },
+    {
+      "rank": 245,
+      "ticker": "VLTO",
+      "company": "Veralto",
+      "sector": "Industrials",
+      "close_price": 120.06,
+      "consensus_score": -0.186
+    },
+    {
+      "rank": 246,
+      "ticker": "ZTS",
+      "company": "Zoetis",
+      "sector": "Health Care",
+      "close_price": 82.45,
+      "consensus_score": -0.192
+    },
+    {
+      "rank": 247,
+      "ticker": "ICE",
+      "company": "Intercontinental Exchange",
+      "sector": "Financials",
+      "close_price": 178.49,
+      "consensus_score": -0.192
+    },
+    {
+      "rank": 248,
+      "ticker": "V",
+      "company": "Visa Inc.",
+      "sector": "Financials",
+      "close_price": 429.56,
+      "consensus_score": -0.194
+    },
+    {
+      "rank": 249,
+      "ticker": "FICO",
+      "company": "Fair Isaac",
+      "sector": "Information Technology",
+      "close_price": 708.57,
+      "consensus_score": -0.199
+    },
+    {
+      "rank": 250,
+      "ticker": "PFG",
+      "company": "Principal Financial Group",
+      "sector": "Financials",
+      "close_price": 110.87,
+      "consensus_score": -0.199
+    },
+    {
+      "rank": 251,
+      "ticker": "TDY",
+      "company": "Teledyne Technologies",
+      "sector": "Information Technology",
+      "close_price": 645.51,
+      "consensus_score": -0.199
+    },
+    {
+      "rank": 252,
+      "ticker": "PAYX",
+      "company": "Paychex",
+      "sector": "Industrials",
+      "close_price": 118.13,
+      "consensus_score": -0.2
+    },
+    {
+      "rank": 253,
+      "ticker": "VST",
+      "company": "Vistra Corp.",
+      "sector": "Utilities",
+      "close_price": 122.65,
+      "consensus_score": -0.201
+    },
+    {
+      "rank": 254,
+      "ticker": "MDLZ",
+      "company": "Mondelez International",
+      "sector": "Consumer Staples",
+      "close_price": 67.77,
+      "consensus_score": -0.21
+    },
+    {
+      "rank": 255,
+      "ticker": "AIZ",
+      "company": "Assurant",
+      "sector": "Financials",
+      "close_price": 328.18,
+      "consensus_score": -0.212
+    },
+    {
+      "rank": 256,
+      "ticker": "ROK",
+      "company": "Rockwell Automation",
+      "sector": "Industrials",
+      "close_price": 394.25,
+      "consensus_score": -0.213
+    },
+    {
+      "rank": 257,
+      "ticker": "QCOM",
+      "company": "Qualcomm",
+      "sector": "Information Technology",
+      "close_price": 179.27,
+      "consensus_score": -0.214
+    },
+    {
+      "rank": 258,
+      "ticker": "TSCO",
+      "company": "Tractor Supply",
+      "sector": "Consumer Discretionary",
+      "close_price": 40.01,
+      "consensus_score": -0.216
+    },
+    {
+      "rank": 259,
+      "ticker": "PRU",
+      "company": "Prudential Financial",
+      "sector": "Financials",
+      "close_price": 122.07,
+      "consensus_score": -0.216
+    },
+    {
+      "rank": 260,
+      "ticker": "EIX",
+      "company": "Edison International",
+      "sector": "Utilities",
+      "close_price": 63.53,
+      "consensus_score": -0.221
+    },
+    {
+      "rank": 261,
+      "ticker": "CEG",
+      "company": "Constellation Energy",
+      "sector": "Utilities",
+      "close_price": 238.1,
+      "consensus_score": -0.222
+    },
+    {
+      "rank": 262,
+      "ticker": "NRG",
+      "company": "NRG Energy",
+      "sector": "Utilities",
+      "close_price": 93.83,
+      "consensus_score": -0.222
+    },
+    {
+      "rank": 263,
+      "ticker": "AMP",
+      "company": "Ameriprise Financial",
+      "sector": "Financials",
+      "close_price": 507.12,
+      "consensus_score": -0.224
+    },
+    {
+      "rank": 264,
+      "ticker": "TSLA",
+      "company": "Tesla, Inc.",
+      "sector": "Consumer Discretionary",
+      "close_price": 400.0,
+      "consensus_score": -0.237
+    },
+    {
+      "rank": 265,
+      "ticker": "ROST",
+      "company": "Ross Stores",
+      "sector": "Consumer Discretionary",
+      "close_price": 224.21,
+      "consensus_score": -0.24
+    },
+    {
+      "rank": 266,
+      "ticker": "NWS",
+      "company": "News Corp (Class B)",
+      "sector": "Communication Services",
+      "close_price": 29.25,
+      "consensus_score": -0.24
+    },
+    {
+      "rank": 267,
+      "ticker": "NTRS",
+      "company": "Northern Trust",
+      "sector": "Financials",
+      "close_price": 169.35,
+      "consensus_score": -0.241
+    },
+    {
+      "rank": 268,
+      "ticker": "CVS",
+      "company": "CVS Health",
+      "sector": "Health Care",
+      "close_price": 82.61,
+      "consensus_score": -0.243
+    },
+    {
+      "rank": 269,
+      "ticker": "IBKR",
+      "company": "Interactive Brokers",
+      "sector": "Financials",
+      "close_price": 78.23,
+      "consensus_score": -0.245
+    },
+    {
+      "rank": 270,
+      "ticker": "EG",
+      "company": "Everest Group",
+      "sector": "Financials",
+      "close_price": 436.0,
+      "consensus_score": -0.25
+    },
+    {
+      "rank": 271,
+      "ticker": "TTWO",
+      "company": "Take-Two Interactive",
+      "sector": "Communication Services",
+      "close_price": 230.22,
+      "consensus_score": -0.253
+    },
+    {
+      "rank": 272,
+      "ticker": "ISRG",
+      "company": "Intuitive Surgical",
+      "sector": "Health Care",
+      "close_price": 430.18,
+      "consensus_score": -0.253
+    },
+    {
+      "rank": 273,
+      "ticker": "EW",
+      "company": "Edwards Lifesciences",
+      "sector": "Health Care",
+      "close_price": 106.0,
+      "consensus_score": -0.254
+    },
+    {
+      "rank": 274,
+      "ticker": "GS",
+      "company": "Goldman Sachs",
+      "sector": "Financials",
+      "close_price": 812.87,
+      "consensus_score": -0.257
+    },
+    {
+      "rank": 275,
+      "ticker": "WELL",
+      "company": "Welltower",
+      "sector": "Real Estate",
+      "close_price": 249.69,
+      "consensus_score": -0.268
+    },
+    {
+      "rank": 276,
+      "ticker": "BNY",
+      "company": "BNY Mellon",
+      "sector": "Financials",
+      "close_price": 149.66,
+      "consensus_score": -0.271
+    },
+    {
+      "rank": 277,
+      "ticker": "WMT",
+      "company": "Walmart",
+      "sector": "Consumer Staples",
+      "close_price": 133.13,
+      "consensus_score": -0.272
+    },
+    {
+      "rank": 278,
+      "ticker": "CL",
+      "company": "Colgate-Palmolive",
+      "sector": "Consumer Staples",
+      "close_price": 99.76,
+      "consensus_score": -0.273
+    },
+    {
+      "rank": 279,
+      "ticker": "SYY",
+      "company": "Sysco",
+      "sector": "Consumer Staples",
+      "close_price": 83.31,
+      "consensus_score": -0.276
+    },
+    {
+      "rank": 280,
+      "ticker": "SYK",
+      "company": "Stryker Corporation",
+      "sector": "Health Care",
+      "close_price": 334.27,
+      "consensus_score": -0.281
+    },
+    {
+      "rank": 281,
+      "ticker": "TPR",
+      "company": "Tapestry, Inc.",
+      "sector": "Consumer Discretionary",
+      "close_price": 128.02,
+      "consensus_score": -0.282
+    },
+    {
+      "rank": 282,
+      "ticker": "AME",
+      "company": "Ametek",
+      "sector": "Industrials",
+      "close_price": 230.35,
+      "consensus_score": -0.282
+    },
+    {
+      "rank": 283,
+      "ticker": "BX",
+      "company": "Blackstone Inc.",
+      "sector": "Financials",
+      "close_price": 121.96,
+      "consensus_score": -0.286
+    },
+    {
+      "rank": 284,
+      "ticker": "MCO",
+      "company": "Moody's Corporation",
+      "sector": "Financials",
+      "close_price": 487.94,
+      "consensus_score": -0.287
+    },
+    {
+      "rank": 285,
+      "ticker": "HLT",
+      "company": "Hilton Worldwide",
+      "sector": "Consumer Discretionary",
+      "close_price": 369.94,
+      "consensus_score": -0.288
+    },
+    {
+      "rank": 286,
+      "ticker": "C",
+      "company": "Citigroup",
+      "sector": "Financials",
+      "close_price": 115.59,
+      "consensus_score": -0.291
+    },
+    {
+      "rank": 287,
+      "ticker": "FDX",
+      "company": "FedEx",
+      "sector": "Industrials",
+      "close_price": 311.6,
+      "consensus_score": -0.291
+    },
+    {
+      "rank": 288,
+      "ticker": "CFG",
+      "company": "Citizens Financial Group",
+      "sector": "Financials",
+      "close_price": 62.54,
+      "consensus_score": -0.299
+    },
+    {
+      "rank": 289,
+      "ticker": "PFE",
+      "company": "Pfizer",
+      "sector": "Health Care",
+      "close_price": 28.52,
+      "consensus_score": -0.304
+    },
+    {
+      "rank": 290,
+      "ticker": "HONA",
+      "company": "Honeywell Aerospace",
+      "sector": "Industrials",
+      "close_price": 167.6,
+      "consensus_score": -0.309
+    },
+    {
+      "rank": 291,
+      "ticker": "PODD",
+      "company": "Insulet Corporation",
+      "sector": "Health Care",
+      "close_price": 138.9,
+      "consensus_score": -0.309
+    },
+    {
+      "rank": 292,
+      "ticker": "CMCSA",
+      "company": "Comcast",
+      "sector": "Communication Services",
+      "close_price": 26.08,
+      "consensus_score": -0.311
+    },
+    {
+      "rank": 293,
+      "ticker": "PNR",
+      "company": "Pentair",
+      "sector": "Industrials",
+      "close_price": 73.41,
+      "consensus_score": -0.311
+    },
+    {
+      "rank": 294,
+      "ticker": "BR",
+      "company": "Broadridge Financial Solutions",
+      "sector": "Industrials",
+      "close_price": 186.79,
+      "consensus_score": -0.312
+    },
+    {
+      "rank": 295,
+      "ticker": "JBHT",
+      "company": "J.B. Hunt",
+      "sector": "Industrials",
+      "close_price": 231.57,
+      "consensus_score": -0.324
+    },
+    {
+      "rank": 296,
+      "ticker": "EQIX",
+      "company": "Equinix",
+      "sector": "Real Estate",
+      "close_price": 984.87,
+      "consensus_score": -0.328
+    },
+    {
+      "rank": 297,
+      "ticker": "CME",
+      "company": "CME Group",
+      "sector": "Financials",
+      "close_price": 313.1,
+      "consensus_score": -0.333
+    },
+    {
+      "rank": 298,
+      "ticker": "AMT",
+      "company": "American Tower",
+      "sector": "Real Estate",
+      "close_price": 184.93,
+      "consensus_score": -0.338
+    },
+    {
+      "rank": 299,
+      "ticker": "KR",
+      "company": "Kroger",
+      "sector": "Consumer Staples",
+      "close_price": 69.36,
+      "consensus_score": -0.342
+    },
+    {
+      "rank": 300,
+      "ticker": "STE",
+      "company": "Steris",
+      "sector": "Health Care",
+      "close_price": 261.2,
+      "consensus_score": -0.347
+    },
+    {
+      "rank": 301,
+      "ticker": "YUM",
+      "company": "Yum! Brands",
+      "sector": "Consumer Discretionary",
+      "close_price": 166.97,
+      "consensus_score": -0.348
+    },
+    {
+      "rank": 302,
+      "ticker": "RJF",
+      "company": "Raymond James Financial",
+      "sector": "Financials",
+      "close_price": 165.15,
+      "consensus_score": -0.353
+    },
+    {
+      "rank": 303,
+      "ticker": "CBRE",
+      "company": "CBRE Group",
+      "sector": "Real Estate",
+      "close_price": 139.8,
+      "consensus_score": -0.356
+    },
+    {
+      "rank": 304,
+      "ticker": "CHD",
+      "company": "Church & Dwight",
+      "sector": "Consumer Staples",
+      "close_price": 112.62,
+      "consensus_score": -0.356
+    },
+    {
+      "rank": 305,
+      "ticker": "AVY",
+      "company": "Avery Dennison",
+      "sector": "Materials",
+      "close_price": 192.26,
+      "consensus_score": -0.367
+    },
+    {
+      "rank": 306,
+      "ticker": "NSC",
+      "company": "Norfolk Southern",
+      "sector": "Industrials",
+      "close_price": 327.4,
+      "consensus_score": -0.369
+    },
+    {
+      "rank": 307,
+      "ticker": "AIG",
+      "company": "American International Group",
+      "sector": "Financials",
+      "close_price": 82.55,
+      "consensus_score": -0.37
+    },
+    {
+      "rank": 308,
+      "ticker": "PH",
+      "company": "Parker Hannifin",
+      "sector": "Industrials",
+      "close_price": 912.36,
+      "consensus_score": -0.373
+    },
+    {
+      "rank": 309,
+      "ticker": "RTX",
+      "company": "RTX Corporation",
+      "sector": "Industrials",
+      "close_price": 198.48,
+      "consensus_score": -0.373
+    },
+    {
+      "rank": 310,
+      "ticker": "PSA",
+      "company": "Public Storage",
+      "sector": "Real Estate",
+      "close_price": 338.2,
+      "consensus_score": -0.373
+    },
+    {
+      "rank": 311,
+      "ticker": "ITW",
+      "company": "Illinois Tool Works",
+      "sector": "Industrials",
+      "close_price": 284.14,
+      "consensus_score": -0.376
+    },
+    {
+      "rank": 312,
+      "ticker": "FITB",
+      "company": "Fifth Third Bancorp",
+      "sector": "Financials",
+      "close_price": 52.07,
+      "consensus_score": -0.376
+    },
+    {
+      "rank": 313,
+      "ticker": "HD",
+      "company": "Home Depot (The)",
+      "sector": "Consumer Discretionary",
+      "close_price": 362.15,
+      "consensus_score": -0.38
+    },
+    {
+      "rank": 314,
+      "ticker": "ECL",
+      "company": "Ecolab",
+      "sector": "Materials",
+      "close_price": 311.67,
+      "consensus_score": -0.391
+    },
+    {
+      "rank": 315,
+      "ticker": "KKR",
+      "company": "KKR & Co.",
+      "sector": "Financials",
+      "close_price": 95.78,
+      "consensus_score": -0.398
+    },
+    {
+      "rank": 316,
+      "ticker": "DOC",
+      "company": "Healthpeak Properties",
+      "sector": "Real Estate",
+      "close_price": 20.96,
+      "consensus_score": -0.398
+    },
+    {
+      "rank": 317,
+      "ticker": "JPM",
+      "company": "JPMorgan Chase",
+      "sector": "Financials",
+      "close_price": 322.96,
+      "consensus_score": -0.402
+    },
+    {
+      "rank": 318,
+      "ticker": "ARE",
+      "company": "Alexandria Real Estate Equities",
+      "sector": "Real Estate",
+      "close_price": 43.37,
+      "consensus_score": -0.408
+    },
+    {
+      "rank": 319,
+      "ticker": "JBL",
+      "company": "Jabil",
+      "sector": "Information Technology",
+      "close_price": 235.91,
+      "consensus_score": -0.412
+    },
+    {
+      "rank": 320,
+      "ticker": "KO",
+      "company": "Coca-Cola Company (The)",
+      "sector": "Consumer Staples",
+      "close_price": 97.4,
+      "consensus_score": -0.414
+    },
+    {
+      "rank": 321,
+      "ticker": "DLR",
+      "company": "Digital Realty",
+      "sector": "Real Estate",
+      "close_price": 167.16,
+      "consensus_score": -0.414
+    },
+    {
+      "rank": 322,
+      "ticker": "TROW",
+      "company": "T. Rowe Price",
+      "sector": "Financials",
+      "close_price": 106.57,
+      "consensus_score": -0.418
+    },
+    {
+      "rank": 323,
+      "ticker": "AWK",
+      "company": "American Water Works",
+      "sector": "Utilities",
+      "close_price": 153.76,
+      "consensus_score": -0.42
+    },
+    {
+      "rank": 324,
+      "ticker": "WMB",
+      "company": "Williams Companies",
+      "sector": "Energy",
+      "close_price": 67.13,
+      "consensus_score": -0.42
+    },
+    {
+      "rank": 325,
+      "ticker": "SBAC",
+      "company": "SBA Communications",
+      "sector": "Real Estate",
+      "close_price": 177.63,
+      "consensus_score": -0.424
+    },
+    {
+      "rank": 326,
+      "ticker": "KMI",
+      "company": "Kinder Morgan",
+      "sector": "Energy",
+      "close_price": 32.07,
+      "consensus_score": -0.429
+    },
+    {
+      "rank": 327,
+      "ticker": "ADM",
+      "company": "Archer Daniels Midland",
+      "sector": "Consumer Staples",
+      "close_price": 67.82,
+      "consensus_score": -0.432
+    },
+    {
+      "rank": 328,
+      "ticker": "USB",
+      "company": "U.S. Bancorp",
+      "sector": "Financials",
+      "close_price": 59.29,
+      "consensus_score": -0.434
+    },
+    {
+      "rank": 329,
+      "ticker": "LDOS",
+      "company": "Leidos",
+      "sector": "Industrials",
+      "close_price": 131.78,
+      "consensus_score": -0.437
+    },
+    {
+      "rank": 330,
+      "ticker": "HUBB",
+      "company": "Hubbell Incorporated",
+      "sector": "Industrials",
+      "close_price": 434.01,
+      "consensus_score": -0.438
+    },
+    {
+      "rank": 331,
+      "ticker": "HOOD",
+      "company": "Robinhood Markets",
+      "sector": "Financials",
+      "close_price": 67.92,
+      "consensus_score": -0.439
+    },
+    {
+      "rank": 332,
+      "ticker": "LOW",
+      "company": "Lowe's",
+      "sector": "Consumer Discretionary",
+      "close_price": 236.46,
+      "consensus_score": -0.446
+    },
+    {
+      "rank": 333,
+      "ticker": "BKNG",
+      "company": "Booking Holdings",
+      "sector": "Consumer Discretionary",
+      "close_price": 150.39,
+      "consensus_score": -0.448
+    },
+    {
+      "rank": 334,
+      "ticker": "EXR",
+      "company": "Extra Space Storage",
+      "sector": "Real Estate",
+      "close_price": 161.78,
+      "consensus_score": -0.452
+    },
+    {
+      "rank": 335,
+      "ticker": "AMZN",
+      "company": "Amazon",
+      "sector": "Consumer Discretionary",
+      "close_price": 254.12,
+      "consensus_score": -0.454
+    },
+    {
+      "rank": 336,
+      "ticker": "CHRW",
+      "company": "C.H. Robinson",
+      "sector": "Industrials",
+      "close_price": 146.98,
+      "consensus_score": -0.459
+    },
+    {
+      "rank": 337,
+      "ticker": "COF",
+      "company": "Capital One",
+      "sector": "Financials",
+      "close_price": 184.93,
+      "consensus_score": -0.459
+    },
+    {
+      "rank": 338,
+      "ticker": "ABT",
+      "company": "Abbott Laboratories",
+      "sector": "Health Care",
+      "close_price": 108.07,
+      "consensus_score": -0.461
+    },
+    {
+      "rank": 339,
+      "ticker": "IBM",
+      "company": "IBM",
+      "sector": "Information Technology",
+      "close_price": 248.08,
+      "consensus_score": -0.462
+    },
+    {
+      "rank": 340,
+      "ticker": "DPZ",
+      "company": "Domino's",
+      "sector": "Consumer Discretionary",
+      "close_price": 358.3,
+      "consensus_score": -0.474
+    },
+    {
+      "rank": 341,
+      "ticker": "HWM",
+      "company": "Howmet Aerospace",
+      "sector": "Industrials",
+      "close_price": 217.41,
+      "consensus_score": -0.474
+    },
+    {
+      "rank": 342,
+      "ticker": "ACGL",
+      "company": "Arch Capital Group",
+      "sector": "Financials",
+      "close_price": 110.33,
+      "consensus_score": -0.48
+    },
+    {
+      "rank": 343,
+      "ticker": "SPG",
+      "company": "Simon Property Group",
+      "sector": "Real Estate",
+      "close_price": 235.27,
+      "consensus_score": -0.48
+    },
+    {
+      "rank": 344,
+      "ticker": "STZ",
+      "company": "Constellation Brands",
+      "sector": "Consumer Staples",
+      "close_price": 140.98,
+      "consensus_score": -0.482
+    },
+    {
+      "rank": 345,
+      "ticker": "CB",
+      "company": "Chubb Limited",
+      "sector": "Financials",
+      "close_price": 381.02,
+      "consensus_score": -0.485
+    },
+    {
+      "rank": 346,
+      "ticker": "SYF",
+      "company": "Synchrony Financial",
+      "sector": "Financials",
+      "close_price": 69.77,
+      "consensus_score": -0.485
+    },
+    {
+      "rank": 347,
+      "ticker": "APO",
+      "company": "Apollo Global Management",
+      "sector": "Financials",
+      "close_price": 122.97,
+      "consensus_score": -0.487
+    },
+    {
+      "rank": 348,
+      "ticker": "BXP",
+      "company": "BXP, Inc.",
+      "sector": "Real Estate",
+      "close_price": 64.24,
+      "consensus_score": -0.49
+    },
+    {
+      "rank": 349,
+      "ticker": "RSG",
+      "company": "Republic Services",
+      "sector": "Industrials",
+      "close_price": 253.26,
+      "consensus_score": -0.505
+    },
+    {
+      "rank": 350,
+      "ticker": "MDT",
+      "company": "Medtronic",
+      "sector": "Health Care",
+      "close_price": 95.41,
+      "consensus_score": -0.508
+    },
+    {
+      "rank": 351,
+      "ticker": "CARR",
+      "company": "Carrier Global",
+      "sector": "Industrials",
+      "close_price": 54.55,
+      "consensus_score": -0.509
+    },
+    {
+      "rank": 352,
+      "ticker": "WFC",
+      "company": "Wells Fargo",
+      "sector": "Financials",
+      "close_price": 82.28,
+      "consensus_score": -0.511
+    },
+    {
+      "rank": 353,
+      "ticker": "KIM",
+      "company": "Kimco Realty",
+      "sector": "Real Estate",
+      "close_price": 26.03,
+      "consensus_score": -0.512
+    },
+    {
+      "rank": 354,
+      "ticker": "GL",
+      "company": "Globe Life",
+      "sector": "Financials",
+      "close_price": 157.21,
+      "consensus_score": -0.513
+    },
+    {
+      "rank": 355,
+      "ticker": "AXON",
+      "company": "Axon Enterprise",
+      "sector": "Industrials",
+      "close_price": 363.48,
+      "consensus_score": -0.519
+    },
+    {
+      "rank": 356,
+      "ticker": "CHTR",
+      "company": "Charter Communications",
+      "sector": "Communication Services",
+      "close_price": 153.87,
+      "consensus_score": -0.519
+    },
+    {
+      "rank": 357,
+      "ticker": "AON",
+      "company": "Aon plc",
+      "sector": "Financials",
+      "close_price": 348.43,
+      "consensus_score": -0.521
+    },
+    {
+      "rank": 358,
+      "ticker": "IP",
+      "company": "International Paper",
+      "sector": "Materials",
+      "close_price": 34.29,
+      "consensus_score": -0.522
+    },
+    {
+      "rank": 359,
+      "ticker": "CINF",
+      "company": "Cincinnati Financial",
+      "sector": "Financials",
+      "close_price": 193.12,
+      "consensus_score": -0.526
+    },
+    {
+      "rank": 360,
+      "ticker": "GIS",
+      "company": "General Mills",
+      "sector": "Consumer Staples",
+      "close_price": 35.85,
+      "consensus_score": -0.527
+    },
+    {
+      "rank": 361,
+      "ticker": "PG",
+      "company": "Procter & Gamble",
+      "sector": "Consumer Staples",
+      "close_price": 172.86,
+      "consensus_score": -0.529
+    },
+    {
+      "rank": 362,
+      "ticker": "LULU",
+      "company": "Lululemon Athletica",
+      "sector": "Consumer Discretionary",
+      "close_price": 108.01,
+      "consensus_score": -0.529
+    },
+    {
+      "rank": 363,
+      "ticker": "SCHW",
+      "company": "Charles Schwab Corporation",
+      "sector": "Financials",
+      "close_price": 94.06,
+      "consensus_score": -0.532
+    },
+    {
+      "rank": 364,
+      "ticker": "TFC",
+      "company": "Truist Financial",
+      "sector": "Financials",
+      "close_price": 48.5,
+      "consensus_score": -0.536
+    },
+    {
+      "rank": 365,
+      "ticker": "TT",
+      "company": "Trane Technologies",
+      "sector": "Industrials",
+      "close_price": 406.13,
+      "consensus_score": -0.537
+    },
+    {
+      "rank": 366,
+      "ticker": "WM",
+      "company": "Waste Management",
+      "sector": "Industrials",
+      "close_price": 246.49,
+      "consensus_score": -0.549
+    },
+    {
+      "rank": 367,
+      "ticker": "GD",
+      "company": "General Dynamics",
+      "sector": "Industrials",
+      "close_price": 363.36,
+      "consensus_score": -0.552
+    },
+    {
+      "rank": 368,
+      "ticker": "UBER",
+      "company": "Uber",
+      "sector": "Industrials",
+      "close_price": 66.63,
+      "consensus_score": -0.553
+    },
+    {
+      "rank": 369,
+      "ticker": "WRB",
+      "company": "W. R. Berkley Corporation",
+      "sector": "Financials",
+      "close_price": 79.31,
+      "consensus_score": -0.553
+    },
+    {
+      "rank": 370,
+      "ticker": "MNST",
+      "company": "Monster Beverage",
+      "sector": "Consumer Staples",
+      "close_price": 42.59,
+      "consensus_score": -0.558
+    },
+    {
+      "rank": 371,
+      "ticker": "PNC",
+      "company": "PNC Financial Services",
+      "sector": "Financials",
+      "close_price": 222.7,
+      "consensus_score": -0.558
+    },
+    {
+      "rank": 372,
+      "ticker": "AZO",
+      "company": "AutoZone",
+      "sector": "Consumer Discretionary",
+      "close_price": 3399.21,
+      "consensus_score": -0.563
+    },
+    {
+      "rank": 373,
+      "ticker": "MS",
+      "company": "Morgan Stanley",
+      "sector": "Financials",
+      "close_price": 170.88,
+      "consensus_score": -0.565
+    },
+    {
+      "rank": 374,
+      "ticker": "ADBE",
+      "company": "Adobe Inc.",
+      "sector": "Information Technology",
+      "close_price": 234.79,
+      "consensus_score": -0.566
+    },
+    {
+      "rank": 375,
+      "ticker": "AKAM",
+      "company": "Akamai Technologies",
+      "sector": "Information Technology",
+      "close_price": 90.62,
+      "consensus_score": -0.57
+    },
+    {
+      "rank": 376,
+      "ticker": "INTU",
+      "company": "Intuit",
+      "sector": "Information Technology",
+      "close_price": 271.94,
+      "consensus_score": -0.574
+    },
+    {
+      "rank": 377,
+      "ticker": "NVR",
+      "company": "NVR, Inc.",
+      "sector": "Consumer Discretionary",
+      "close_price": 6034.41,
+      "consensus_score": -0.575
+    },
+    {
+      "rank": 378,
+      "ticker": "TKO",
+      "company": "TKO Group Holdings",
+      "sector": "Communication Services",
+      "close_price": 193.7,
+      "consensus_score": -0.579
+    },
+    {
+      "rank": 379,
+      "ticker": "CPRT",
+      "company": "Copart",
+      "sector": "Industrials",
+      "close_price": 33.2,
+      "consensus_score": -0.585
+    },
+    {
+      "rank": 380,
+      "ticker": "APP",
+      "company": "AppLovin",
+      "sector": "Communication Services",
+      "close_price": 399.21,
+      "consensus_score": -0.593
+    },
+    {
+      "rank": 381,
+      "ticker": "EVRG",
+      "company": "Evergy",
+      "sector": "Utilities",
+      "close_price": 87.64,
+      "consensus_score": -0.602
+    },
+    {
+      "rank": 382,
+      "ticker": "RF",
+      "company": "Regions Financial Corporation",
+      "sector": "Financials",
+      "close_price": 28.1,
+      "consensus_score": -0.611
+    },
+    {
+      "rank": 383,
+      "ticker": "TRMB",
+      "company": "Trimble Inc.",
+      "sector": "Information Technology",
+      "close_price": 55.78,
+      "consensus_score": -0.616
+    },
+    {
+      "rank": 384,
+      "ticker": "EQT",
+      "company": "EQT Corporation",
+      "sector": "Energy",
+      "close_price": 51.86,
+      "consensus_score": -0.618
+    },
+    {
+      "rank": 385,
+      "ticker": "LIN",
+      "company": "Linde plc",
+      "sector": "Materials",
+      "close_price": 532.61,
+      "consensus_score": -0.62
+    },
+    {
+      "rank": 386,
+      "ticker": "ORLY",
+      "company": "O'Reilly Automotive",
+      "sector": "Consumer Discretionary",
+      "close_price": 96.28,
+      "consensus_score": -0.62
+    },
+    {
+      "rank": 387,
+      "ticker": "ES",
+      "company": "Eversource Energy",
+      "sector": "Utilities",
+      "close_price": 73.02,
+      "consensus_score": -0.625
+    },
+    {
+      "rank": 388,
+      "ticker": "BRK-B",
+      "company": "Berkshire Hathaway",
+      "sector": "Financials",
+      "close_price": 580.79,
+      "consensus_score": -0.625
+    },
+    {
+      "rank": 389,
+      "ticker": "CIEN",
+      "company": "Ciena",
+      "sector": "Information Technology",
+      "close_price": 256.58,
+      "consensus_score": -0.626
+    },
+    {
+      "rank": 390,
+      "ticker": "COST",
+      "company": "Costco",
+      "sector": "Consumer Staples",
+      "close_price": 1097.81,
+      "consensus_score": -0.627
+    },
+    {
+      "rank": 391,
+      "ticker": "ED",
+      "company": "Consolidated Edison",
+      "sector": "Utilities",
+      "close_price": 120.18,
+      "consensus_score": -0.632
+    },
+    {
+      "rank": 392,
+      "ticker": "AFL",
+      "company": "Aflac",
+      "sector": "Financials",
+      "close_price": 127.44,
+      "consensus_score": -0.636
+    },
+    {
+      "rank": 393,
+      "ticker": "D",
+      "company": "Dominion Energy",
+      "sector": "Utilities",
+      "close_price": 67.94,
+      "consensus_score": -0.64
+    },
+    {
+      "rank": 394,
+      "ticker": "VMC",
+      "company": "Vulcan Materials Company",
+      "sector": "Materials",
+      "close_price": 295.05,
+      "consensus_score": -0.652
+    },
+    {
+      "rank": 395,
+      "ticker": "ESS",
+      "company": "Essex Property Trust",
+      "sector": "Real Estate",
+      "close_price": 280.79,
+      "consensus_score": -0.653
+    },
+    {
+      "rank": 396,
+      "ticker": "CI",
+      "company": "Cigna",
+      "sector": "Health Care",
+      "close_price": 272.12,
+      "consensus_score": -0.655
+    },
+    {
+      "rank": 397,
+      "ticker": "DOV",
+      "company": "Dover Corporation",
+      "sector": "Industrials",
+      "close_price": 206.92,
+      "consensus_score": -0.659
+    },
+    {
+      "rank": 398,
+      "ticker": "MKC",
+      "company": "McCormick & Company",
+      "sector": "Consumer Staples",
+      "close_price": 49.66,
+      "consensus_score": -0.667
+    },
+    {
+      "rank": 399,
+      "ticker": "MTB",
+      "company": "M&T Bank",
+      "sector": "Financials",
+      "close_price": 216.87,
+      "consensus_score": -0.668
+    },
+    {
+      "rank": 400,
+      "ticker": "AOS",
+      "company": "A. O. Smith",
+      "sector": "Industrials",
+      "close_price": 67.4,
+      "consensus_score": -0.67
+    },
+    {
+      "rank": 401,
+      "ticker": "VTR",
+      "company": "Ventas",
+      "sector": "Real Estate",
+      "close_price": 88.59,
+      "consensus_score": -0.675
+    },
+    {
+      "rank": 402,
+      "ticker": "COO",
+      "company": "Cooper Companies (The)",
+      "sector": "Health Care",
+      "close_price": 62.28,
+      "consensus_score": -0.68
+    },
+    {
+      "rank": 403,
+      "ticker": "CRH",
+      "company": "CRH plc",
+      "sector": "Materials",
+      "close_price": 98.11,
+      "consensus_score": -0.687
+    },
+    {
+      "rank": 404,
+      "ticker": "LEN",
+      "company": "Lennar",
+      "sector": "Consumer Discretionary",
+      "close_price": 86.09,
+      "consensus_score": -0.694
+    },
+    {
+      "rank": 405,
+      "ticker": "TSN",
+      "company": "Tyson Foods",
+      "sector": "Consumer Staples",
+      "close_price": 63.2,
+      "consensus_score": -0.7
+    },
+    {
+      "rank": 406,
+      "ticker": "VZ",
+      "company": "Verizon",
+      "sector": "Communication Services",
+      "close_price": 47.54,
+      "consensus_score": -0.701
+    },
+    {
+      "rank": 407,
+      "ticker": "PCG",
+      "company": "PG&E Corporation",
+      "sector": "Utilities",
+      "close_price": 14.43,
+      "consensus_score": -0.709
+    },
+    {
+      "rank": 408,
+      "ticker": "HIG",
+      "company": "Hartford (The)",
+      "sector": "Financials",
+      "close_price": 139.58,
+      "consensus_score": -0.71
+    },
+    {
+      "rank": 409,
+      "ticker": "PNW",
+      "company": "Pinnacle West Capital",
+      "sector": "Utilities",
+      "close_price": 102.72,
+      "consensus_score": -0.713
+    },
+    {
+      "rank": 410,
+      "ticker": "DUK",
+      "company": "Duke Energy",
+      "sector": "Utilities",
+      "close_price": 131.91,
+      "consensus_score": -0.723
+    },
+    {
+      "rank": 411,
+      "ticker": "DECK",
+      "company": "Deckers Brands",
+      "sector": "Consumer Discretionary",
+      "close_price": 86.94,
+      "consensus_score": -0.729
+    },
+    {
+      "rank": 412,
+      "ticker": "WEC",
+      "company": "WEC Energy Group",
+      "sector": "Utilities",
+      "close_price": 119.08,
+      "consensus_score": -0.731
+    },
+    {
+      "rank": 413,
+      "ticker": "MOS",
+      "company": "Mosaic Company (The)",
+      "sector": "Materials",
+      "close_price": 21.04,
+      "consensus_score": -0.731
+    },
+    {
+      "rank": 414,
+      "ticker": "MRVL",
+      "company": "Marvell Technology",
+      "sector": "Information Technology",
+      "close_price": 140.54,
+      "consensus_score": -0.75
+    },
+    {
+      "rank": 415,
+      "ticker": "ODFL",
+      "company": "Old Dominion",
+      "sector": "Industrials",
+      "close_price": 176.01,
+      "consensus_score": -0.753
+    },
+    {
+      "rank": 416,
+      "ticker": "KEY",
+      "company": "KeyCorp",
+      "sector": "Financials",
+      "close_price": 20.5,
+      "consensus_score": -0.762
+    },
+    {
+      "rank": 417,
+      "ticker": "TMUS",
+      "company": "T-Mobile US",
+      "sector": "Communication Services",
+      "close_price": 170.19,
+      "consensus_score": -0.781
+    },
+    {
+      "rank": 418,
+      "ticker": "PCAR",
+      "company": "Paccar",
+      "sector": "Industrials",
+      "close_price": 109.97,
+      "consensus_score": -0.781
+    },
+    {
+      "rank": 419,
+      "ticker": "ETR",
+      "company": "Entergy",
+      "sector": "Utilities",
+      "close_price": 107.95,
+      "consensus_score": -0.782
+    },
+    {
+      "rank": 420,
+      "ticker": "COIN",
+      "company": "Coinbase",
+      "sector": "Financials",
+      "close_price": 107.04,
+      "consensus_score": -0.79
+    },
+    {
+      "rank": 421,
+      "ticker": "BSX",
+      "company": "Boston Scientific",
+      "sector": "Health Care",
+      "close_price": 45.25,
+      "consensus_score": -0.791
+    },
+    {
+      "rank": 422,
+      "ticker": "TPL",
+      "company": "Texas Pacific Land Corporation",
+      "sector": "Energy",
+      "close_price": 263.51,
+      "consensus_score": -0.793
+    },
+    {
+      "rank": 423,
+      "ticker": "AXP",
+      "company": "American Express",
+      "sector": "Financials",
+      "close_price": 316.4,
+      "consensus_score": -0.799
+    },
+    {
+      "rank": 424,
+      "ticker": "NOC",
+      "company": "Northrop Grumman",
+      "sector": "Industrials",
+      "close_price": 561.47,
+      "consensus_score": -0.803
+    },
+    {
+      "rank": 425,
+      "ticker": "T",
+      "company": "AT&T",
+      "sector": "Communication Services",
+      "close_price": 23.21,
+      "consensus_score": -0.805
+    },
+    {
+      "rank": 426,
+      "ticker": "AEE",
+      "company": "Ameren",
+      "sector": "Utilities",
+      "close_price": 114.85,
+      "consensus_score": -0.814
+    },
+    {
+      "rank": 427,
+      "ticker": "HBAN",
+      "company": "Huntington Bancshares",
+      "sector": "Financials",
+      "close_price": 15.04,
+      "consensus_score": -0.825
+    },
+    {
+      "rank": 428,
+      "ticker": "XEL",
+      "company": "Xcel Energy",
+      "sector": "Utilities",
+      "close_price": 81.47,
+      "consensus_score": -0.833
+    },
+    {
+      "rank": 429,
+      "ticker": "HON",
+      "company": "Honeywell Technologies",
+      "sector": "Industrials",
+      "close_price": 228.48,
+      "consensus_score": -0.835
+    },
+    {
+      "rank": 430,
+      "ticker": "TXT",
+      "company": "Textron",
+      "sector": "Industrials",
+      "close_price": 82.13,
+      "consensus_score": -0.838
+    },
+    {
+      "rank": 431,
+      "ticker": "BAC",
+      "company": "Bank of America",
+      "sector": "Financials",
+      "close_price": 49.07,
+      "consensus_score": -0.839
+    },
+    {
+      "rank": 432,
+      "ticker": "AVGO",
+      "company": "Broadcom",
+      "sector": "Information Technology",
+      "close_price": 312.34,
+      "consensus_score": -0.857
+    },
+    {
+      "rank": 433,
+      "ticker": "TDG",
+      "company": "TransDigm Group",
+      "sector": "Industrials",
+      "close_price": 1175.32,
+      "consensus_score": -0.869
+    },
+    {
+      "rank": 434,
+      "ticker": "MGM",
+      "company": "MGM Resorts",
+      "sector": "Consumer Discretionary",
+      "close_price": 35.29,
+      "consensus_score": -0.875
+    },
+    {
+      "rank": 435,
+      "ticker": "L",
+      "company": "Loews Corporation",
+      "sector": "Financials",
+      "close_price": 111.34,
+      "consensus_score": -0.877
+    },
+    {
+      "rank": 436,
+      "ticker": "EXE",
+      "company": "Expand Energy",
+      "sector": "Energy",
+      "close_price": 87.45,
+      "consensus_score": -0.88
+    },
+    {
+      "rank": 437,
+      "ticker": "SO",
+      "company": "Southern Company",
+      "sector": "Utilities",
+      "close_price": 95.04,
+      "consensus_score": -0.881
+    },
+    {
+      "rank": 438,
+      "ticker": "LNT",
+      "company": "Alliant Energy",
+      "sector": "Utilities",
+      "close_price": 73.22,
+      "consensus_score": -0.882
+    },
+    {
+      "rank": 439,
+      "ticker": "VMRK",
+      "company": "Vivmark Residential",
+      "sector": "Real Estate",
+      "close_price": 65.56,
+      "consensus_score": -0.905
+    },
+    {
+      "rank": 440,
+      "ticker": "LHX",
+      "company": "L3Harris",
+      "sector": "Industrials",
+      "close_price": 266.09,
+      "consensus_score": -0.906
+    },
+    {
+      "rank": 441,
+      "ticker": "REG",
+      "company": "Regency Centers",
+      "sector": "Real Estate",
+      "close_price": 75.78,
+      "consensus_score": -0.921
+    },
+    {
+      "rank": 442,
+      "ticker": "HRL",
+      "company": "Hormel Foods",
+      "sector": "Consumer Staples",
+      "close_price": 22.72,
+      "consensus_score": -0.921
+    },
+    {
+      "rank": 443,
+      "ticker": "FRT",
+      "company": "Federal Realty Investment Trust",
+      "sector": "Real Estate",
+      "close_price": 114.49,
+      "consensus_score": -0.932
+    },
+    {
+      "rank": 444,
+      "ticker": "OTIS",
+      "company": "Otis Worldwide",
+      "sector": "Industrials",
+      "close_price": 79.5,
+      "consensus_score": -0.953
+    },
+    {
+      "rank": 445,
+      "ticker": "SNA",
+      "company": "Snap-on",
+      "sector": "Industrials",
+      "close_price": 362.98,
+      "consensus_score": -0.953
+    },
+    {
+      "rank": 446,
+      "ticker": "ATO",
+      "company": "Atmos Energy",
+      "sector": "Utilities",
+      "close_price": 173.16,
+      "consensus_score": -0.961
+    },
+    {
+      "rank": 447,
+      "ticker": "NKE",
+      "company": "Nike, Inc.",
+      "sector": "Consumer Discretionary",
+      "close_price": 37.32,
+      "consensus_score": -0.966
+    },
+    {
+      "rank": 448,
+      "ticker": "XYL",
+      "company": "Xylem Inc.",
+      "sector": "Industrials",
+      "close_price": 95.86,
+      "consensus_score": -0.969
+    },
+    {
+      "rank": 449,
+      "ticker": "AEP",
+      "company": "American Electric Power",
+      "sector": "Utilities",
+      "close_price": 127.67,
+      "consensus_score": -0.971
+    },
+    {
+      "rank": 450,
+      "ticker": "UDR",
+      "company": "UDR, Inc.",
+      "sector": "Real Estate",
+      "close_price": 36.77,
+      "consensus_score": -0.972
+    },
+    {
+      "rank": 451,
+      "ticker": "BKR",
+      "company": "Baker Hughes",
+      "sector": "Energy",
+      "close_price": 47.47,
+      "consensus_score": -0.976
+    },
+    {
+      "rank": 452,
+      "ticker": "FE",
+      "company": "FirstEnergy",
+      "sector": "Utilities",
+      "close_price": 47.34,
+      "consensus_score": -0.984
+    },
+    {
+      "rank": 453,
+      "ticker": "PPL",
+      "company": "PPL Corporation",
+      "sector": "Utilities",
+      "close_price": 35.37,
+      "consensus_score": -0.995
+    },
+    {
+      "rank": 454,
+      "ticker": "CNP",
+      "company": "CenterPoint Energy",
+      "sector": "Utilities",
+      "close_price": 40.18,
+      "consensus_score": -0.997
+    },
+    {
+      "rank": 455,
+      "ticker": "PEP",
+      "company": "PepsiCo",
+      "sector": "Consumer Staples",
+      "close_price": 144.6,
+      "consensus_score": -1.03
+    },
+    {
+      "rank": 456,
+      "ticker": "NEE",
+      "company": "NextEra Energy",
+      "sector": "Utilities",
+      "close_price": 84.95,
+      "consensus_score": -1.039
+    },
+    {
+      "rank": 457,
+      "ticker": "O",
+      "company": "Realty Income",
+      "sector": "Real Estate",
+      "close_price": 60.51,
+      "consensus_score": -1.04
+    },
+    {
+      "rank": 458,
+      "ticker": "HSY",
+      "company": "Hershey Company (The)",
+      "sector": "Consumer Staples",
+      "close_price": 182.77,
+      "consensus_score": -1.082
+    },
+    {
+      "rank": 459,
+      "ticker": "CPT",
+      "company": "Camden Property Trust",
+      "sector": "Real Estate",
+      "close_price": 98.95,
+      "consensus_score": -1.085
+    },
+    {
+      "rank": 460,
+      "ticker": "EXC",
+      "company": "Exelon",
+      "sector": "Utilities",
+      "close_price": 46.66,
+      "consensus_score": -1.086
+    },
+    {
+      "rank": 461,
+      "ticker": "MLM",
+      "company": "Martin Marietta Materials",
+      "sector": "Materials",
+      "close_price": 542.57,
+      "consensus_score": -1.089
+    },
+    {
+      "rank": 462,
+      "ticker": "DTE",
+      "company": "DTE Energy",
+      "sector": "Utilities",
+      "close_price": 137.9,
+      "consensus_score": -1.117
+    },
+    {
+      "rank": 463,
+      "ticker": "SRE",
+      "company": "Sempra",
+      "sector": "Utilities",
+      "close_price": 79.05,
+      "consensus_score": -1.132
+    },
+    {
+      "rank": 464,
+      "ticker": "NI",
+      "company": "NiSource",
+      "sector": "Utilities",
+      "close_price": 45.2,
+      "consensus_score": -1.138
+    },
+    {
+      "rank": 465,
+      "ticker": "MAA",
+      "company": "Mid-America Apartment Communities",
+      "sector": "Real Estate",
+      "close_price": 117.49,
+      "consensus_score": -1.149
+    },
+    {
+      "rank": 466,
+      "ticker": "WY",
+      "company": "Weyerhaeuser",
+      "sector": "Real Estate",
+      "close_price": 20.83,
+      "consensus_score": -1.166
+    },
+    {
+      "rank": 467,
+      "ticker": "PLD",
+      "company": "Prologis",
+      "sector": "Real Estate",
+      "close_price": 126.95,
+      "consensus_score": -1.174
+    },
+    {
+      "rank": 468,
+      "ticker": "INVH",
+      "company": "Invitation Homes",
+      "sector": "Real Estate",
+      "close_price": 27.85,
+      "consensus_score": -1.188
+    },
+    {
+      "rank": 469,
+      "ticker": "CAT",
+      "company": "Caterpillar Inc.",
+      "sector": "Industrials",
+      "close_price": 561.74,
+      "consensus_score": -1.222
+    },
+    {
+      "rank": 470,
+      "ticker": "PEG",
+      "company": "Public Service Enterprise Group",
+      "sector": "Utilities",
+      "close_price": 75.28,
+      "consensus_score": -1.252
+    },
+    {
+      "rank": 471,
+      "ticker": "CMS",
+      "company": "CMS Energy",
+      "sector": "Utilities",
+      "close_price": 71.8,
+      "consensus_score": -1.274
+    },
+    {
+      "rank": 472,
+      "ticker": "TJX",
+      "company": "TJX Companies",
+      "sector": "Consumer Discretionary",
+      "close_price": 143.77,
+      "consensus_score": -1.298
+    },
+    {
+      "rank": 473,
+      "ticker": "MCD",
+      "company": "McDonald's",
+      "sector": "Consumer Discretionary",
+      "close_price": 282.62,
+      "consensus_score": -1.303
+    },
+    {
+      "rank": 474,
+      "ticker": "VICI",
+      "company": "Vici Properties",
+      "sector": "Real Estate",
+      "close_price": 25.12,
+      "consensus_score": -1.318
+    },
+    {
+      "rank": 475,
+      "ticker": "GOOGL",
+      "company": "Alphabet Inc. (Class A)",
+      "sector": "Communication Services",
+      "close_price": 274.96,
+      "consensus_score": -1.369
+    },
+    {
+      "rank": 476,
+      "ticker": "FIS",
+      "company": "Fidelity National Information Services",
+      "sector": "Financials",
+      "close_price": 28.21,
+      "consensus_score": -1.399
+    },
+    {
+      "rank": 477,
+      "ticker": "WYNN",
+      "company": "Wynn Resorts",
+      "sector": "Consumer Discretionary",
+      "close_price": 89.39,
+      "consensus_score": -1.43
+    },
+    {
+      "rank": 478,
+      "ticker": "RDDT",
+      "company": "Reddit",
+      "sector": "Communication Services",
+      "close_price": 93.83,
+      "consensus_score": -1.455
+    },
+    {
+      "rank": 479,
+      "ticker": "LII",
+      "company": "Lennox International",
+      "sector": "Industrials",
+      "close_price": 350.04,
+      "consensus_score": -1.502
+    },
+    {
+      "rank": 480,
+      "ticker": "BG",
+      "company": "Bunge Global",
+      "sector": "Consumer Staples",
+      "close_price": 91.4,
+      "consensus_score": -1.519
+    },
+    {
+      "rank": 481,
+      "ticker": "FSLR",
+      "company": "First Solar",
+      "sector": "Information Technology",
+      "close_price": 149.77,
+      "consensus_score": -1.547
+    },
+    {
+      "rank": 482,
+      "ticker": "FLEX",
+      "company": "Flex Ltd.",
+      "sector": "Information Technology",
+      "close_price": 69.77,
+      "consensus_score": -1.57
+    },
+    {
+      "rank": 483,
+      "ticker": "ORCL",
+      "company": "Oracle Corporation",
+      "sector": "Information Technology",
+      "close_price": 107.13,
+      "consensus_score": -1.706
+    },
+    {
+      "rank": 484,
+      "ticker": "APTV",
+      "company": "Aptiv",
+      "sector": "Consumer Discretionary",
+      "close_price": 38.09,
+      "consensus_score": -1.767
+    },
+    {
+      "rank": 485,
+      "ticker": "CMI",
+      "company": "Cummins",
+      "sector": "Industrials",
+      "close_price": 431.16,
+      "consensus_score": -1.829
+    },
+    {
+      "rank": 486,
+      "ticker": "ROL",
+      "company": "Rollins, Inc.",
+      "sector": "Industrials",
+      "close_price": 38.37,
+      "consensus_score": -1.84
+    },
+    {
+      "rank": 487,
+      "ticker": "GOOG",
+      "company": "Alphabet Inc. (Class C)",
+      "sector": "Communication Services",
+      "close_price": 272.44,
+      "consensus_score": -1.89
+    },
+    {
+      "rank": 488,
+      "ticker": "BA",
+      "company": "Boeing",
+      "sector": "Industrials",
+      "close_price": 167.24,
+      "consensus_score": -1.899
+    },
+    {
+      "rank": 489,
+      "ticker": "LVS",
+      "company": "Las Vegas Sands",
+      "sector": "Consumer Discretionary",
+      "close_price": 41.15,
+      "consensus_score": -2.047
+    },
+    {
+      "rank": 490,
+      "ticker": "F",
+      "company": "Ford Motor Company",
+      "sector": "Consumer Discretionary",
+      "close_price": 12.33,
+      "consensus_score": -2.219
+    },
+    {
+      "rank": 491,
+      "ticker": "NFLX",
+      "company": "Netflix",
+      "sector": "Communication Services",
+      "close_price": 60.93,
+      "consensus_score": -2.305
+    },
+    {
+      "rank": 492,
+      "ticker": "ALB",
+      "company": "Albemarle Corporation",
+      "sector": "Materials",
+      "close_price": 82.93,
+      "consensus_score": -2.386
     }
   ]
 }
