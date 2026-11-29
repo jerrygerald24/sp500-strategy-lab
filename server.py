@@ -29,6 +29,7 @@ LAB_STATUS_PATH = _resolve_lab_path("lab_status.json")
 RAMP_STUDY_PATH = BASE_DIR / "results" / "ramp_50_to_500_study.json"
 MONDAY_PLAN_PATH = BASE_DIR / "results" / "monday_500_live_plan.json"
 FORWARD_LEDGER_PATH = BASE_DIR / "results" / "live_forward_ledger.jsonl"
+ROLLING_EVO_PATH = BASE_DIR / "results" / "rolling_5yr_evolution.json"
 
 app = FastAPI(title="S&P 500 Strategy Lab & Autonomous Research Engine")
 
@@ -79,6 +80,14 @@ def serve_sell_strategy():
 @app.get("/portfolio", response_class=HTMLResponse)
 def serve_portfolio():
     return (BASE_DIR / "portfolio.html").read_text(encoding="utf-8")
+
+
+@app.get("/evolution", response_class=HTMLResponse)
+def serve_evolution():
+    evo_file = BASE_DIR / "evolution.html"
+    if not evo_file.exists():
+        return HTMLResponse("<h3>Rolling 5-Year Model Evolution UI is initializing...</h3>")
+    return evo_file.read_text(encoding="utf-8")
 
 
 @app.get("/api/dataset-info")
@@ -295,6 +304,18 @@ def api_lab_ramp_study():
         "monday_plan": monday_plan,
         "forward_ledger": ledger,
     }
+
+
+@app.get("/api/lab/rolling-evolution")
+def api_lab_rolling_evolution():
+    if not ROLLING_EVO_PATH.exists():
+        return {"ready": False}
+    try:
+        data = json.loads(ROLLING_EVO_PATH.read_text(encoding="utf-8"))
+        data["ready"] = True
+        return data
+    except Exception as exc:
+        return {"ready": False, "error": str(exc)}
 
 
 class StrategyExportItem(BaseModel):
