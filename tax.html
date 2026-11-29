@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0b1120">
+    <title>Tax-Smart 366-Day Hold &amp; Crash-Protection Visual Simulator</title>
+    <!-- CLOUD_MODE_MARKER -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 20px; background: #0b1120; color: #e2e8f0; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 1580px; margin: 0 auto; }
+        h1 { margin: 0 0 4px 0; font-size: 23px; color: #f8fafc; line-height: 1.25; }
+        h3 { margin: 0 0 8px 0; font-size: 16px; color: #f1f5f9; line-height: 1.35; }
+        .sub { color: #94a3b8; font-size: 13.5px; line-height: 1.5; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .nav-box { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; background: #1e293b; padding: 8px 12px; border: 1px solid #334155; border-radius: 10px; }
+        select, button { font-family: inherit; font-size: 13px; border-radius: 8px; }
+        select { background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 7px 10px; }
+        button { padding: 7px 13px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 600; transition: all 0.15s; }
+        button:hover { background: #334155; }
+        button.active-toggle { background: #0284c7; border-color: #38bdf8; color: #ffffff; box-shadow: 0 0 12px rgba(56,189,248,0.28); }
+        button.active-green { background: #059669; border-color: #34d399; color: #ffffff; box-shadow: 0 0 12px rgba(52,211,153,0.28); }
+
+        .panel { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+
+        /* 3-Step Visual Flowchart Cards */
+        .flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+        .flow-card { border-radius: 12px; padding: 15px 16px; background: #0f172a; border: 1px solid #1e293b; position: relative; }
+        .flow-card.red { border-top: 4px solid #ef4444; }
+        .flow-card.green { border-top: 4px solid #10b981; }
+        .flow-card.blue { border-top: 4px solid #38bdf8; }
+        .flow-tag { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+        .flow-title { font-size: 15px; font-weight: 700; color: #f8fafc; margin-bottom: 6px; }
+        .flow-desc { font-size: 13px; color: #cbd5e1; line-height: 1.52; }
+        .flow-example { margin-top: 10px; padding: 9px 11px; border-radius: 8px; background: #111827; border: 1px dashed #334155; font-size: 12px; color: #94a3b8; line-height: 1.45; }
+
+        .controls-bar { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(90deg, #0f172a 0%, #172554 100%); border: 1px solid #0284c766; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+        .control-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .btn-group { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+        .ctrl-label { font-size: 12.5px; font-weight: 700; color: #bae6fd; margin-right: 4px; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .kpi { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 14px 16px; }
+        .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 6px; }
+        .kpi-val { font-size: 22px; font-weight: 700; color: #f8fafc; }
+        .kpi-sub { font-size: 12px; color: #94a3b8; margin-top: 5px; line-height: 1.4; }
+
+        .charts-2col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .charts-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .chart-box-xl { position: relative; width: 100%; height: 410px; }
+        .chart-box-md { position: relative; width: 100%; height: 340px; }
+
+        .table-scroll { width: 100%; overflow-x: auto; border-radius: 8px; }
+        table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid #1f2937; vertical-align: middle; }
+        th { color: #94a3b8; font-weight: 600; background: #0f172a; white-space: nowrap; }
+        tr.winner-row { background: rgba(16, 185, 129, 0.09); }
+        tr:hover { background: #1e293b77; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+
+        @media (max-width: 1100px) {
+            .flow-grid, .charts-2col, .charts-equal { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 680px) {
+            body { padding: 12px; }
+            h1 { font-size: 19px; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <div>
+            <h1>🛡️ Tax-Smart 366-Day Hold &amp; Crash-Protection Visual Simulator</h1>
+            <div class="sub">See visually how <b>Holding Profitable "Stale" Shares Past 366 Days</b> cuts IRS taxes — while keeping your <b>24/7 Emergency -22% Crash Brake</b> 100% active!</div>
+        </div>
+        <div class="nav-box">
+            <a href="/evolution" style="text-decoration:none;"><button>🧬 22-Window Evolution</button></a>
+            <a href="/portfolio" style="text-decoration:none;"><button>💼 Live Portfolio</button></a>
+            <select onchange="if(this.value) window.location.href=this.value" style="font-weight:600; border-color:#10b981;">
+                <option value="/tax" selected>🛡️ Tax-Smart 366-Day Simulator</option>
+                <option value="/evolution">🧬 22-Window Model Evolution</option>
+                <option value="/lab">🔬 Autonomous Research Lab</option>
+                <option value="/portfolio">💼 Weekly Live Portfolio Tracker</option>
+                <option value="/">📊 Interactive Strategy Simulator</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- PLAIN-ENGLISH VISUAL EXPLAINER: THE 3 SITUATIONS -->
+    <div class="panel" style="border-color:#1e3a8a; background:linear-gradient(180deg,#0f172a 0%,#111827 100%);">
+        <h3>👀 Visual Guide: How the 3 Selling Situations Work (No Tax Jargon!)</h3>
+        <div class="sub">Every stock you own can only end up in <b>one of three situations</b>. Separating a <b>real crash</b> from a <b>calm "stale" stock</b> is the whole secret:</div>
+        <div class="flow-grid">
+            <div class="flow-card red">
+                <span class="flow-tag" style="background:#7f1d1d; color:#fecaca;">Situation 1 • Checked Every Day</span>
+                <div class="flow-title">🚨 Real Crash (-22% Drop) → SELL IMMEDIATELY!</div>
+                <div class="flow-desc">
+                    Whether you bought the stock <b>10 days ago</b> or <b>300 days ago</b>, if it falls <b>-22% from its peak price</b>, we <b>NEVER wait for 366 days</b>. We pull the emergency brake immediately and move that cash into a healthy Top-5 stock.
+                </div>
+                <div class="flow-example">
+                    <b>Why?</b> Paying tax on a leftover profit is always better than riding a crashing stock down -60% just to save taxes!
+                </div>
+            </div>
+
+            <div class="flow-card green">
+                <span class="flow-tag" style="background:#064e3b; color:#a7f3d0;">Situation 2 • Stale Stock WITH a Profit</span>
+                <div class="flow-title">🛡️ Calm &amp; Up +Profit, Just "Stale" → WAIT for Day 366+!</div>
+                <div class="flow-desc">
+                    At the 2-month checkup, suppose your stock is <b>NOT crashing</b> — it's up <b>+20%</b>, it just slipped below Rank #11 ("stale"). Selling before 1 year triggers <b>high paycheck tax (28%–45%)</b>. So we <b>hold those winning shares until Day 366+</b>!
+                </div>
+                <div class="flow-example">
+                    <b>What happens on Day 366?</b> If it's still stale (#12+), we sell it then at the <b>low Long-Term tax rate (15%–20%)</b>! (And the -22% crash brake still guards it the whole time.)
+                </div>
+            </div>
+
+            <div class="flow-card blue">
+                <span class="flow-tag" style="background:#0c4a6e; color:#bae6fd;">Situation 3 • Stale Stock AT a Mild Loss</span>
+                <div class="flow-title">✂️ Calm &amp; Down -6%, "Stale" → Optional Early Swap</div>
+                <div class="flow-desc">
+                    What if a stale stock (#12+) is sitting at a <b>small loss (say -6%)</b> at 2 months? Since there is <b>no profit</b>, selling it now owes <b>$0 tax</b>! Better yet, you free up stuck money right away AND get an <b>IRS "Tax-Loss Coupon"</b> that cancels taxes on your winners!
+                </div>
+                <div class="flow-example">
+                    <b>Compare on the chart below:</b><br>
+                    • <span style="color:#38bdf8;font-weight:700;">Blue Line (#3)</span> = Wait 366d on <i>both</i> winners &amp; losers.<br>
+                    • <span style="color:#10b981;font-weight:700;">Green Line (#4)</span> = Wait 366d on winners, swap stale losers at 2m.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE CONTROLS -->
+    <div class="controls-bar">
+        <div class="control-row">
+            <div class="btn-group" id="taxBracketButtons">
+                <span class="ctrl-label">1. Pick Your Tax Bracket:</span>
+            </div>
+            <div class="btn-group">
+                <span class="ctrl-label">Scale:</span>
+                <button id="btnLinear" class="active-toggle" onclick="setScale('linear')">Linear ($)</button>
+                <button id="btnLog" onclick="setScale('logarithmic')">Log Scale ($)</button>
+            </div>
+        </div>
+        <div class="control-row">
+            <div class="btn-group" id="horizonButtons">
+                <span class="ctrl-label">2. Pick Time Window:</span>
+            </div>
+            <div class="btn-group">
+                <span class="ctrl-label">Ending Wealth View:</span>
+                <button id="btnViewOngoing" class="active-green" onclick="setValMode('ongoing')">💼 Ongoing Account Balance (Annual IRS Taxes Paid)</button>
+                <button id="btnViewLiq" onclick="setValMode('liquidated')">🏦 100% Cashed Out (Also Pay Exit Tax on Final Open Shares)</button>
+            </div>
+        </div>
+        <div id="activeTaxNote" style="font-size:12px; color:#93c5fd;"></div>
+    </div>
+
+    <!-- TOP KPI SUMMARY CARDS -->
+    <div class="kpi-grid">
+        <div class="kpi">
+            <div class="kpi-label">S&amp;P 500 Buy &amp; Hold (After-Tax)</div>
+            <div class="kpi-val" id="kpiBench" style="color:#94a3b8;">—</div>
+            <div class="kpi-sub" id="kpiBenchSub">—</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Current 2-Month Model (Tax-Blind)</div>
+            <div class="kpi-val" id="kpiTaxBlind" style="color:#f97316;">—</div>
+            <div class="kpi-sub" id="kpiTaxBlindSub">—</div>
+        </div>
+        <div class="kpi" style="border-color:#2dd4bf66;">
+            <div class="kpi-label">Hold ALL Profitable Stale 366d+ (#4)</div>
+            <div class="kpi-val" id="kpiHoldAll366" style="color:#2dd4bf;">—</div>
+            <div class="kpi-sub" id="kpiHoldAll366Sub">—</div>
+        </div>
+        <div class="kpi" style="border-color:#10b98188; background:linear-gradient(180deg,#064e3b33 0%,#111827 100%);">
+            <div class="kpi-label">🏆 Finish-Line 366d Shield (8m+ Winners, #3)</div>
+            <div class="kpi-val" id="kpiTaxSmart" style="color:#10b981;">—</div>
+            <div class="kpi-sub" id="kpiTaxSmartSub">—</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Best After-Tax Strategy (#1 Overall)</div>
+            <div class="kpi-val" id="kpiTaxSaved" style="color:#4ade80;">—</div>
+            <div class="kpi-sub" id="kpiTaxSavedSub">—</div>
+        </div>
+    </div>
+
+    <!-- MAIN EQUITY CURVE + IRS TAX SPLIT BAR CHART -->
+    <div class="charts-2col">
+        <div class="panel" style="margin-bottom:0;">
+            <h3 id="curveTitle">📈 After-Tax Portfolio Growth Over Time (Money in Your Account After Paying IRS Every April)</h3>
+            <div class="sub" style="margin-bottom:10px;">All active lines use the exact same <b>7-AI Investment Committee</b> stock rankings and <b>-22% Crash Stop</b> — only the <b>366-Day Tax Rule</b> changes!</div>
+            <div class="chart-box-xl">
+                <canvas id="equityChart"></canvas>
+            </div>
+        </div>
+        <div class="panel" style="margin-bottom:0;">
+            <h3>🏛️ Where Did the Money Go? (Your Take-Home Wealth vs. Paid to IRS)</h3>
+            <div class="sub" style="margin-bottom:10px;"><span style="color:#10b981;font-weight:700;">Green = Net Money You Keep</span> &nbsp;|&nbsp; <span style="color:#ef4444;font-weight:700;">Red = Total Taxes Paid to IRS</span></div>
+            <div class="chart-box-xl">
+                <canvas id="taxSplitChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECOND VISUAL ROW: LONG-TERM % SHARE + WASH SALES -->
+    <div class="charts-equal">
+        <div class="panel" style="margin-bottom:0;">
+            <h3>⏳ % of Profits Taxed at the Low 1-Year+ Long-Term Rate</h3>
+            <div class="sub" style="margin-bottom:10px;">Higher is better: <b>100%</b> means every dollar of realized gain qualified for the lower 366+ day tax rate instead of ordinary paycheck rates.</div>
+            <div class="chart-box-md">
+                <canvas id="ltShareChart"></canvas>
+            </div>
+        </div>
+        <div class="panel" style="margin-bottom:0;">
+            <h3>🛡️ Worst Crash Drop (Max Drawdown %) — Did Holding 366d Hurt Safety?</h3>
+            <div class="sub" style="margin-bottom:10px;">Notice how keeping the <b>-22% Emergency Crash Stop ON</b> keeps crash drops way smaller than the S&amp;P 500 even when holding winners 366+ days!</div>
+            <div class="chart-box-md">
+                <canvas id="ddChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLAIN-ENGLISH COMPARISON TABLE -->
+    <div class="panel">
+        <h3>📋 Side-by-Side Plain-English Scorecard</h3>
+        <div class="sub" style="margin-bottom:10px;">Click any Tax Bracket or Time Window button above to see how every strategy performs after real lot-by-lot IRS taxes.</div>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Strategy</th>
+                        <th>Cash Invested</th>
+                        <th>After-Tax Account Value</th>
+                        <th>100% Cashed-Out Value</th>
+                        <th>Total IRS Tax Paid</th>
+                        <th>Annual Return (XIRR)</th>
+                        <th>% Gains at 1-Yr+ Low Rate</th>
+                        <th>Worst Crash Drop</th>
+                        <th>Wash Sales</th>
+                        <th>Plain-English Rule</th>
+                    </tr>
+                </thead>
+                <tbody id="scorecardBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+let DATA = null;
+let curTax = 'fed_mid';
+let curHorizon = 'modern_2017_2026';
+let curScale = 'linear';
+let curValMode = 'ongoing';
+
+let eqChart = null;
+let splitChart = null;
+let ltChart = null;
+let ddChartObj = null;
+
+function fmtUsd(v) {
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    const abs = Math.abs(v);
+    if (abs >= 1e6) return (v < 0 ? '-' : '') + '$' + (abs / 1e6).toFixed(2) + 'M';
+    return (v < 0 ? '-' : '') + '$' + Math.round(abs).toLocaleString();
+}
+
+async function init() {
+    const resp = await fetch('/api/lab/tax-smart');
+    const json = await resp.json();
+    if (!json.ready) {
+        document.querySelector('.container').innerHTML += '<div class="panel"><h3>⏳ Simulation is finishing up... refresh in a few seconds!</h3></div>';
+        return;
+    }
+    DATA = json;
+    renderControls();
+    renderAll();
+}
+
+function renderControls() {
+    const tbWrap = document.getElementById('taxBracketButtons');
+    tbWrap.innerHTML = '<span class="ctrl-label">1. Pick Your Tax Bracket:</span>';
+    DATA.tax_profiles.forEach(tp => {
+        const b = document.createElement('button');
+        b.textContent = tp.short_label;
+        if (tp.id === curTax) b.className = 'active-toggle';
+        b.onclick = () => { curTax = tp.id; renderControls(); renderAll(); };
+        tbWrap.appendChild(b);
+    });
+
+    const hzWrap = document.getElementById('horizonButtons');
+    hzWrap.innerHTML = '<span class="ctrl-label">2. Pick Time Window:</span>';
+    DATA.horizons.forEach(h => {
+        const b = document.createElement('button');
+        b.textContent = h.short_label;
+        if (h.id === curHorizon) b.className = 'active-toggle';
+        b.onclick = () => { curHorizon = h.id; renderControls(); renderAll(); };
+        hzWrap.appendChild(b);
+    });
+
+    const tpObj = DATA.tax_profiles.find(x => x.id === curTax);
+    const hzObj = DATA.horizons.find(x => x.id === curHorizon);
+    document.getElementById('activeTaxNote').innerHTML =
+        `<b>Showing:</b> ${hzObj.label} &nbsp;•&nbsp; <b>Tax Rule:</b> ${tpObj.note}`;
+}
+
+function setScale(sc) {
+    curScale = sc;
+    document.getElementById('btnLinear').className = sc === 'linear' ? 'active-toggle' : '';
+    document.getElementById('btnLog').className = sc === 'logarithmic' ? 'active-toggle' : '';
+    renderAll();
+}
+
+function setValMode(vm) {
+    curValMode = vm;
+    document.getElementById('btnViewOngoing').className = vm === 'ongoing' ? 'active-green' : '';
+    document.getElementById('btnViewLiq').className = vm === 'liquidated' ? 'active-green' : '';
+    renderAll();
+}
+
+function getVal(row) {
+    return curValMode === 'liquidated' ? row.final_liquidated_after_all_tax : row.final_after_tax;
+}
+
+function getTaxPaid(row) {
+    return curValMode === 'liquidated' ? (row.total_taxes_paid + row.latent_exit_tax) : row.total_taxes_paid;
+}
+
+function renderAll() {
+    const rows = DATA.results[curHorizon][curTax];
+    const byId = {};
+    rows.forEach(r => byId[r.strategy_id] = r);
+
+    const bench = byId['sp500_buy_hold'];
+    const blind = byId['std_2m_tax_blind'];
+    const holdAllProf = byId['tax_smart_hybrid'];
+    const finishLine = byId['finish_line_366'];
+
+    document.getElementById('kpiBench').textContent = fmtUsd(getVal(bench));
+    document.getElementById('kpiBenchSub').textContent = `${bench.after_tax_xirr_pct.toFixed(1)}% / yr | Crash drop ${bench.max_dd_pct.toFixed(1)}%`;
+
+    document.getElementById('kpiTaxBlind').textContent = fmtUsd(getVal(blind));
+    document.getElementById('kpiTaxBlindSub').textContent = `IRS Tax Paid: ${fmtUsd(getTaxPaid(blind))} (${blind.lt_gain_share_pct.toFixed(0)}% Long-Term)`;
+
+    document.getElementById('kpiHoldAll366').textContent = fmtUsd(getVal(holdAllProf));
+    document.getElementById('kpiHoldAll366Sub').textContent = `IRS Tax Paid: ${fmtUsd(getTaxPaid(holdAllProf))} (${holdAllProf.lt_gain_share_pct.toFixed(0)}% Long-Term)`;
+
+    document.getElementById('kpiTaxSmart').textContent = fmtUsd(getVal(finishLine));
+    document.getElementById('kpiTaxSmartSub').textContent = `IRS Tax Paid: ${fmtUsd(getTaxPaid(finishLine))} (${finishLine.lt_gain_share_pct.toFixed(0)}% Long-Term)`;
+
+    const bestRow = rows.reduce((a, b) => getVal(b) > getVal(a) ? b : a, rows[0]);
+    const diffVsBlind = getVal(bestRow) - getVal(blind);
+    const kpiSaved = document.getElementById('kpiTaxSaved');
+    kpiSaved.textContent = fmtUsd(getVal(bestRow));
+    kpiSaved.style.color = bestRow.color;
+    document.getElementById('kpiTaxSavedSub').textContent =
+        `${bestRow.short_name} (${diffVsBlind >= 0 ? '+' : ''}${fmtUsd(diffVsBlind)} vs. Tax-Blind)`;
+
+    renderEquityChart(rows);
+    renderTaxSplitChart(rows);
+    renderLtChart(rows);
+    renderDdChart(rows);
+    renderTable(rows);
+}
+
+function renderEquityChart(rows) {
+    const years = Object.keys(rows[0].yearly_equity).sort();
+    const datasets = rows.map(r => {
+        const isHero = r.strategy_id === 'tax_smart_hybrid' || r.strategy_id === 'hold_all_366';
+        return {
+            label: r.short_name,
+            data: years.map((y, idx) => {
+                if (idx === years.length - 1 && curValMode === 'liquidated') {
+                    return r.final_liquidated_after_all_tax;
+                }
+                return r.yearly_equity[y];
+            }),
+            borderColor: r.color,
+            backgroundColor: r.color + '22',
+            borderWidth: r.strategy_id === 'tax_smart_hybrid' ? 3.8 : (isHero ? 3.0 : 2.1),
+            borderDash: r.strategy_id === 'sp500_buy_hold' ? [6, 4] : [],
+            pointRadius: r.strategy_id === 'tax_smart_hybrid' ? 3.5 : 2,
+            tension: 0.22,
+        };
+    });
+
+    if (eqChart) eqChart.destroy();
+    eqChart = new Chart(document.getElementById('equityChart'), {
+        type: 'line',
+        data: { labels: years, datasets },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { labels: { color: '#e2e8f0', font: { size: 12 } } },
+                tooltip: {
+                    callbacks: {
+                        label: ctx => `${ctx.dataset.label}: ${fmtUsd(ctx.parsed.y)}`
+                    }
+                }
+            },
+            scales: {
+                x: { ticks: { color: '#94a3b8' }, grid: { color: '#1f2937' } },
+                y: {
+                    type: curScale,
+                    ticks: { color: '#94a3b8', callback: v => fmtUsd(v) },
+                    grid: { color: '#1f2937' }
+                }
+            }
+        }
+    });
+}
+
+function renderTaxSplitChart(rows) {
+    const labels = rows.map(r => r.short_name);
+    const keptData = rows.map(r => Math.round(getVal(r)));
+    const taxData = rows.map(r => Math.round(getTaxPaid(r)));
+
+    if (splitChart) splitChart.destroy();
+    splitChart = new Chart(document.getElementById('taxSplitChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: 'Net Wealth Kept in Your Pocket ($)',
+                    data: keptData,
+                    backgroundColor: '#10b981cc',
+                    borderColor: '#10b981',
+                    borderWidth: 1,
+                },
+                {
+                    label: 'Total Taxes Paid to IRS ($)',
+                    data: taxData,
+                    backgroundColor: '#ef4444cc',
+                    borderColor: '#ef4444',
+                    borderWidth: 1,
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: '#e2e8f0', font: { size: 12 } } },
+                tooltip: {
+                    callbacks: {
+                        label: ctx => `${ctx.dataset.label}: ${fmtUsd(ctx.parsed.y)}`
+                    }
+                }
+            },
+            scales: {
+                x: { stacked: true, ticks: { color: '#cbd5e1', font: { size: 11 } }, grid: { display: false } },
+                y: { stacked: true, ticks: { color: '#94a3b8', callback: v => fmtUsd(v) }, grid: { color: '#1f2937' } }
+            }
+        }
+    });
+}
+
+function renderLtChart(rows) {
+    if (ltChart) ltChart.destroy();
+    ltChart = new Chart(document.getElementById('ltShareChart'), {
+        type: 'bar',
+        data: {
+            labels: rows.map(r => r.short_name),
+            datasets: [{
+                label: '% of Realized Gains Taxed at 1-Year+ Long-Term Rate',
+                data: rows.map(r => r.lt_gain_share_pct),
+                backgroundColor: rows.map(r => r.color + 'cc'),
+                borderColor: rows.map(r => r.color),
+                borderWidth: 1.5,
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: { label: ctx => `${ctx.parsed.x.toFixed(1)}% Long-Term Gains` } }
+            },
+            scales: {
+                x: { min: 0, max: 100, ticks: { color: '#94a3b8', callback: v => v + '%' }, grid: { color: '#1f2937' } },
+                y: { ticks: { color: '#e2e8f0', font: { size: 12 } }, grid: { display: false } }
+            }
+        }
+    });
+}
+
+function renderDdChart(rows) {
+    if (ddChartObj) ddChartObj.destroy();
+    ddChartObj = new Chart(document.getElementById('ddChart'), {
+        type: 'bar',
+        data: {
+            labels: rows.map(r => r.short_name),
+            datasets: [{
+                label: 'Worst Crash Drop (Max Drawdown %)',
+                data: rows.map(r => Math.abs(r.max_dd_pct)),
+                backgroundColor: rows.map(r => r.strategy_id === 'sp500_buy_hold' ? '#ef4444aa' : r.color + 'bb'),
+                borderColor: rows.map(r => r.strategy_id === 'sp500_buy_hold' ? '#ef4444' : r.color),
+                borderWidth: 1.5,
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: { label: ctx => `-${ctx.parsed.x.toFixed(2)}% Worst Drop from Peak` } }
+            },
+            scales: {
+                x: { ticks: { color: '#94a3b8', callback: v => '-' + v + '%' }, grid: { color: '#1f2937' } },
+                y: { ticks: { color: '#e2e8f0', font: { size: 12 } }, grid: { display: false } }
+            }
+        }
+    });
+}
+
+function renderTable(rows) {
+    const maxVal = Math.max(...rows.map(r => getVal(r)));
+    const tbody = document.getElementById('scorecardBody');
+    tbody.innerHTML = rows.map(r => {
+        const isBest = Math.abs(getVal(r) - maxVal) < 1.0;
+        return `
+            <tr class="${isBest ? 'winner-row' : ''}">
+                <td style="font-weight:700; color:${r.color};">
+                    ${isBest ? '🏆 ' : ''}${r.short_name}
+                </td>
+                <td>${fmtUsd(r.contributed)}</td>
+                <td style="font-weight:700; color:#f8fafc;">${fmtUsd(r.final_after_tax)}</td>
+                <td style="font-weight:600; color:#cbd5e1;">${fmtUsd(r.final_liquidated_after_all_tax)}</td>
+                <td style="color:#fca5a5;">${fmtUsd(getTaxPaid(r))}</td>
+                <td><span class="badge" style="background:#1e293b; color:#38bdf8;">${r.after_tax_xirr_pct.toFixed(2)}%/yr</span></td>
+                <td><span class="badge" style="background:#064e3b; color:#6ee7b7;">${r.lt_gain_share_pct.toFixed(1)}% LT</span></td>
+                <td style="color:${r.max_dd_pct < -33 ? '#fca5a5' : '#86efac'}; font-weight:600;">${r.max_dd_pct.toFixed(1)}%</td>
+                <td>${r.wash_sales_triggered === 0 ? '<span style="color:#4ade80;">0 Clean</span>' : '<span style="color:#fbbf24;">' + r.wash_sales_triggered + '</span>'}</td>
+                <td style="font-size:12px; color:#94a3b8; max-width:340px;">${r.plain_rule}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+init();
+</script>
+</body>
+</html>
