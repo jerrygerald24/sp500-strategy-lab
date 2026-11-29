@@ -309,7 +309,11 @@ def run_weekly_cycle(
     refresh_signals: bool = False,
     max_per_sector: int = 0,
     no_trim_winners: bool = False,
+    tax_smart_366: bool = False,
+    tax_smart_min_days: int = 0,
 ) -> dict:
+    if tax_smart_366:
+        no_trim_winners = True
     plan = load_or_refresh_hepta_plan(force_refresh=refresh_signals)
     all_ranked = plan.get("all_ranked") or plan.get("top_15_ranked", [])
     rank_map = {r["ticker"]: int(r["rank"]) for r in all_ranked}
@@ -353,14 +357,22 @@ def run_weekly_cycle(
         appr_pct = ((curr_p - buy_price) / buy_price * 100.0) if buy_price > 0 else 0.0
 
         sell_reason = ""
+        held_cal_days = max(0, (pd.Timestamp(today_str) - pd.Timestamp(buy_date)).days)
         if not has_live:
             sell_reason = "DELISTED_CASH_SETTLE"
         elif ticker in pinned_buyouts:
             sell_reason = "BUYOUT_EXIT"
         elif curr_p <= new_max * (1.0 - TRAILING_STOP_PCT):
             sell_reason = "TSL_22%"
+        elif tax_smart_366 and live_rk > KEEP_RANK_MAX and held_cal_days >= 366:
+            # Tax-Smart Graduation: Stale lot crossed 366+ calendar days -> Long-Term Capital Gains exit!
+            sell_reason = f"LT_366D_STALE_#{live_rk}"
         elif is_rebalance_day and live_rk > KEEP_RANK_MAX:
-            sell_reason = f"RANK_DECAY_#{live_rk}"
+            if tax_smart_366 and appr_pct > 0.0 and (tax_smart_min_days <= held_cal_days < 366):
+                # Tax-Smart Shield: Profitable stale lot (<366d) stays protected until Day 366 (-22% crash stop stays active!)
+                sell_reason = ""
+            else:
+                sell_reason = f"RANK_DECAY_#{live_rk}"
 
         if sell_reason:
             proceeds = round(shares * curr_p, 2)
@@ -415,8 +427,17 @@ def run_weekly_cycle(
     # =========================================================================
     # STEP 2: Select Active Top-5 Target Stocks (Keep #1..#11 Cushion + Top Ranks)
     # =========================================================================
+    # 31-day IRS Wash-Sale Cooldown: block re-buying any ticker sold at a loss within the past 31 calendar days
+    recent_loss_rows = conn.execute(
+        "SELECT DISTINCT ticker, sell_date FROM lots WHERE status = 'SOLD' AND appreciation_pct < 0 AND sell_date IS NOT NULL"
+    ).fetchall()
+    wash_sale_blocked = {
+        sym for sym, s_dt in recent_loss_rows
+        if 0 <= (pd.Timestamp(today_str) - pd.Timestamp(s_dt)).days <= 31
+    }
+
     surviving_tickers = sorted({l["ticker"] for l in surviving_lots})
-    excluded_today = sold_today_tickers | pinned_buyouts | EXCLUDED_TICKERS
+    excluded_today = sold_today_tickers | pinned_buyouts | EXCLUDED_TICKERS | wash_sale_blocked
     target_5 = select_target_top5(
         all_ranked=all_ranked,
         kept_tickers=surviving_tickers,
@@ -634,6 +655,8 @@ def main() -> None:
     parser.add_argument("--refresh-signals", action="store_true", help="Refresh S&P 500 data + buyout screen and re-score all 7 ML/Neural models first")
     parser.add_argument("--max-per-sector", type=int, default=0, help="Optional sector cap (e.g., 2 = max 2 stocks / 40% per GICS sector; 0 = pure unconstrained)")
     parser.add_argument("--no-trim-winners", action="store_true", help="Taxable-account mode: skip trimming oversized winners on 42d rebalances")
+    parser.add_argument("--tax-smart-366", action="store_true", help="Tax-Smart 366d Shield: keep -22% crash stop ON 24/7, hold profitable stale lots to 366+ days for Long-Term tax, cut losing stale lots at 42d")
+    parser.add_argument("--tax-smart-min-days", type=int, default=0, help="With --tax-smart-366: min days held before shielding a profitable stale lot to 366d (0 = all profitable lots; 240 = 8m+ finish-line winners)")
     args = parser.parse_args()
 
     report = run_weekly_cycle(
@@ -644,6 +667,8 @@ def main() -> None:
         refresh_signals=args.refresh_signals,
         max_per_sector=args.max_per_sector,
         no_trim_winners=args.no_trim_winners,
+        tax_smart_366=args.tax_smart_366,
+        tax_smart_min_days=args.tax_smart_min_days,
     )
 
     mode_tag = "[DRY RUN PREVIEW]" if args.dry_run else "[LIVE RECORDED]"
