@@ -39,9 +39,9 @@ KEEP_MULTIPLIER = 2.2
 KEEP_RANK_MAX = int(round(TOP_K * KEEP_MULTIPLIER))  # Top 11 Hold Cushion
 REBALANCE_TRADING_DAYS = 42                          # ~2 months (8-9 weeks)
 TRAILING_STOP_PCT = 0.22                             # -22% disaster stop from post-buy peak close
-MIN_BUY_PRICE = 12.00                                # $12 minimum stock price floor
-MIN_ORDER_USD = 12.00                                # $12 minimum trade ticket
-DEFAULT_WEEKLY_BUDGET = 500.0                        # $500/week ($100 x 5)
+MIN_BUY_PRICE = 12.00                                # $12 minimum stock share price floor (blocks penny traps)
+MIN_ORDER_USD = 1.00                                 # $1 minimum Alpaca fractional order notional
+DEFAULT_WEEKLY_BUDGET = 500.0                        # Default weekly budget ($100 x 5; override via --budget)
 
 # Ethical exclusions (cannabis, tobacco, alcohol)
 EXCLUDED_TICKERS = {
@@ -62,23 +62,35 @@ def get_alpaca_client():
 
     ak = os.environ.get("ALPACA_API_KEY")
     sk = os.environ.get("ALPACA_SECRET_KEY")
-    paper_str = os.environ.get("ALPACA_PAPER", "true")
+    paper_str = os.environ.get("ALPACA_PAPER")
     if (not ak or not sk) and os.name == "nt":
         try:
             import winreg
             k = winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment")
             ak = ak or winreg.QueryValueEx(k, "ALPACA_API_KEY")[0]
             sk = sk or winreg.QueryValueEx(k, "ALPACA_SECRET_KEY")[0]
-            try:
-                paper_str = winreg.QueryValueEx(k, "ALPACA_PAPER")[0]
-            except FileNotFoundError:
-                pass
+            if paper_str is None:
+                try:
+                    paper_str = winreg.QueryValueEx(k, "ALPACA_PAPER")[0]
+                except FileNotFoundError:
+                    pass
         except Exception:
             return None
     if not ak or not sk:
         return None
+    # Alpaca API keys strictly encode environment by prefix: "PK..." = Paper API, "AK..." = Live API.
+    # Always match endpoint to key prefix when standard PK/AK prefix is present so mismatched ALPACA_PAPER never causes 401!
+    ak_up = ak.strip().upper()
+    if ak_up.startswith("PK"):
+        is_paper = True
+    elif ak_up.startswith("AK"):
+        is_paper = False
+    elif paper_str is not None:
+        is_paper = paper_str.strip().lower() == "true"
+    else:
+        is_paper = True
     from alpaca.trading.client import TradingClient
-    return TradingClient(ak, sk, paper=(paper_str.lower() == "true"))
+    return TradingClient(ak, sk, paper=is_paper)
 
 
 def init_db(conn: sqlite3.Connection) -> None:
@@ -158,7 +170,7 @@ def load_or_refresh_hepta_plan(force_refresh: bool = False) -> dict:
         else:
             as_of = pd.Timestamp(plan["as_of_friday_close"])
             age_days = (pd.Timestamp(datetime.now().date()) - as_of).days
-            if age_days > 6:
+            if age_days > 4:
                 print(f"[Signals] Plan as_of={plan['as_of_friday_close']} is {age_days}d old -> refreshing S&P 500 data & 7-expert model...")
                 force_refresh = True
                 needs_score = True
@@ -308,9 +320,9 @@ def run_weekly_cycle(
     force_rebalance: bool = False,
     refresh_signals: bool = False,
     max_per_sector: int = 0,
-    no_trim_winners: bool = False,
-    tax_smart_366: bool = False,
-    tax_smart_min_days: int = 0,
+    no_trim_winners: bool = True,
+    tax_smart_366: bool = True,
+    tax_smart_min_days: int = 240,
 ) -> dict:
     if tax_smart_366:
         no_trim_winners = True
@@ -651,54 +663,68 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Preview Buy/Sell/Reinvest actions without writing to DB or Alpaca")
     parser.add_argument("--execute-alpaca", action="store_true", help="Submit live/paper BUY & SELL orders to Alpaca")
     parser.add_argument("--budget", type=float, default=DEFAULT_WEEKLY_BUDGET, help="Weekly new cash contribution in USD (default: $500)")
-    parser.add_argument("--rebalance", action="store_true", help="Force a 42-day Rank-Decay (> #11) + 20% Re-Equalization rebalance today")
+    parser.add_argument("--alloc", type=float, default=None, help="Legacy alias: per-stock dollar allocation (multiplied by 5 if passed)")
+    parser.add_argument("--rebalance", action="store_true", help="Force a 42-day Rank-Decay (> #11) + Reinvestment rebalance today")
     parser.add_argument("--refresh-signals", action="store_true", help="Refresh S&P 500 data + buyout screen and re-score all 7 ML/Neural models first")
     parser.add_argument("--max-per-sector", type=int, default=0, help="Optional sector cap (e.g., 2 = max 2 stocks / 40% per GICS sector; 0 = pure unconstrained)")
-    parser.add_argument("--no-trim-winners", action="store_true", help="Taxable-account mode: skip trimming oversized winners on 42d rebalances")
-    parser.add_argument("--tax-smart-366", action="store_true", help="Tax-Smart 366d Shield: keep -22% crash stop ON 24/7, hold profitable stale lots to 366+ days for Long-Term tax, cut losing stale lots at 42d")
-    parser.add_argument("--tax-smart-min-days", type=int, default=0, help="With --tax-smart-366: min days held before shielding a profitable stale lot to 366d (0 = all profitable lots; 240 = 8m+ finish-line winners)")
+    parser.add_argument("--no-trim-winners", action="store_true", default=True, help="Default ON for taxable accounts: skip trimming oversized healthy Top-11 winners")
+    parser.add_argument("--tax-smart-366", action="store_true", default=True, help="Default ON: keep -22% crash stop ON 24/7, shield mature profitable stale lots to 366+ days, cut losing stale lots at 42d")
+    parser.add_argument("--tax-smart-min-days", type=int, default=240, help="Min days held before shielding a profitable stale lot to Day 366 (default: 240 = #1 Finish-Line 8m+ Shield; 0 = all profitable lots)")
+    parser.add_argument("--ira-tax-blind", action="store_true", help="IRA/401k mode: disable 366d tax shield and enable 20%% winner trimming")
     args = parser.parse_args()
 
+    eff_budget = (args.alloc * TOP_K) if (args.alloc is not None) else args.budget
+    eff_tax_smart = False if args.ira_tax_blind else args.tax_smart_366
+    eff_no_trim = False if args.ira_tax_blind else args.no_trim_winners
+
     report = run_weekly_cycle(
-        weekly_budget=args.budget,
+        weekly_budget=eff_budget,
         dry_run=args.dry_run,
         execute_alpaca=args.execute_alpaca,
         force_rebalance=args.rebalance,
         refresh_signals=args.refresh_signals,
         max_per_sector=args.max_per_sector,
-        no_trim_winners=args.no_trim_winners,
-        tax_smart_366=args.tax_smart_366,
+        no_trim_winners=eff_no_trim,
+        tax_smart_366=eff_tax_smart,
         tax_smart_min_days=args.tax_smart_min_days,
     )
 
     mode_tag = "[DRY RUN PREVIEW]" if args.dry_run else "[LIVE RECORDED]"
     reb_tag = "42-DAY REBALANCE + WEEKLY DCA" if report["is_rebalance_day"] else f"WEEKLY DCA ({report['bdays_since_rebalance']}/{REBALANCE_TRADING_DAYS} trading days since rebalance)"
-    print(f"\n=== WALK-FORWARD ORTHO-HEPTA MONDAY REPORT ({report['date']}) {mode_tag} ===")
-    print(f"Signals Locked: {report['signal_as_of']} | Cycle: {reb_tag}")
-    print(f"New Cash: ${report['weekly_budget']:.2f} + Sold Proceeds Reinvested: ${report['reinvested_proceeds']:.2f} = Total Deployed: ${report['total_deployed']:.2f}")
+    tax_tag = f"Tax-Smart 366d Shield ON (min_days={args.tax_smart_min_days}, 31d wash guard)" if eff_tax_smart else "IRA Tax-Blind Mode"
+    lines_out = [
+        f"\n=== WALK-FORWARD ORTHO-HEPTA MONDAY REPORT ({report['date']}) {mode_tag} ===",
+        f"Signals Locked: {report['signal_as_of']} | Cycle: {reb_tag} | {tax_tag}",
+        f"New Cash: ${report['weekly_budget']:.2f} + Sold Proceeds Reinvested: ${report['reinvested_proceeds']:.2f} = Total Deployed: ${report['total_deployed']:.2f}",
+    ]
     if report["excluded_buyouts"]:
-        print(f"Auto-Excluded Pinned Merger Buyouts: {', '.join(report['excluded_buyouts'])}")
+        lines_out.append(f"Auto-Excluded Pinned Merger Buyouts: {', '.join(report['excluded_buyouts'])}")
 
-    print(f"\n1. SELL & REINVEST ACTIONS (TSL -22% / Buyout / Rank > #{KEEP_RANK_MAX}): {len(report['sells'])}")
+    lines_out.append(f"\n1. SELL & REINVEST ACTIONS (TSL -22% / Buyout / Rank > #{KEEP_RANK_MAX}): {len(report['sells'])}")
     if not report["sells"]:
-        print("   None — all open positions healthy inside stops & Keep-Cushion.")
+        lines_out.append("   None — all open positions healthy inside stops & Keep-Cushion.")
     for s in report["sells"]:
-        print(
+        lines_out.append(
             f"   SELL {s['ticker']:5s} [{s['reason']:18s}] | Rank #{s['live_rank']} | "
             f"Peak ${s['max_price']:.2f} -> Sell ${s['sell_price']:.2f} | {s['shares']:.4f} sh = ${s['proceeds']:.2f} (100% Reinvested)"
         )
 
-    print(f"\n2. BUY & REINVEST ORDERS (Top-{TOP_K} Targets): {len(report['buys'])}")
+    lines_out.append(f"\n2. BUY & REINVEST ORDERS (Top-{TOP_K} Targets): {len(report['buys'])}")
     for b in report["buys"]:
-        print(
+        lines_out.append(
             f"   BUY  {b['ticker']:5s} (Rank #{b['rank']:2d} | {b['company'][:24]:24s} | {b['sector'][:20]:20s}) "
             f"| Price ${b['price']:7.2f} | Invest ${b['cost']:6.2f} ({b['shares']:.4f} sh) | 22% Stop ${b['stop_22pct_price']:7.2f} [{b['reason']}]"
         )
 
     keep_str = ", ".join(f"#{k['rank']} {k['ticker']} (${k['price']:.2f})" for k in report["keep_cushion_6_to_11"])
-    print(f"\n3. KEEP-CUSHION HOLD ZONE (Ranks #6–#{KEEP_RANK_MAX} — Hold if already owned): {keep_str}")
+    lines_out.append(f"\n3. KEEP-CUSHION HOLD ZONE (Ranks #6–#{KEEP_RANK_MAX} — Hold if already owned): {keep_str}")
 
+    full_text = "\n".join(lines_out)
+    print(full_text)
     if not args.dry_run:
+        log_path = BASE_DIR / "monday_agent.log"
+        with log_path.open("a", encoding="utf-8") as lf:
+            lf.write(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {full_text}\n")
         sync_to_google_sheet()
 
 
