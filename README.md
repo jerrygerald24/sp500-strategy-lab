@@ -1,18 +1,19 @@
 # S&P 500 Autonomous Strategy & Walk-Forward ML Research Lab (`2000–2026`)
 
-An end-to-end Point-in-Time S&P 500 backtesting engine, autonomous ML hypothesis lab (**3,271 total simulations** across 3 research phases), interactive web dashboard (`FastAPI` + `Chart.js`), and live weekly `$500` execution & quarterly auditing system.
+An end-to-end Point-in-Time S&P 500 backtesting engine, autonomous ML hypothesis lab (**4,767 total simulations** across 4 research phases), interactive web dashboard (`FastAPI` + `Chart.js`), and live weekly `$500` execution & quarterly auditing system.
 
 > **For AI Agents & Collaborators:** Read **[AGENTS.md](./AGENTS.md)** first for the complete architecture contract, data-hygiene invariants, schema map, and source-of-truth file hierarchy.
 
 ---
 
-## 1. Three-Phase Research Chronology (`3,271` Total Simulations)
+## 1. Four-Phase Research Chronology (`4,767` Total Simulations)
 
 | Phase | Simulations | Universe & Contribution Setup | Key Discovery / Outcome | Canonical Data & Report Files |
 |---|---:|---|---|---|
 | **Phase 1: Unfiltered Discovery Archive** | `946` | Survivorship-inclusive S&P history (`$500/wk`) | Uncovered pre-S&P micro-cap anomaly distortion (`AXON, MNST, NVDA, TSLA, DECK, ODFL` before S&P 500 inclusion). Led directly to strict Point-in-Time `Date added` masking, `$12` buy floor, and `Ex-Top-2` outlier-stripped scoring. | `results/run1_unfiltered_archive/` |
 | **Phase 2: 6-Hour Autonomous Clean PIT Edison Lab** | `2,145` *(Waves 1–89)* | `304` verified Point-in-Time S&P 500 stocks, Flat `$500/wk`, causal ML train `<= 2016-09-30`, Validation `2017–2022`, Unseen Vault `2023–2026` + `22` sliding 5-yr windows | Tested heuristics, selling science, behavioral anti-patterns, LightGBM, HistGB, WIC macro context, and PyTorch VSN-GRN. Crowned **Sim `#1766`: `Orthogonal Hepta-Consensus [Mean-0.30*Std, 0-Lag 42d, k=5, Keep2.2x, TSL22%]`** (`Score 122.97`, `+75.79%` Vault Ex-Top-2 ROI, `-21.5%` OOS MaxDD, `95.5%` 5-Yr Win Rate). | `results/lab_experiments.jsonl`<br>`results/lab_notebook.jsonl`<br>[LAB_2PAGER_PLAIN_ENGLISH.md](./LAB_2PAGER_PLAIN_ENGLISH.md)<br>[LAB_FINAL_REPORT.md](./LAB_FINAL_REPORT.md) |
 | **Phase 3: Real-World `$50 → $500` Ramp + `537`-Stock Expanding Walk-Forward + Buyout Scrub *(Current Production)*** | `180` *(60 configs × 3 schedules)* | **`537` verified Point-in-Time S&P 500 stocks** (`503` current + `34` former, including `NVDA, TSLA, AMD, ENPH, LLY, PLTR`) refreshed through **`2026-11-27`**, delisted flat-fills & pinned cash-buyouts scrubbed, Expanding Walk-Forward (`2016 → 2018 → 2020 → 2022 → 2024 → Aug 2026`), tested on **`$50 (2000) → $500 (2027)`** exponential & linear ramps vs. flat `$500/wk` | **100% Algorithm Convergence** across all 3 contribution schedules & **37/37 (`100%`)** neighbor grid runs beating S&P 500 (`26.18%` XIRR on `[k=5, 42d, Keep2.2x, TSL22%]`, `-24.57%` Modern MaxDD, `+172.38%` Modern Ex-Top-2 ROI). Locked **Monday Nov 30, 2026's `$500` Buy/Sell/Reinvest Plan** & **Quarterly Scorecard**. | `results/ramp_50_to_500_study.json`<br>`results/monday_500_live_plan.json`<br>`results/live_forward_ledger.jsonl`<br>[MONDAY_500_LIVE_PLAN.md](./MONDAY_500_LIVE_PLAN.md)<br>[QUARTERLY_SCORECARD.md](./QUARTERLY_SCORECARD.md) |
+| **Phase 4: 22-Window Rolling Top-5 Evolution (`2000–05` → `2021–26`) & Out-of-Sample Ride-Top-5 Meta-Portfolio** | `1,496` *(68 models × 22 windows)* | `537` PIT S&P 500 stocks, `$50 → $500` ramp, `13` strictly causal Walk-Forward checkpoints (`2001 → 2024`, zero lookahead in any window), plus continuous `2006–2026` Out-of-Sample rotation (`W(t)` Top-5 trades `Year t+1`) | Showed exact 3-era evolution from early Macro/Heuristics (`2000–07`) → GBDT Trees (`2004–15`) → Multi-Model Ensembles (`2013–26`). On `2006–2026` (`$252k` in), Riding Prior Top-5 grew to **`$1.35M–$2.08M`** vs S&P's `$617k`, while holding Static Causal **`WF Ortho-Hepta [k=5, 42d, TSL22%]`** grew to **`$2.13M` (`21.63%` XIRR)** with the lowest winner MaxDD (**`-33.72%`**). | `results/rolling_5yr_evolution.json`<br>`evolution.html` (`/evolution`)<br>[ROLLING_5YR_EVOLUTION_REPORT.md](./ROLLING_5YR_EVOLUTION_REPORT.md) |
 
 ---
 
