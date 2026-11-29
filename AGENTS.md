@@ -10,6 +10,7 @@ Welcome! If you are an AI agent picking up this repository in a new session, **r
    - **Data Refresh & Merger/Buyout Screen:** `refresh_sp500_and_buyouts.py` → builds `data/sp500_pit_500_fresh.pkl` (`537` Point-in-Time S&P 500 stocks through `2026-11-27`), `data/live_vix_2026.pkl`, and `data/buyout_screen_2026.json`.
    - **Walk-Forward + `$50 → $500` Real-World Ramp Engine (`180` sims):** `run_ramp_and_walkforward_study.py` → outputs `results/ramp_50_to_500_study.json` and `results/monday_500_live_plan.json` (also synced to `results/model_predictions_2026.json` for `/lab`).
    - **Live Monday Playbook & Sell/Reinvest Rules:** `MONDAY_500_LIVE_PLAN.md`.
+   - **Live Portfolio Execution & 4-Trigger Sell/Reinvest Tracker (`portfolio.db` + Alpaca):** `portfolio_tracker.py`, `portfolio.html`, and `monday_picks.py` (uses `results/monday_500_live_plan.json` `all_ranked` `1..492` table to enforce `-22%` trailing stops, buyout exits, `42d` Rank `>#11` decay exits, and `20%` slot re-equalization).
    - **Live Forward Cohort Ledger & Quarterly Scorecard:** `quarterly_audit.py` → `results/live_forward_ledger.jsonl` & `QUARTERLY_SCORECARD.md`.
 2. **Completed 6-Hour Autonomous Edison Lab (Phase 2 — `2,145` Clean PIT Sims):**
    - **Engine & Waves:** `lab_engine.py`, `run_edison_lab.py`, and `wave_scientist_pit_01..12*.py`.
