@@ -38,7 +38,8 @@ An end-to-end Point-in-Time S&P 500 backtesting engine, autonomous ML hypothesis
 - `quarterly_audit.py` — Records pre-Monday `$500` cohorts into `results/live_forward_ledger.jsonl` (`--record`) and grades live return vs. `SPY` & `RSP` plus `-22%` trailing stop alerts (`QUARTERLY_SCORECARD.md`).
 - `server.py` & `lab.html` — FastAPI server (`http://127.0.0.1:8000/lab`) serving both Phase 2 (`2,145` Edison Lab runs with Plain-English Strategy Decoder) and Phase 3 (`180` `$50 → $500` Walk-Forward Ramp runs + Live Monday `$500` Plan).
 - `lab_engine.py`, `run_edison_lab.py`, `wave_scientist_pit_01..12*.py` — Phase 2 autonomous 6-hour Edison Lab engine and 12 Scientist hypothesis modules.
-- `portfolio_tracker.py` & `portfolio.html` — Local SQLite (`portfolio.db`) lot tracker with ethical ticker exclusions.
+- `portfolio_tracker.py` & `portfolio.html` — Live weekly execution & SQLite (`portfolio.db`) lot tracker implementing the complete **Walk-Forward Ortho-Hepta `[k=5, 42d, Keep 2.2x, TSL 22%]` Buy + Hold-Cushion + Sell + Reinvest Engine** (with `--dry-run`, `--rebalance`, `--refresh-signals`, `--execute-alpaca`, and ethical/buyout exclusions).
+- `monday_picks.py` — Automated Monday `$500` HTML sheet generator (`monday_picks.html`) synced safely via `.env` without touching `index.html`.
 - `push_to_github.py` — Syncs code, reports, and `<45 MB` JSON/JSONL results to GitHub via REST API (`data/` `.pkl` caches and `.env` are excluded).
 
 ### Executive Reports & Playbooks
