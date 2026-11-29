@@ -2,48 +2,62 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Live Weekly Portfolio — Top 5 + Bottom 5 (60% TSL)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Portfolio — Walk-Forward Ortho-Hepta [k=5, 42d, Keep 2.2x, TSL 22%]</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #0f172a; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px; background: #0b1120; color: #f8fafc; }
+        .container { max-width: 1400px; margin: 0 auto; }
         .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
-        .nav a { text-decoration: none; color: #0284c7; font-weight: 600; margin-left: 16px; }
-        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
-        .card { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-        .card .lbl { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
-        .card .val { font-size: 22px; font-weight: 700; margin-top: 4px; }
-        .panel { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; overflow-x: auto; }
+        .nav a { text-decoration: none; color: #38bdf8; font-weight: 600; margin-left: 16px; font-size: 13.5px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .card { background: #111827; border: 1px solid #1f2937; padding: 15px 16px; border-radius: 12px; }
+        .card .lbl { font-size: 11.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+        .card .val { font-size: 22px; font-weight: 700; margin-top: 5px; color: #f8fafc; }
+        .card .sub { font-size: 12px; color: #64748b; margin-top: 4px; }
+        .panel { background: #111827; border: 1px solid #1f2937; padding: 18px; border-radius: 12px; margin-bottom: 18px; overflow-x: auto; }
+        h3 { margin: 0 0 10px 0; font-size: 15.5px; color: #f1f5f9; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
-        th { background: #f1f5f9; font-weight: 600; color: #334155; }
-        .pos { color: #16a34a; font-weight: 600; }
-        .neg { color: #e11d48; font-weight: 600; }
-        .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-        .open { background: #dcfce7; color: #166534; }
-        .sold { background: #fee2e2; color: #991b1b; }
+        th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1f2937; }
+        th { background: #0f172a; font-weight: 600; color: #94a3b8; white-space: nowrap; }
+        .pos { color: #4ade80; font-weight: 600; }
+        .neg { color: #f87171; font-weight: 600; }
+        .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; display: inline-block; }
+        .open { background: #052e16; color: #4ade80; border: 1px solid #166534; }
+        .sold { background: #450a0a; color: #fca5a5; border: 1px solid #991b1b; }
+        .keep { background: #0c4a6e; color: #7dd3fc; border: 1px solid #0284c7; }
+        .warn { background: #422006; color: #fde047; border: 1px solid #a16207; }
+        .chip { display: inline-block; padding: 3px 9px; margin: 2px 4px 2px 0; border-radius: 6px; background: #0f172a; border: 1px solid #334155; color: #7dd3fc; font-size: 12px; font-weight: 600; }
     </style>
 </head>
 <body>
+<div class="container">
     <div class="header">
         <div>
-            <h2 style="margin:0;">Live Weekly Portfolio</h2>
-            <div style="color:#64748b; font-size:13px;">Weekly Monday Top 5 + Bottom 5 (All S&amp;P 500, 60% Trailing Stop-Loss)</div>
+            <h2 style="margin:0 0 4px 0;">💼 Live Weekly Portfolio — Walk-Forward Ortho-Hepta</h2>
+            <div style="color:#94a3b8; font-size:13px;">Production Engine: <strong>Top-5 ($100 × 5/wk)</strong> · <strong>42-Day Rebalance</strong> · <strong>Keep 2.2× Cushion (Ranks #1–#11)</strong> · <strong>-22% Trailing Disaster Stop + Reinvest</strong></div>
         </div>
         <div class="nav">
-            <a href="/">← Strategy Lab</a>
-            <a href="/sell-strategy">Sell Strategy</a>
+            <a href="/lab">🔬 Research Lab (2,325 Sims)</a>
+            <a href="/">📊 Strategy Simulator</a>
+            <a href="/sell-strategy">🛡️ Exit Research</a>
         </div>
     </div>
 
     <div class="cards" id="cards"></div>
 
+    <div class="panel" id="nextMondayPanel" style="border-color:#22c55e55;">
+        <h3 style="color:#4ade80;">🛒 Active Monday $500 Target Basket &amp; Keep-Cushion Watchlist</h3>
+        <div id="nextMondayBox" style="font-size:13px; color:#cbd5e1;">Loading live Monday model signals...</div>
+    </div>
+
     <div class="panel">
-        <h3 style="margin-top:0;">Holdings &amp; Closed Lots</h3>
+        <h3>📦 Open Holdings &amp; Closed Lots (`portfolio.db`)</h3>
         <table>
             <thead>
                 <tr>
-                    <th>Buy Date</th><th>Bucket</th><th>Ticker</th><th>Shares</th>
-                    <th>Buy Price</th><th>Peak Price</th><th>Current / Sell</th><th>Value ($)</th>
-                    <th>% Appreciation</th><th>Status</th><th>Sell Date</th>
+                    <th>Buy Date</th><th>Model Bucket</th><th>Ticker</th><th>Live Rank</th><th>Shares</th>
+                    <th>Buy Price</th><th>Peak Close</th><th>-22% Stop</th><th>Current / Sell</th><th>Value ($)</th>
+                    <th>Return %</th><th>Status / Exit Reason</th>
                 </tr>
             </thead>
             <tbody id="lots-body"></tbody>
@@ -51,57 +65,91 @@
     </div>
 
     <div class="panel">
-        <h3 style="margin-top:0;">Transactions Ledger</h3>
+        <h3>📜 Transactions &amp; Reinvestment Ledger</h3>
         <table>
             <thead>
                 <tr>
                     <th>Date</th><th>Bucket</th><th>Ticker</th><th>Action</th>
-                    <th>Shares</th><th>Price</th><th>Total Value</th>
+                    <th>Shares</th><th>Price</th><th>Total Value</th><th>Rule / Trigger</th>
                 </tr>
             </thead>
             <tbody id="tx-body"></tbody>
         </table>
     </div>
+</div>
 
-    <script>
-        async function loadPortfolio() {
-            const res = await fetch('/api/portfolio');
-            const data = await res.json();
-            const s = data.summary;
-            document.getElementById('cards').innerHTML = `
-                <div class="card"><div class="lbl">Total Invested</div><div class="val">$${s.total_invested.toLocaleString()}</div></div>
-                <div class="card"><div class="lbl">Portfolio Value</div><div class="val">$${s.current_value.toLocaleString()}</div></div>
-                <div class="card"><div class="lbl">Net Profit</div><div class="val ${s.profit >= 0 ? 'pos' : 'neg'}">$${s.profit.toLocaleString()} (${s.roi_pct}%)</div></div>
-                <div class="card"><div class="lbl">Open / Sold Lots</div><div class="val">${s.open_count} / ${s.sold_count}</div></div>
+<script>
+    async function loadPortfolio() {
+        const res = await fetch('/api/portfolio');
+        const data = await res.json();
+        const s = data.summary;
+        const rebText = s.last_rebalance_date ? `Last 42d Rebal: ${s.last_rebalance_date}` : 'Ready for Week 1 Monday Buy';
+        document.getElementById('cards').innerHTML = `
+            <div class="card"><div class="lbl">Total Cash Invested</div><div class="val">$${Number(s.total_invested || 0).toLocaleString()}</div><div class="sub">${rebText}</div></div>
+            <div class="card"><div class="lbl">Current Open Value</div><div class="val">$${Number(s.open_value || 0).toLocaleString()}</div><div class="sub">Closed Proceeds: $${Number(s.sold_proceeds || 0).toLocaleString()}</div></div>
+            <div class="card"><div class="lbl">Net Profit / ROI</div><div class="val ${s.profit >= 0 ? 'pos' : 'neg'}">$${Number(s.profit || 0).toLocaleString()} (${s.roi_pct}%)</div><div class="sub">Includes reinvested exits</div></div>
+            <div class="card"><div class="lbl">Open / Closed Lots</div><div class="val">${s.open_count} / ${s.sold_count}</div><div class="sub">Stop Parachute: -22% from peak</div></div>
+        `;
+
+        const mp = data.monday_plan || {};
+        if (mp.top_15_ranked && mp.top_15_ranked.length) {
+            const top5 = mp.top_15_ranked.slice(0, 5);
+            const keep6 = mp.top_15_ranked.slice(5, 11);
+            document.getElementById('nextMondayBox').innerHTML = `
+                <div style="margin-bottom:8px; color:#94a3b8; font-size:12.5px;">Signals Locked: <strong>${mp.as_of_friday_close}</strong> for Session <strong>${mp.for_monday_session}</strong> | VIX: ${mp.vix} | Breadth200: ${mp.breadth_200_pct}%</div>
+                <div style="margin-bottom:10px;">
+                    ${top5.map(p => `<span class="chip" style="border-color:#22c55e66; color:#4ade80;">#${p.rank} ${p.ticker} ($${Number(p.close_price || p.close_price_2026_11_27).toFixed(2)} · Buy $100 · Stop $${Number(p.stop_loss_22pct_price).toFixed(2)})</span>`).join('')}
+                </div>
+                <div style="font-size:12px; color:#94a3b8;">
+                    <strong>Keep 2.2× Hold Cushion (#6–#11 — Hold if owned):</strong>
+                    ${keep6.map(k => `<span class="chip">#${k.rank} ${k.ticker} ($${Number(k.close_price || k.close_price_2026_11_27).toFixed(2)})</span>`).join('')}
+                </div>
             `;
-            document.getElementById('lots-body').innerHTML = data.lots.map(l => `
-                <tr>
-                    <td>${l.buy_date}</td>
-                    <td>${l.bucket}</td>
-                    <td><strong>${l.ticker}</strong></td>
-                    <td>${Number(l.shares).toFixed(6)}</td>
-                    <td>$${Number(l.buy_price).toFixed(2)}</td>
-                    <td>$${Number(l.max_price).toFixed(2)}</td>
-                    <td>$${Number(l.status === 'SOLD' ? l.sell_price : l.current_price).toFixed(2)}</td>
-                    <td><strong>$${(Number(l.shares) * Number(l.status === 'SOLD' ? l.sell_price : l.current_price)).toFixed(2)}</strong></td>
-                    <td class="${l.appreciation_pct >= 0 ? 'pos' : 'neg'}">${Number(l.appreciation_pct).toFixed(2)}%</td>
-                    <td><span class="badge ${l.status === 'OPEN' ? 'open' : 'sold'}">${l.status}</span></td>
-                    <td>${l.sell_date || ''}</td>
-                </tr>
-            `).join('');
-            document.getElementById('tx-body').innerHTML = data.transactions.map(t => `
+        }
+
+        if (!data.lots.length) {
+            document.getElementById('lots-body').innerHTML = `<tr><td colspan="12" style="color:#94a3b8; text-align:center; padding:18px;">Clean slate ready for Monday! Run <code>python portfolio_tracker.py --dry-run</code> to preview or <code>python portfolio_tracker.py</code> on Monday to execute &amp; log your first $500 cohort.</td></tr>`;
+        } else {
+            document.getElementById('lots-body').innerHTML = data.lots.map(l => {
+                const rk = Number(l.live_rank || 0);
+                const rkBadge = rk > 0 ? `<span class="badge ${rk <= 5 ? 'open' : (rk <= 11 ? 'keep' : 'warn')}">#${rk} ${rk <= 11 ? 'KEEP' : 'DECAY'}</span>` : '—';
+                const stopP = l.stop_price ? '$' + Number(l.stop_price).toFixed(2) : '$' + (Number(l.max_price) * 0.78).toFixed(2);
+                const statusTxt = l.status === 'OPEN' ? 'OPEN' : `SOLD (${l.sell_reason || 'EXIT'} on ${l.sell_date || ''})`;
+                return `
+                    <tr>
+                        <td>${l.buy_date}</td>
+                        <td>${l.bucket}</td>
+                        <td><strong>${l.ticker}</strong></td>
+                        <td>${rkBadge}</td>
+                        <td>${Number(l.shares).toFixed(4)}</td>
+                        <td>$${Number(l.buy_price).toFixed(2)}</td>
+                        <td>$${Number(l.max_price).toFixed(2)}</td>
+                        <td style="color:#f87171;">${stopP}</td>
+                        <td>$${Number(l.status === 'SOLD' ? l.sell_price : l.current_price).toFixed(2)}</td>
+                        <td><strong>$${(Number(l.shares) * Number(l.status === 'SOLD' ? l.sell_price : l.current_price)).toFixed(2)}</strong></td>
+                        <td class="${l.appreciation_pct >= 0 ? 'pos' : 'neg'}">${Number(l.appreciation_pct).toFixed(2)}%</td>
+                        <td><span class="badge ${l.status === 'OPEN' ? 'open' : 'sold'}">${statusTxt}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('tx-body').innerHTML = data.transactions.length
+            ? data.transactions.map(t => `
                 <tr>
                     <td>${t.tx_date}</td>
                     <td>${t.bucket}</td>
                     <td><strong>${t.ticker}</strong></td>
                     <td><span class="badge ${t.action === 'BUY' ? 'open' : 'sold'}">${t.action}</span></td>
-                    <td>${Number(t.shares).toFixed(6)}</td>
+                    <td>${Number(t.shares).toFixed(4)}</td>
                     <td>$${Number(t.price).toFixed(2)}</td>
                     <td>$${Number(t.total_value).toFixed(2)}</td>
+                    <td style="color:#94a3b8;">${t.reason || '—'}</td>
                 </tr>
-            `).join('');
-        }
-        window.onload = loadPortfolio;
-    </script>
+            `).join('')
+            : `<tr><td colspan="8" style="color:#94a3b8; text-align:center; padding:14px;">No transactions recorded yet in clean Phase-3 ledger.</td></tr>`;
+    }
+    window.onload = loadPortfolio;
+</script>
 </body>
 </html>
