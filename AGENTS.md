@@ -1,14 +1,15 @@
 # AGENTS.md — Continuity & Quantitative Integrity Guide for AI Agents
 
-Welcome! If you are an AI agent picking up this repository in a new session, **read this file before inspecting code or running backtests** so you have full context across all **3,271 simulations** and do not get misled by early Phase-1 prototype files.
+Welcome! If you are an AI agent picking up this repository in a new session, **read this file before inspecting code or running backtests** so you have full context across all **4,767 simulations** (`946` Phase 1 + `2,145` Phase 2 + `180` Phase 3 + `1,496` Phase 4 Rolling Evolution) and do not get misled by early Phase-1 prototype files.
 
 ---
 
 ## 1. Source-of-Truth Hierarchy (What Is Current vs. Historical)
 
-1. **Current Production Pipeline (Phase 3 — Nov 28, 2026):**
+1. **Current Production Pipeline & Rolling Evolution Study (Phases 3 & 4 — Nov 28, 2026):**
    - **Data Refresh & Merger/Buyout Screen:** `refresh_sp500_and_buyouts.py` → builds `data/sp500_pit_500_fresh.pkl` (`537` Point-in-Time S&P 500 stocks through `2026-11-27`), `data/live_vix_2026.pkl`, and `data/buyout_screen_2026.json`.
    - **Walk-Forward + `$50 → $500` Real-World Ramp Engine (`180` sims):** `run_ramp_and_walkforward_study.py` → outputs `results/ramp_50_to_500_study.json` and `results/monday_500_live_plan.json` (also synced to `results/model_predictions_2026.json` for `/lab`).
+   - **22-Window Rolling Top-5 Model Evolution & Out-of-Sample Ride-Top-5 Engine (`1,496` sims):** `run_rolling_evolution_study.py` → outputs `results/rolling_5yr_evolution.json`, `ROLLING_5YR_EVOLUTION_REPORT.md`, and powers `evolution.html` (`/evolution` & `/api/lab/rolling-evolution`).
    - **Live Monday Playbook & Sell/Reinvest Rules:** `MONDAY_500_LIVE_PLAN.md`.
    - **Live Portfolio Execution & 4-Trigger Sell/Reinvest Tracker (`portfolio.db` + Alpaca):** `portfolio_tracker.py`, `portfolio.html`, and `monday_picks.py` (uses `results/monday_500_live_plan.json` `all_ranked` `1..492` table to enforce `-22%` trailing stops, buyout exits, `42d` Rank `>#11` decay exits, and `20%` slot re-equalization).
    - **Live Forward Cohort Ledger & Quarterly Scorecard:** `quarterly_audit.py` → `results/live_forward_ledger.jsonl` & `QUARTERLY_SCORECARD.md`.
