@@ -1,33 +1,68 @@
 """
-Weekly S&P 500 Top 5 + Bottom 5 Portfolio Tracker
-- Maintains local SQLite database (portfolio.db)
-- Evaluates 60% Trailing Stop-Loss from post-buy max price
-- Picks weekly Top 5 Gainers + Bottom 5 Losers across S&P 500
-- Syncs Lots & Transactions to Google Sheets (when google_credentials.json is present)
+Live S&P 500 Walk-Forward Orthogonal Hepta-Consensus Portfolio Tracker (`portfolio_tracker.py`).
+
+Implements the exact Phase-3 Production Buy + Hold-Cushion + Sell + Reinvest Engine:
+  - Model: Walk-Forward 7-Expert Tree + PyTorch VSN-GRN Consensus [Mean - 0.30*Std, k=5, 42d, Keep 2.2x, TSL 22%]
+  - Buying Rule: Weekly $500 ($100 x 5 base + 100% of any stop-loss / rank-decay / buyout sale proceeds), $12 min price floor, ethical & merger-arb buyout exclusions.
+  - 4-Trigger Selling & Reinvestment Engine:
+      1. -22% Trailing Disaster Stop (checked EVERY run from post-buy peak close -> sold & reinvested into active Top-5)
+      2. Merger-Arb / Pinned Cash-Buyout or Delisting Exit (30d high-low range < 3.2% or 20d vol < 6.8% -> sold & reinvested)
+      3. 42-Trading-Day (~2-Month) Rank-Decay Exit (Keep 2.2x = Ranks #1..#11 kept; Rank #12+ sold & 100% reinvested)
+      4. 42-Trading-Day Winner Trim / 20% Slot Re-Equalization (optional --no-trim-winners flag for taxable accounts)
+  - Supports --dry-run preview, SQLite lot/transaction tracking (portfolio.db), Alpaca Paper/Live execution (--execute-alpaca), Quarterly Scorecard sync, and Google Sheets sync.
 """
+from __future__ import annotations
+
 import argparse
+import json
+import math
 import os
 import sqlite3
+import subprocess
+import sys
 from datetime import datetime
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yfinance as yf
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "portfolio.db"
-MATRIX_PKL = BASE_DIR / "data" / "sp500_10yr_matrix.pkl"
+PLAN_JSON = BASE_DIR / "results" / "monday_500_live_plan.json"
 CREDS_PATH = BASE_DIR / "google_credentials.json"
 DEFAULT_SHEET_NAME = os.environ.get("GOOGLE_SHEET_NAME", "SP500_Weekly_Portfolio")
-TRAILING_STOP_PCT = 0.60
-ALLOC_PER_STOCK = 50.0  # $50 per stock ($250 Top 5 + $250 Bottom 5 = $500/week)
+
+# Core Quantitative Parameters (Sim #1766 / Phase-3 Run #97 Production Spec)
+TOP_K = 5
+KEEP_MULTIPLIER = 2.2
+KEEP_RANK_MAX = int(round(TOP_K * KEEP_MULTIPLIER))  # Top 11 Hold Cushion
+REBALANCE_TRADING_DAYS = 42                          # ~2 months (8-9 weeks)
+TRAILING_STOP_PCT = 0.22                             # -22% disaster stop from post-buy peak close
+MIN_BUY_PRICE = 12.00                                # $12 minimum stock price floor
+MIN_ORDER_USD = 12.00                                # $12 minimum trade ticket
+DEFAULT_WEEKLY_BUDGET = 500.0                        # $500/week ($100 x 5)
+
+# Ethical exclusions (cannabis, tobacco, alcohol)
+EXCLUDED_TICKERS = {
+    "TLRY", "CGC", "ACB", "CRON", "SNDL", "OGI",
+    "MO", "PM", "BTI", "STZ", "BF-B", "TAP", "SAM", "DEO",
+}
 
 
 def get_alpaca_client():
-    """Return an Alpaca TradingClient using env vars or Windows User registry, or None if not configured."""
+    """Return an Alpaca TradingClient using .env, env vars, or Windows User registry, or None if not configured."""
+    env_path = BASE_DIR / ".env"
+    if env_path.exists():
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip())
+
     ak = os.environ.get("ALPACA_API_KEY")
     sk = os.environ.get("ALPACA_SECRET_KEY")
-    paper_str = os.environ.get("ALPACA_PAPER", "false")
+    paper_str = os.environ.get("ALPACA_PAPER", "true")
     if (not ak or not sk) and os.name == "nt":
         try:
             import winreg
@@ -60,7 +95,10 @@ def init_db(conn: sqlite3.Connection) -> None:
             status TEXT NOT NULL DEFAULT 'OPEN',
             sell_date TEXT,
             sell_price REAL,
-            appreciation_pct REAL NOT NULL DEFAULT 0.0
+            appreciation_pct REAL NOT NULL DEFAULT 0.0,
+            sell_reason TEXT DEFAULT '',
+            live_rank INTEGER DEFAULT 0,
+            stop_price REAL DEFAULT 0.0
         )
     """)
     conn.execute("""
@@ -72,166 +110,489 @@ def init_db(conn: sqlite3.Connection) -> None:
             action TEXT NOT NULL,
             shares REAL NOT NULL,
             price REAL NOT NULL,
-            total_value REAL NOT NULL
+            total_value REAL NOT NULL,
+            reason TEXT DEFAULT ''
         )
     """)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS tracker_state (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        )
+    """)
+    # Safe column migrations for any older DB files
+    lot_cols = {r[1] for r in conn.execute("PRAGMA table_info(lots)").fetchall()}
+    if "sell_reason" not in lot_cols:
+        conn.execute("ALTER TABLE lots ADD COLUMN sell_reason TEXT DEFAULT ''")
+    if "live_rank" not in lot_cols:
+        conn.execute("ALTER TABLE lots ADD COLUMN live_rank INTEGER DEFAULT 0")
+    if "stop_price" not in lot_cols:
+        conn.execute("ALTER TABLE lots ADD COLUMN stop_price REAL DEFAULT 0.0")
+
+    tx_cols = {r[1] for r in conn.execute("PRAGMA table_info(transactions)").fetchall()}
+    if "reason" not in tx_cols:
+        conn.execute("ALTER TABLE transactions ADD COLUMN reason TEXT DEFAULT ''")
     conn.commit()
 
 
-EXCLUDED_TICKERS = {"TLRY", "CGC", "ACB", "CRON", "SNDL", "OGI", "MO", "PM", "BTI", "STZ", "BF-B", "TAP", "SAM", "DEO"}
-EXCLUDED_KEYWORDS = ("cannabis", "marijuana", "tobacco", "distillers", "brewers", "vintners")
+def _get_state(conn: sqlite3.Connection, key: str, default: str = "") -> str:
+    row = conn.execute("SELECT value FROM tracker_state WHERE key = ?", (key,)).fetchone()
+    return str(row[0]) if row else default
 
 
-def get_sp500_tickers() -> list[str]:
-    """Fetch the current live S&P 500 constituent list from Wikipedia, excluding recreational drug/tobacco/alcohol stocks."""
-    import io
-    import urllib.request
-    url = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        tables = pd.read_html(io.StringIO(resp.read().decode("utf-8")))
-    df = tables[0]
-    text_cols = (df["Security"].astype(str) + " " + df["GICS Sub-Industry"].astype(str)).str.lower()
-    mask = ~text_cols.apply(lambda s: any(kw in s for kw in EXCLUDED_KEYWORDS))
-    tickers = df.loc[mask, "Symbol"].astype(str).str.replace(".", "-", regex=False).tolist()
-    return sorted(t for t in set(tickers) if t not in EXCLUDED_TICKERS)
+def _set_state(conn: sqlite3.Connection, key: str, value: str) -> None:
+    conn.execute(
+        "INSERT INTO tracker_state (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+        (key, value),
+    )
 
 
-def fetch_recent_prices(tickers: list[str], period: str = "1mo") -> pd.DataFrame:
-    data = yf.download(tickers, period=period, interval="1d", progress=False, auto_adjust=True, threads=True)
-    if isinstance(data.columns, pd.MultiIndex):
-        closes = data["Close"]
+def load_or_refresh_hepta_plan(force_refresh: bool = False) -> dict:
+    """Load `results/monday_500_live_plan.json`, refreshing data + 7-expert rankings if requested or stale."""
+    needs_score = force_refresh or (not PLAN_JSON.exists())
+    plan = {}
+    if PLAN_JSON.exists() and not force_refresh:
+        plan = json.loads(PLAN_JSON.read_text(encoding="utf-8"))
+        if "all_ranked" not in plan:
+            needs_score = True
+        else:
+            as_of = pd.Timestamp(plan["as_of_friday_close"])
+            age_days = (pd.Timestamp(datetime.now().date()) - as_of).days
+            if age_days > 6:
+                print(f"[Signals] Plan as_of={plan['as_of_friday_close']} is {age_days}d old -> refreshing S&P 500 data & 7-expert model...")
+                force_refresh = True
+                needs_score = True
+
+    if force_refresh:
+        subprocess.run([sys.executable, str(BASE_DIR / "refresh_sp500_and_buyouts.py")], check=True)
+    if needs_score:
+        subprocess.run([sys.executable, str(BASE_DIR / "run_ramp_and_walkforward_study.py"), "--live-only"], check=True)
+        plan = json.loads(PLAN_JSON.read_text(encoding="utf-8"))
+
+    return plan
+
+
+def fetch_live_market_snapshot(tickers: list[str]) -> tuple[dict[str, float], set[str]]:
+    """
+    Fetch recent ~45 trading days of unadjusted Close/High/Low prices to:
+      1. Get latest tradable price per ticker
+      2. Detect any newly-pinned cash-buyout stocks (30d high-low range < 3.2% or 20d ann vol < 6.8%)
+    """
+    if not tickers:
+        return {}, set()
+    dl = yf.download(sorted(set(tickers)), period="3mo", interval="1d", progress=False, auto_adjust=False, threads=True)
+    if dl.empty:
+        return {}, set()
+
+    if isinstance(dl.columns, pd.MultiIndex):
+        closes = dl["Close"]
+        highs = dl["High"] if "High" in dl else closes
+        lows = dl["Low"] if "Low" in dl else closes
     else:
-        closes = data
-    closes = closes.dropna(thresh=max(1, int(len(closes.columns) * 0.5)))
-    return closes
+        closes = dl[["Close"]].rename(columns={"Close": tickers[0]}) if "Close" in dl else dl
+        highs = closes
+        lows = closes
+
+    latest_prices: dict[str, float] = {}
+    live_pinned_buyouts: set[str] = set()
+
+    for sym in tickers:
+        if sym not in closes:
+            continue
+        s = closes[sym].dropna()
+        if s.empty:
+            continue
+        # Guard against frozen post-delisting flat-fill (>=8 identical closes at tail)
+        if len(s) >= 8 and float(s.iloc[-8:].max() - s.iloc[-8:].min()) == 0.0:
+            continue
+        last_p = float(s.iloc[-1])
+        if last_p <= 0 or not math.isfinite(last_p):
+            continue
+        latest_prices[sym] = last_p
+
+        if len(s) >= 30:
+            h30 = float(highs[sym].dropna().iloc[-30:].max()) if sym in highs else float(s.iloc[-30:].max())
+            l30 = float(lows[sym].dropna().iloc[-30:].min()) if sym in lows else float(s.iloc[-30:].min())
+            rng_30d = (h30 - l30) / last_p if last_p > 0 else 1.0
+            vol_20d = float(s.pct_change().iloc[-20:].std() * math.sqrt(252.0))
+            if rng_30d < 0.032 or vol_20d < 0.068:
+                live_pinned_buyouts.add(sym)
+
+    return latest_prices, live_pinned_buyouts
 
 
-def run_weekly_cycle(alloc_per_stock: float = ALLOC_PER_STOCK, dry_run: bool = False, execute_alpaca: bool = False) -> dict:
+def select_target_top5(
+    all_ranked: list[dict],
+    kept_tickers: list[str],
+    excluded_today: set[str],
+    live_prices: dict[str, float],
+    max_per_sector: int = 0,
+) -> list[dict]:
+    """
+    Build the 5 active target holdings:
+      1. Retain surviving currently-owned tickers still inside Keep-Cushion Ranks #1..#11 (ordered by best rank).
+      2. Fill remaining slots up to k=5 from highest-ranked eligible S&P 500 stocks (#1, #2, ...).
+    """
+    by_ticker = {r["ticker"]: r for r in all_ranked}
+    chosen: list[dict] = []
+    sector_counts: dict[str, int] = {}
+
+    # Step 1: Keep surviving winners inside Ranks #1..#11
+    kept_sorted = sorted(
+        [t for t in kept_tickers if t in by_ticker and int(by_ticker[t]["rank"]) <= KEEP_RANK_MAX],
+        key=lambda t: int(by_ticker[t]["rank"]),
+    )
+    for t in kept_sorted[:TOP_K]:
+        info = by_ticker[t]
+        sec = info.get("sector", "") or "Other"
+        chosen.append(info)
+        sector_counts[sec] = sector_counts.get(sec, 0) + 1
+
+    # Step 2: Fill remaining slots up to TOP_K=5 from top consensus ranks
+    for r in all_ranked:
+        if len(chosen) >= TOP_K:
+            break
+        sym = r["ticker"]
+        if any(c["ticker"] == sym for c in chosen):
+            continue
+        if sym in EXCLUDED_TICKERS or sym in excluded_today:
+            continue
+        px = live_prices.get(sym, float(r.get("close_price", 0.0)))
+        if not math.isfinite(px) or px < MIN_BUY_PRICE:
+            continue
+        sec = r.get("sector", "") or "Other"
+        if max_per_sector > 0 and sector_counts.get(sec, 0) >= max_per_sector:
+            continue
+        chosen.append(r)
+        sector_counts[sec] = sector_counts.get(sec, 0) + 1
+
+    return chosen
+
+
+def _submit_alpaca_sell(alpaca, ticker: str, shares: float) -> bool:
+    if not alpaca or shares <= 0:
+        return True
+    from alpaca.trading.enums import OrderSide, TimeInForce
+    from alpaca.trading.requests import MarketOrderRequest
+    try:
+        order = alpaca.submit_order(
+            MarketOrderRequest(symbol=ticker, qty=round(shares, 6), side=OrderSide.SELL, time_in_force=TimeInForce.DAY)
+        )
+        print(f"  [Alpaca] SELL {ticker} ({round(shares, 6)} sh) -> {order.status}")
+        return True
+    except Exception as exc:
+        print(f"  [Alpaca] SELL FAILED for {ticker}: {exc} (keeping lot OPEN)")
+        return False
+
+
+def _submit_alpaca_buy(alpaca, ticker: str, dollar_amt: float) -> bool:
+    if not alpaca or dollar_amt < MIN_ORDER_USD:
+        return True
+    from alpaca.trading.enums import OrderSide, TimeInForce
+    from alpaca.trading.requests import MarketOrderRequest
+    try:
+        order = alpaca.submit_order(
+            MarketOrderRequest(symbol=ticker, notional=round(dollar_amt, 2), side=OrderSide.BUY, time_in_force=TimeInForce.DAY)
+        )
+        print(f"  [Alpaca] BUY  {ticker} (${round(dollar_amt, 2):.2f} notional) -> {order.status}")
+        return True
+    except Exception as exc:
+        print(f"  [Alpaca] BUY FAILED for {ticker}: {exc}")
+        return False
+
+
+def run_weekly_cycle(
+    weekly_budget: float = DEFAULT_WEEKLY_BUDGET,
+    dry_run: bool = False,
+    execute_alpaca: bool = False,
+    force_rebalance: bool = False,
+    refresh_signals: bool = False,
+    max_per_sector: int = 0,
+    no_trim_winners: bool = False,
+) -> dict:
+    plan = load_or_refresh_hepta_plan(force_refresh=refresh_signals)
+    all_ranked = plan.get("all_ranked") or plan.get("top_15_ranked", [])
+    rank_map = {r["ticker"]: int(r["rank"]) for r in all_ranked}
+    plan_pinned = {b["ticker"] for b in plan.get("excluded_pinned_buyouts", [])}
+
     alpaca = get_alpaca_client() if (execute_alpaca and not dry_run) else None
-    if alpaca:
-        from alpaca.trading.requests import MarketOrderRequest
-        from alpaca.trading.enums import OrderSide, TimeInForce
     conn = sqlite3.connect(DB_PATH)
     init_db(conn)
     today_str = datetime.now().strftime("%Y-%m-%d")
 
-    universe = get_sp500_tickers()
     open_rows = conn.execute(
-        "SELECT id, buy_date, bucket, ticker, shares, buy_price, max_price FROM lots WHERE status = 'OPEN'"
+        "SELECT id, buy_date, bucket, ticker, shares, buy_price, max_price, current_price FROM lots WHERE status = 'OPEN' ORDER BY id ASC"
     ).fetchall()
     open_tickers = sorted({r[3] for r in open_rows})
-    all_tickers = sorted(set(universe) | set(open_tickers))
+    candidate_tickers = [r["ticker"] for r in all_ranked[:30]]
+    live_prices, live_pinned = fetch_live_market_snapshot(sorted(set(open_tickers) | set(candidate_tickers)))
+    pinned_buyouts = plan_pinned | live_pinned
 
-    closes = fetch_recent_prices(all_tickers, period="1mo")
-    if len(closes) < 6:
-        raise RuntimeError("Not enough recent trading days returned by yfinance.")
+    # Determine whether today is a scheduled 42-trading-day (~2-month) Rebalance Monday
+    last_reb_str = _get_state(conn, "last_rebalance_date", "")
+    bdays_since_reb = 0
+    if last_reb_str:
+        bdays_since_reb = max(0, len(pd.bdate_range(pd.Timestamp(last_reb_str), pd.Timestamp(today_str))) - 1)
+    is_rebalance_day = bool(force_rebalance or (open_rows and bdays_since_reb >= REBALANCE_TRADING_DAYS))
 
-    latest_prices = closes.iloc[-1]
-    prev_5d_prices = closes.iloc[-6]
+    sells_executed: list[dict] = []
+    sold_today_tickers: set[str] = set()
+    reinvest_pool = 0.0
+    surviving_lots: list[dict] = []
 
-    # 1. Check 60% Trailing Stop-Loss on OPEN lots
-    sell_alerts = []
-    for lot_id, buy_date, bucket, ticker, shares, buy_price, max_price in open_rows:
-        curr_p = float(latest_prices.get(ticker, float("nan")))
-        if pd.isna(curr_p) or curr_p <= 0:
-            continue
-        new_max = max(max_price, curr_p)
-        appr_pct = (curr_p - buy_price) / buy_price * 100.0
-        if curr_p <= new_max * (1.0 - TRAILING_STOP_PCT):
-            sell_alerts.append({
-                "id": lot_id, "ticker": ticker, "bucket": bucket,
-                "buy_date": buy_date, "buy_price": round(buy_price, 2),
-                "max_price": round(new_max, 2), "sell_price": round(curr_p, 2),
-                "shares": round(shares, 6), "proceeds": round(shares * curr_p, 2),
-                "appr_pct": round(appr_pct, 2),
-            })
-            if not dry_run:
-                sell_confirmed = True
-                if alpaca:
-                    try:
-                        order = alpaca.submit_order(MarketOrderRequest(symbol=ticker, qty=round(shares, 6), side=OrderSide.SELL, time_in_force=TimeInForce.DAY))
-                        print(f"[Alpaca] SELL {ticker} ({round(shares, 6)} sh) -> {order.status}")
-                    except Exception as e:
-                        print(f"[Alpaca] SELL FAILED for {ticker}: {e} (keeping OPEN)")
-                        sell_confirmed = False
-                if sell_confirmed:
+    # =========================================================================
+    # STEP 1: Check Weekly Emergency Exits (-22% Stop-Loss & Merger Buyout)
+    #         + 42-Day Rank-Decay Exit (Rank > #11)
+    # =========================================================================
+    for lot_id, buy_date, bucket, ticker, shares, buy_price, max_price, last_known_p in open_rows:
+        live_rk = rank_map.get(ticker, 999)
+        has_live = ticker in live_prices
+        curr_p = live_prices.get(ticker, float(last_known_p or buy_price))
+        new_max = max(float(max_price), curr_p)
+        stop_22_p = round(new_max * (1.0 - TRAILING_STOP_PCT), 2)
+        appr_pct = ((curr_p - buy_price) / buy_price * 100.0) if buy_price > 0 else 0.0
+
+        sell_reason = ""
+        if not has_live:
+            sell_reason = "DELISTED_CASH_SETTLE"
+        elif ticker in pinned_buyouts:
+            sell_reason = "BUYOUT_EXIT"
+        elif curr_p <= new_max * (1.0 - TRAILING_STOP_PCT):
+            sell_reason = "TSL_22%"
+        elif is_rebalance_day and live_rk > KEEP_RANK_MAX:
+            sell_reason = f"RANK_DECAY_#{live_rk}"
+
+        if sell_reason:
+            proceeds = round(shares * curr_p, 2)
+            ok = True if dry_run else _submit_alpaca_sell(alpaca, ticker, shares)
+            if ok:
+                sells_executed.append({
+                    "id": lot_id,
+                    "ticker": ticker,
+                    "bucket": bucket,
+                    "reason": sell_reason,
+                    "live_rank": live_rk,
+                    "buy_date": buy_date,
+                    "buy_price": round(buy_price, 2),
+                    "max_price": round(new_max, 2),
+                    "sell_price": round(curr_p, 2),
+                    "shares": round(shares, 6),
+                    "proceeds": proceeds,
+                    "appr_pct": round(appr_pct, 2),
+                })
+                reinvest_pool += proceeds
+                sold_today_tickers.add(ticker)
+                if not dry_run:
                     conn.execute(
-                    "UPDATE lots SET current_price=?, max_price=?, status='SOLD', sell_date=?, sell_price=?, appreciation_pct=? WHERE id=?",
-                    (curr_p, new_max, today_str, curr_p, appr_pct, lot_id),
-                )
-                conn.execute(
-                    "INSERT INTO transactions (tx_date, bucket, ticker, action, shares, price, total_value) VALUES (?, ?, ?, 'SELL', ?, ?, ?)",
-                    (today_str, bucket, ticker, shares, curr_p, shares * curr_p),
-                )
+                        "UPDATE lots SET current_price=?, max_price=?, status='SOLD', sell_date=?, sell_price=?, appreciation_pct=?, sell_reason=?, live_rank=?, stop_price=? WHERE id=?",
+                        (curr_p, new_max, today_str, curr_p, appr_pct, sell_reason, live_rk, stop_22_p, lot_id),
+                    )
+                    conn.execute(
+                        "INSERT INTO transactions (tx_date, bucket, ticker, action, shares, price, total_value, reason) VALUES (?, ?, ?, 'SELL', ?, ?, ?, ?)",
+                        (today_str, bucket, ticker, shares, curr_p, proceeds, sell_reason),
+                    )
         else:
-            if not dry_run:
-                sell_confirmed = True
-                if alpaca:
-                    try:
-                        order = alpaca.submit_order(MarketOrderRequest(symbol=ticker, qty=round(shares, 6), side=OrderSide.SELL, time_in_force=TimeInForce.DAY))
-                        print(f"[Alpaca] SELL {ticker} ({round(shares, 6)} sh) -> {order.status}")
-                    except Exception as e:
-                        print(f"[Alpaca] SELL FAILED for {ticker}: {e} (keeping OPEN)")
-                        sell_confirmed = False
-                if sell_confirmed:
-                    conn.execute(
-                    "UPDATE lots SET current_price=?, max_price=?, appreciation_pct=? WHERE id=?",
-                    (curr_p, new_max, appr_pct, lot_id),
-                )
-
-    # 2. Pick Top 5 Gainers & Bottom 5 Losers (5-day return)
-    rets = {}
-    for t in universe:
-        p1 = latest_prices.get(t, float("nan"))
-        p0 = prev_5d_prices.get(t, float("nan"))
-        if pd.notna(p1) and pd.notna(p0) and p0 > 0 and p1 > 0:
-            rets[t] = (float(p1) - float(p0)) / float(p0)
-
-    sorted_rets = sorted(rets.items(), key=lambda x: x[1])
-    bottom_5 = sorted_rets[:5]
-    top_5 = sorted_rets[-5:][::-1]
-
-    buy_picks = []
-    for bucket, picks in [("Top 5", top_5), ("Bottom 5", bottom_5)]:
-        for ticker, ret in picks:
-            price = float(latest_prices[ticker])
-            shares = alloc_per_stock / price
-            buy_picks.append({
-                "bucket": bucket, "ticker": ticker,
-                "ret_5d_pct": round(ret * 100.0, 2),
-                "price": round(price, 2), "shares": round(shares, 6),
-                "cost": round(alloc_per_stock, 2),
+            # HOLD lot: ONLY update mark-to-market price, post-buy peak, live rank, and stop price (NO sell order!)
+            surviving_lots.append({
+                "id": lot_id,
+                "buy_date": buy_date,
+                "bucket": bucket,
+                "ticker": ticker,
+                "shares": float(shares),
+                "buy_price": float(buy_price),
+                "max_price": new_max,
+                "curr_p": curr_p,
+                "live_rank": live_rk,
+                "stop_22_p": stop_22_p,
+                "appr_pct": appr_pct,
             })
             if not dry_run:
-                sell_confirmed = True
-                if alpaca:
-                    try:
-                        order = alpaca.submit_order(MarketOrderRequest(symbol=ticker, qty=round(shares, 6), side=OrderSide.SELL, time_in_force=TimeInForce.DAY))
-                        print(f"[Alpaca] SELL {ticker} ({round(shares, 6)} sh) -> {order.status}")
-                    except Exception as e:
-                        print(f"[Alpaca] SELL FAILED for {ticker}: {e} (keeping OPEN)")
-                        sell_confirmed = False
-                if sell_confirmed:
-                    conn.execute(
-                    "INSERT INTO lots (buy_date, bucket, ticker, shares, buy_price, max_price, current_price, status, appreciation_pct) VALUES (?, ?, ?, ?, ?, ?, ?, 'OPEN', 0.0)",
-                    (today_str, bucket, ticker, shares, price, price, price),
+                conn.execute(
+                    "UPDATE lots SET current_price=?, max_price=?, appreciation_pct=?, live_rank=?, stop_price=? WHERE id=?",
+                    (curr_p, new_max, appr_pct, live_rk, stop_22_p, lot_id),
+                )
+
+    # =========================================================================
+    # STEP 2: Select Active Top-5 Target Stocks (Keep #1..#11 Cushion + Top Ranks)
+    # =========================================================================
+    surviving_tickers = sorted({l["ticker"] for l in surviving_lots})
+    excluded_today = sold_today_tickers | pinned_buyouts | EXCLUDED_TICKERS
+    target_5 = select_target_top5(
+        all_ranked=all_ranked,
+        kept_tickers=surviving_tickers,
+        excluded_today=excluded_today,
+        live_prices=live_prices,
+        max_per_sector=max_per_sector,
+    )
+
+    # =========================================================================
+    # STEP 3: Optional 42-Day Winner Trim (Re-equalize oversized slots to 20%)
+    #         + Deploy Weekly $500 + 100% of Sold Reinvestment Pool
+    # =========================================================================
+    held_val_by_ticker: dict[str, float] = {}
+    for l in surviving_lots:
+        held_val_by_ticker[l["ticker"]] = held_val_by_ticker.get(l["ticker"], 0.0) + l["shares"] * l["curr_p"]
+
+    buy_orders: list[dict] = []
+    if is_rebalance_day and surviving_lots and len(target_5) > 0:
+        surviving_target_val = sum(held_val_by_ticker.get(t["ticker"], 0.0) for t in target_5)
+        total_equity_target = surviving_target_val + weekly_budget + reinvest_pool
+        slot_target_usd = total_equity_target / len(target_5)
+
+        if not no_trim_winners:
+            for t_info in target_5:
+                sym = t_info["ticker"]
+                cur_val = held_val_by_ticker.get(sym, 0.0)
+                excess_usd = cur_val - slot_target_usd
+                if excess_usd >= MIN_ORDER_USD * 2.0:
+                    px = live_prices.get(sym, float(t_info["close_price"]))
+                    shares_to_trim = excess_usd / px
+                    lots_sym = [l for l in surviving_lots if l["ticker"] == sym and l["shares"] > 0]
+                    trimmed_sh_total = 0.0
+                    for l in lots_sym:
+                        if shares_to_trim <= 1e-7:
+                            break
+                        take_sh = min(l["shares"], shares_to_trim)
+                        if not dry_run:
+                            if not _submit_alpaca_sell(alpaca, sym, take_sh):
+                                break
+                            if take_sh >= l["shares"] - 1e-7:
+                                conn.execute(
+                                    "UPDATE lots SET status='SOLD', sell_date=?, sell_price=?, sell_reason='REBALANCE_TRIM_20%' WHERE id=?",
+                                    (today_str, px, l["id"]),
+                                )
+                                l["shares"] = 0.0
+                            else:
+                                rem_sh = l["shares"] - take_sh
+                                conn.execute("UPDATE lots SET shares=? WHERE id=?", (rem_sh, l["id"]))
+                                conn.execute(
+                                    """INSERT INTO lots (buy_date, bucket, ticker, shares, buy_price, max_price, current_price,
+                                       status, sell_date, sell_price, appreciation_pct, sell_reason, live_rank, stop_price)
+                                       VALUES (?, ?, ?, ?, ?, ?, ?, 'SOLD', ?, ?, ?, 'REBALANCE_TRIM_20%', ?, ?)""",
+                                    (l["buy_date"], l["bucket"], sym, take_sh, l["buy_price"], l["max_price"], px,
+                                     today_str, px, l["appr_pct"], l["live_rank"], l["stop_22_p"]),
+                                )
+                                l["shares"] = rem_sh
+                            conn.execute(
+                                "INSERT INTO transactions (tx_date, bucket, ticker, action, shares, price, total_value, reason) VALUES (?, ?, ?, 'SELL', ?, ?, ?, 'REBALANCE_TRIM_20%')",
+                                (today_str, l["bucket"], sym, take_sh, px, round(take_sh * px, 2)),
+                            )
+                        trimmed_sh_total += take_sh
+                        shares_to_trim -= take_sh
+
+                    if trimmed_sh_total > 0:
+                        trim_proc = round(trimmed_sh_total * px, 2)
+                        reinvest_pool += trim_proc
+                        held_val_by_ticker[sym] = max(0.0, cur_val - trim_proc)
+                        sells_executed.append({
+                            "id": "TRIM",
+                            "ticker": sym,
+                            "bucket": "WF-Hepta",
+                            "reason": "REBALANCE_TRIM_20%",
+                            "live_rank": int(t_info["rank"]),
+                            "buy_date": "FIFO",
+                            "buy_price": 0.0,
+                            "max_price": round(px, 2),
+                            "sell_price": round(px, 2),
+                            "shares": round(trimmed_sh_total, 6),
+                            "proceeds": trim_proc,
+                            "appr_pct": 0.0,
+                        })
+
+        # Allocate cash + reinvest_pool across underweight / new Top-5 slots proportionally to deficit
+        total_cash_to_deploy = weekly_budget + reinvest_pool
+        deficits = {
+            t["ticker"]: max(0.0, slot_target_usd - held_val_by_ticker.get(t["ticker"], 0.0))
+            for t in target_5
+        }
+        sum_def = sum(deficits.values())
+        for t_info in target_5:
+            sym = t_info["ticker"]
+            alloc_usd = (total_cash_to_deploy * (deficits[sym] / sum_def)) if sum_def > 0 else (total_cash_to_deploy / len(target_5))
+            if alloc_usd >= MIN_ORDER_USD:
+                buy_orders.append((t_info, round(alloc_usd, 2), "REBALANCE_42D_BUY"))
+    else:
+        # Normal Weekly Monday DCA (+ immediate reinvestment of any -22% stop-loss or buyout proceeds!)
+        total_cash_to_deploy = weekly_budget + reinvest_pool
+        if len(target_5) > 0 and total_cash_to_deploy >= MIN_ORDER_USD:
+            per_stock = round(total_cash_to_deploy / len(target_5), 2)
+            reason_tag = "WEEKLY_DCA+REINVEST" if reinvest_pool > 0 else "WEEKLY_MONDAY_DCA"
+            for t_info in target_5:
+                if per_stock >= MIN_ORDER_USD:
+                    buy_orders.append((t_info, per_stock, reason_tag))
+
+    buy_picks: list[dict] = []
+    for t_info, alloc_usd, reason_tag in buy_orders:
+        sym = t_info["ticker"]
+        px = live_prices.get(sym, float(t_info["close_price"]))
+        if px < MIN_BUY_PRICE:
+            continue
+        shares = alloc_usd / px
+        stop_22 = round(px * (1.0 - TRAILING_STOP_PCT), 2)
+        rk = int(t_info["rank"])
+        bucket_lbl = f"Hepta #{rk}"
+        ok = True if dry_run else _submit_alpaca_buy(alpaca, sym, alloc_usd)
+        if ok:
+            buy_picks.append({
+                "bucket": bucket_lbl,
+                "rank": rk,
+                "ticker": sym,
+                "company": t_info.get("company", sym),
+                "sector": t_info.get("sector", ""),
+                "consensus_score": t_info.get("consensus_score", 0.0),
+                "price": round(px, 2),
+                "stop_22pct_price": stop_22,
+                "shares": round(shares, 6),
+                "cost": round(alloc_usd, 2),
+                "reason": reason_tag,
+            })
+            if not dry_run:
+                conn.execute(
+                    """INSERT INTO lots (buy_date, bucket, ticker, shares, buy_price, max_price, current_price,
+                       status, appreciation_pct, sell_reason, live_rank, stop_price)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, 'OPEN', 0.0, '', ?, ?)""",
+                    (today_str, bucket_lbl, sym, shares, px, px, px, rk, stop_22),
                 )
                 conn.execute(
-                    "INSERT INTO transactions (tx_date, bucket, ticker, action, shares, price, total_value) VALUES (?, ?, ?, 'BUY', ?, ?, ?)",
-                    (today_str, bucket, ticker, shares, price, alloc_per_stock),
+                    "INSERT INTO transactions (tx_date, bucket, ticker, action, shares, price, total_value, reason) VALUES (?, ?, ?, 'BUY', ?, ?, ?, ?)",
+                    (today_str, bucket_lbl, sym, shares, px, alloc_usd, reason_tag),
                 )
 
     if not dry_run:
+        if is_rebalance_day or not last_reb_str:
+            _set_state(conn, "last_rebalance_date", today_str)
         conn.commit()
     conn.close()
 
-    return {"date": today_str, "sells": sell_alerts, "buys": buy_picks}
+    if not dry_run:
+        try:
+            import quarterly_audit
+            quarterly_audit.record_latest_plan()
+            quarterly_audit.audit_ledger()
+        except Exception as exc:
+            print(f"[Quarterly Audit] Warning: {exc}")
+
+    return {
+        "date": today_str,
+        "signal_as_of": plan.get("as_of_friday_close", ""),
+        "is_rebalance_day": is_rebalance_day,
+        "bdays_since_rebalance": bdays_since_reb,
+        "weekly_budget": round(weekly_budget, 2),
+        "reinvested_proceeds": round(reinvest_pool, 2),
+        "total_deployed": round(sum(b["cost"] for b in buy_picks), 2),
+        "excluded_buyouts": sorted(pinned_buyouts),
+        "sells": sells_executed,
+        "buys": buy_picks,
+        "keep_cushion_6_to_11": [
+            {"rank": r["rank"], "ticker": r["ticker"], "price": round(live_prices.get(r["ticker"], r["close_price"]), 2)}
+            for r in all_ranked[5:KEEP_RANK_MAX]
+        ],
+    }
 
 
 def sync_to_google_sheet(sheet_name: str = DEFAULT_SHEET_NAME) -> bool:
     if not CREDS_PATH.exists():
-        print(f"[Google Sheets] Skipped: place service account key at {CREDS_PATH} to enable sync.")
+        print(f"[Google Sheets] Skipped: place service account key at {CREDS_PATH.name} to enable sync.")
         return False
     try:
         import gspread
@@ -246,7 +607,7 @@ def sync_to_google_sheet(sheet_name: str = DEFAULT_SHEET_NAME) -> bool:
     sh = client.open(sheet_name)
 
     conn = sqlite3.connect(DB_PATH)
-    lots_df = pd.read_sql_query("SELECT * FROM lots ORDER BY status ASC, appreciation_pct DESC", conn)
+    lots_df = pd.read_sql_query("SELECT * FROM lots ORDER BY status ASC, live_rank ASC, appreciation_pct DESC", conn)
     tx_df = pd.read_sql_query("SELECT * FROM transactions ORDER BY id DESC", conn)
     conn.close()
 
@@ -254,7 +615,7 @@ def sync_to_google_sheet(sheet_name: str = DEFAULT_SHEET_NAME) -> bool:
         try:
             ws = sh.worksheet(tab_name)
         except gspread.WorksheetNotFound:
-            ws = sh.add_worksheet(title=tab_name, rows=max(100, len(df) + 10), cols=max(12, len(df.columns)))
+            ws = sh.add_worksheet(title=tab_name, rows=max(100, len(df) + 10), cols=max(15, len(df.columns)))
         ws.clear()
         ws.update([df.columns.tolist()] + df.fillna("").astype(str).values.tolist())
 
@@ -262,27 +623,58 @@ def sync_to_google_sheet(sheet_name: str = DEFAULT_SHEET_NAME) -> bool:
     return True
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Weekly S&P 500 Top 5 + Bottom 5 Portfolio Tracker")
-    parser.add_argument("--dry-run", action="store_true", help="Preview Buy/Sell alerts without writing to DB")
-    parser.add_argument("--execute-alpaca", action="store_true", help="Submit live/paper orders to Alpaca")
-    parser.add_argument("--alloc", type=float, default=ALLOC_PER_STOCK, help="Dollar allocation per stock")
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Live S&P 500 Walk-Forward Orthogonal Hepta-Consensus Portfolio Tracker [k=5, 42d, Keep 2.2x, TSL 22%]"
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Preview Buy/Sell/Reinvest actions without writing to DB or Alpaca")
+    parser.add_argument("--execute-alpaca", action="store_true", help="Submit live/paper BUY & SELL orders to Alpaca")
+    parser.add_argument("--budget", type=float, default=DEFAULT_WEEKLY_BUDGET, help="Weekly new cash contribution in USD (default: $500)")
+    parser.add_argument("--rebalance", action="store_true", help="Force a 42-day Rank-Decay (> #11) + 20% Re-Equalization rebalance today")
+    parser.add_argument("--refresh-signals", action="store_true", help="Refresh S&P 500 data + buyout screen and re-score all 7 ML/Neural models first")
+    parser.add_argument("--max-per-sector", type=int, default=0, help="Optional sector cap (e.g., 2 = max 2 stocks / 40% per GICS sector; 0 = pure unconstrained)")
+    parser.add_argument("--no-trim-winners", action="store_true", help="Taxable-account mode: skip trimming oversized winners on 42d rebalances")
     args = parser.parse_args()
 
-    report = run_weekly_cycle(alloc_per_stock=args.alloc, dry_run=args.dry_run, execute_alpaca=args.execute_alpaca)
-    print(f"\n=== MONDAY ACTION REPORT ({report['date']}) {'[DRY RUN]' if args.dry_run else ''} ===")
-    print(f"\nSELL ALERTS (60% Trailing Stop): {len(report['sells'])}")
-    for s in report["sells"]:
-        print(f"  SELL {s['ticker']} ({s['bucket']}) | Bought {s['buy_date']} @ ${s['buy_price']} | Peak ${s['max_price']} -> Sell ${s['sell_price']} ({s['appr_pct']}%) | Proceeds ${s['proceeds']}")
+    report = run_weekly_cycle(
+        weekly_budget=args.budget,
+        dry_run=args.dry_run,
+        execute_alpaca=args.execute_alpaca,
+        force_rebalance=args.rebalance,
+        refresh_signals=args.refresh_signals,
+        max_per_sector=args.max_per_sector,
+        no_trim_winners=args.no_trim_winners,
+    )
 
-    print(f"\nBUY PICKS ($ {args.alloc:.0f}/stock): {len(report['buys'])}")
+    mode_tag = "[DRY RUN PREVIEW]" if args.dry_run else "[LIVE RECORDED]"
+    reb_tag = "42-DAY REBALANCE + WEEKLY DCA" if report["is_rebalance_day"] else f"WEEKLY DCA ({report['bdays_since_rebalance']}/{REBALANCE_TRADING_DAYS} trading days since rebalance)"
+    print(f"\n=== WALK-FORWARD ORTHO-HEPTA MONDAY REPORT ({report['date']}) {mode_tag} ===")
+    print(f"Signals Locked: {report['signal_as_of']} | Cycle: {reb_tag}")
+    print(f"New Cash: ${report['weekly_budget']:.2f} + Sold Proceeds Reinvested: ${report['reinvested_proceeds']:.2f} = Total Deployed: ${report['total_deployed']:.2f}")
+    if report["excluded_buyouts"]:
+        print(f"Auto-Excluded Pinned Merger Buyouts: {', '.join(report['excluded_buyouts'])}")
+
+    print(f"\n1. SELL & REINVEST ACTIONS (TSL -22% / Buyout / Rank > #{KEEP_RANK_MAX}): {len(report['sells'])}")
+    if not report["sells"]:
+        print("   None — all open positions healthy inside stops & Keep-Cushion.")
+    for s in report["sells"]:
+        print(
+            f"   SELL {s['ticker']:5s} [{s['reason']:18s}] | Rank #{s['live_rank']} | "
+            f"Peak ${s['max_price']:.2f} -> Sell ${s['sell_price']:.2f} | {s['shares']:.4f} sh = ${s['proceeds']:.2f} (100% Reinvested)"
+        )
+
+    print(f"\n2. BUY & REINVEST ORDERS (Top-{TOP_K} Targets): {len(report['buys'])}")
     for b in report["buys"]:
-        print(f"  BUY  {b['ticker']} ({b['bucket']}) | 5d Ret: {b['ret_5d_pct']}% | Price ${b['price']} | Shares: {b['shares']}")
+        print(
+            f"   BUY  {b['ticker']:5s} (Rank #{b['rank']:2d} | {b['company'][:24]:24s} | {b['sector'][:20]:20s}) "
+            f"| Price ${b['price']:7.2f} | Invest ${b['cost']:6.2f} ({b['shares']:.4f} sh) | 22% Stop ${b['stop_22pct_price']:7.2f} [{b['reason']}]"
+        )
+
+    keep_str = ", ".join(f"#{k['rank']} {k['ticker']} (${k['price']:.2f})" for k in report["keep_cushion_6_to_11"])
+    print(f"\n3. KEEP-CUSHION HOLD ZONE (Ranks #6–#{KEEP_RANK_MAX} — Hold if already owned): {keep_str}")
 
     if not args.dry_run:
         sync_to_google_sheet()
-        # Note: Public AWS CloudFront/S3 now hosts only the shareable Strategy & ML Lab
-        # (via deploy_aws_lab.py) without personal share purchases.
 
 
 if __name__ == "__main__":
