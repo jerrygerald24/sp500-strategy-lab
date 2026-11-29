@@ -96,9 +96,27 @@ def api_dataset_info():
 def api_portfolio():
     import sqlite3
     db_path = BASE_DIR / "portfolio.db"
+    monday_plan = {}
+    if MONDAY_PLAN_PATH.exists():
+        try:
+            monday_plan = json.loads(MONDAY_PLAN_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            monday_plan = {}
+
     if not db_path.exists():
         return {
-            "summary": {"total_invested": 0, "current_value": 0, "profit": 0, "roi_pct": 0, "open_count": 0, "sold_count": 0},
+            "summary": {
+                "total_invested": 0,
+                "current_value": 0,
+                "open_value": 0,
+                "sold_proceeds": 0,
+                "profit": 0,
+                "roi_pct": 0,
+                "open_count": 0,
+                "sold_count": 0,
+                "last_rebalance_date": "",
+            },
+            "monday_plan": monday_plan,
             "lots": [],
             "transactions": [],
         }
@@ -106,25 +124,38 @@ def api_portfolio():
     conn.row_factory = sqlite3.Row
     lots = [dict(r) for r in conn.execute("SELECT * FROM lots ORDER BY status ASC, appreciation_pct DESC").fetchall()]
     txs = [dict(r) for r in conn.execute("SELECT * FROM transactions ORDER BY id DESC").fetchall()]
+    last_reb = ""
+    try:
+        r_st = conn.execute("SELECT value FROM tracker_state WHERE key = 'last_rebalance_date'").fetchone()
+        if r_st:
+            last_reb = str(r_st[0])
+    except Exception:
+        pass
     conn.close()
 
-    total_invested = sum(l["shares"] * l["buy_price"] for l in lots)
-    open_val = sum(l["shares"] * l["current_price"] for l in lots if l["status"] == "OPEN")
-    sold_val = sum(l["shares"] * (l["sell_price"] or 0) for l in lots if l["status"] == "SOLD")
-    current_value = open_val + sold_val
-    profit = current_value - total_invested
-    roi_pct = (profit / total_invested * 100.0) if total_invested > 0 else 0.0
+    sum_buys = sum(float(t["total_value"]) for t in txs if t["action"] == "BUY")
+    sum_sells = sum(float(t["total_value"]) for t in txs if t["action"] == "SELL")
+    if not txs and lots:
+        sum_buys = sum(float(l["shares"]) * float(l["buy_price"]) for l in lots)
+        sum_sells = sum(float(l["shares"]) * float(l["sell_price"] or 0) for l in lots if l["status"] == "SOLD")
+
+    net_cash_invested = max(0.0, sum_buys - sum_sells)
+    open_val = sum(float(l["shares"]) * float(l["current_price"]) for l in lots if l["status"] == "OPEN")
+    profit = open_val + sum_sells - sum_buys
+    roi_pct = (profit / net_cash_invested * 100.0) if net_cash_invested > 0 else 0.0
     return {
         "summary": {
-            "total_invested": round(total_invested, 2),
-            "current_value": round(current_value, 2),
+            "total_invested": round(net_cash_invested, 2),
+            "current_value": round(open_val, 2),
             "open_value": round(open_val, 2),
-            "sold_proceeds": round(sold_val, 2),
+            "sold_proceeds": round(sum_sells, 2),
             "profit": round(profit, 2),
             "roi_pct": round(roi_pct, 2),
             "open_count": sum(1 for l in lots if l["status"] == "OPEN"),
             "sold_count": sum(1 for l in lots if l["status"] == "SOLD"),
+            "last_rebalance_date": last_reb,
         },
+        "monday_plan": monday_plan,
         "lots": lots,
         "transactions": txs,
     }
