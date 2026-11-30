@@ -206,8 +206,8 @@ Analyze ONLY the headlines above and return a valid JSON object with these exact
     }
 
 
-def collect_target_stocks(max_ranked: int = 11) -> list[dict]:
-    """Gathers Monday Top-5 (#1-#5), Keep-Cushion (#6-#11), plus any open lots in `portfolio.db`."""
+def collect_target_stocks(max_ranked: int = 12) -> list[dict]:
+    """Gathers Monday Top-12 candidates (#1-#12) plus any open lots in `portfolio.db`."""
     targets: list[dict] = []
     seen: set[str] = set()
 
@@ -248,7 +248,7 @@ def collect_target_stocks(max_ranked: int = 11) -> list[dict]:
     return targets
 
 
-def run_news_radar(model: str = DEFAULT_MODEL, max_ranked: int = 11) -> dict:
+def run_news_radar(model: str = DEFAULT_MODEL, max_ranked: int = 12) -> dict:
     t_start = time.time()
     stocks = collect_target_stocks(max_ranked=max_ranked)
     print(f"=== LOCAL GEMMA 4B YAHOO NEWS & BOMBSHELL RADAR ({model}, {len(stocks)} Stocks) ===")
@@ -294,7 +294,7 @@ def run_news_radar(model: str = DEFAULT_MODEL, max_ranked: int = 11) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run fast local Gemma 4B Yahoo News Sentiment & Red-Flag Radar")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Local Ollama model name (default: gemma4:e4b)")
-    parser.add_argument("--top", type=int, default=11, help="Number of top ranked stocks to scan (default: 11 = Top 5 + Keep Cushion)")
+    parser.add_argument("--top", type=int, default=12, help="Number of top ranked stocks to scan (default: 12 = Top 10 + 2 backup cushion)")
     args = parser.parse_args()
     run_news_radar(model=args.model, max_ranked=args.top)
 
