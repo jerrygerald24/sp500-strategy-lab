@@ -52,6 +52,17 @@
         <div id="nextMondayBox" style="font-size:13px; color:#cbd5e1;">Loading live Monday model signals...</div>
     </div>
 
+    <div class="panel" id="newsRadarPanel" style="border-color:#38bdf855; background:linear-gradient(180deg,#0f172a 0%,#111827 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+                <h3 style="margin:0; color:#38bdf8;">📰 Local Gemma 4B Yahoo News &amp; Bombshell Sentiment Radar</h3>
+                <div id="newsRadarMeta" style="font-size:12px; color:#94a3b8; margin-top:3px;">Loading local LLM (`gemma4:e4b`) Yahoo Finance news scan...</div>
+            </div>
+            <button id="btnRefreshNews" onclick="refreshNewsNow()" style="background:#0284c7; color:#fff; border:1px solid #38bdf8; border-radius:8px; padding:7px 13px; font-weight:600; cursor:pointer;">🔄 Scan Live Yahoo News Now (Gemma 4B)</button>
+        </div>
+        <div id="newsRadarGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:12px;"></div>
+    </div>
+
     <div class="panel">
         <h3>📦 Open Holdings &amp; Closed Lots (`portfolio.db`)</h3>
         <table>
@@ -150,7 +161,76 @@
                 </tr>
             `).join('')
             : `<tr><td colspan="8" style="color:#94a3b8; text-align:center; padding:14px;">No transactions recorded yet in clean Phase-3 ledger.</td></tr>`;
+
+        loadNewsSentiment();
     }
+
+    function renderNewsData(nd) {
+        const meta = document.getElementById('newsRadarMeta');
+        const grid = document.getElementById('newsRadarGrid');
+        if (!nd || !nd.ready || !nd.items || !nd.items.length) {
+            meta.textContent = 'No cached news scan yet — click "Scan Live Yahoo News Now" to run local Gemma 4B!';
+            grid.innerHTML = '';
+            return;
+        }
+        const rfText = (nd.hard_red_flags && nd.hard_red_flags.length)
+            ? `🚨 HARD RED FLAGS: ${nd.hard_red_flags.join(', ')}`
+            : `✅ 0 Hard Bombshell Red Flags`;
+        meta.innerHTML = `Model: <strong>${nd.model}</strong> (Local Ollama, $0 API cost) · Scanned <strong>${nd.stocks_scanned}</strong> stocks in <strong>${nd.total_elapsed_sec}s</strong> (<strong>${nd.avg_sec_per_stock}s/stock</strong>) at ${nd.generated_at} · <strong>${rfText}</strong>`;
+
+        grid.innerHTML = nd.items.map(it => {
+            const isBuy = (it.role || '').startsWith('Monday Buy');
+            let bBg = '#1e293b', bCol = '#cbd5e1', icon = '⚪';
+            if (it.red_flag && it.red_flag !== 'None') {
+                bBg = '#7f1d1d'; bCol = '#fecaca'; icon = '🚨';
+            } else if (it.sentiment === 'Bullish') {
+                bBg = '#052e16'; bCol = '#4ade80'; icon = '🟢';
+            } else if (it.sentiment === 'Cautious' || it.sentiment === 'Bearish') {
+                bBg = '#422006'; bCol = '#fde047'; icon = '🟡';
+            }
+            const scoreStr = (it.score >= 0 ? '+' : '') + it.score;
+            const hlHtml = (it.headlines || []).slice(0, 2).map(h =>
+                `<div style="font-size:11.5px; color:#94a3b8; margin-top:4px; line-height:1.35;">• ${h.url ? `<a href="${h.url}" target="_blank" style="color:#7dd3fc; text-decoration:none;">${h.title}</a>` : h.title} <span style="color:#64748b;">(${h.provider})</span></div>`
+            ).join('');
+            return `
+                <div style="background:#0b1120; border:1px solid ${isBuy ? '#22c55e55' : '#1f2937'}; border-radius:10px; padding:12px 14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                        <div>
+                            <strong style="font-size:15px; color:#f8fafc;">${it.ticker}</strong>
+                            <span style="font-size:11.5px; color:#94a3b8; margin-left:5px;">${it.role}</span>
+                        </div>
+                        <span style="background:${bBg}; color:${bCol}; padding:3px 8px; border-radius:999px; font-size:11.5px; font-weight:700;">
+                            ${icon} ${it.red_flag !== 'None' ? it.red_flag : it.sentiment} (${scoreStr})
+                        </span>
+                    </div>
+                    <div style="font-size:12px; color:#38bdf8; font-weight:600; margin-bottom:5px;">${it.key_catalyst || ''} <span style="color:#64748b; font-weight:400;">· ${it.inference_sec}s</span></div>
+                    <div style="font-size:12.5px; color:#e2e8f0; line-height:1.45; margin-bottom:6px;">${it.plain_english_take}</div>
+                    ${hlHtml}
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function loadNewsSentiment() {
+        try {
+            const r = await fetch('/api/news-sentiment');
+            renderNewsData(await r.json());
+        } catch (e) {}
+    }
+
+    async function refreshNewsNow() {
+        const btn = document.getElementById('btnRefreshNews');
+        btn.disabled = true;
+        btn.textContent = '⏳ Gemma 4B Reading Live Yahoo News (~30s)...';
+        try {
+            const r = await fetch('/api/news-sentiment/refresh', { method: 'POST' });
+            renderNewsData(await r.json());
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '🔄 Scan Live Yahoo News Now (Gemma 4B)';
+        }
+    }
+
     window.onload = loadPortfolio;
 </script>
 </body>
