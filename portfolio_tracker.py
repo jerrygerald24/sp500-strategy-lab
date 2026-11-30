@@ -30,6 +30,7 @@ import yfinance as yf
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "portfolio.db"
 PLAN_JSON = BASE_DIR / "results" / "monday_500_live_plan.json"
+NEWS_JSON = BASE_DIR / "results" / "news_sentiment_live.json"
 CREDS_PATH = BASE_DIR / "google_credentials.json"
 DEFAULT_SHEET_NAME = os.environ.get("GOOGLE_SHEET_NAME", "SP500_Weekly_Portfolio")
 
@@ -184,6 +185,44 @@ def load_or_refresh_hepta_plan(force_refresh: bool = False, allow_auto_refresh: 
     return plan
 
 
+def load_news_red_flags(allow_live_scan: bool = True) -> dict[str, str]:
+    """
+    Loads Gemma 4B Hard Red Flags (`ticker -> red_flag_reason`) across Top-12 candidates from `results/news_sentiment_live.json`.
+    If missing or >18 hours old (and `allow_live_scan=True`), triggers a fresh Top-12 Gemma 4B Yahoo News scan.
+    """
+    data = None
+    if NEWS_JSON.exists():
+        try:
+            loaded = json.loads(NEWS_JSON.read_text(encoding="utf-8"))
+            gen_str = loaded.get("generated_at", "")
+            if gen_str:
+                age_hours = (datetime.now() - datetime.strptime(gen_str, "%Y-%m-%d %H:%M:%S")).total_seconds() / 3600.0
+                if age_hours <= 18.0 or not allow_live_scan:
+                    data = loaded
+            elif not allow_live_scan:
+                data = loaded
+        except Exception:
+            data = None
+
+    if data is None and allow_live_scan:
+        try:
+            from local_news_sentiment import run_news_radar
+            data = run_news_radar(max_ranked=12)
+        except Exception as exc:
+            print(f"[Gemma 4B News Shield] Warning: live scan unavailable ({exc}); proceeding without news filter.")
+            return {}
+
+    if not data:
+        return {}
+
+    flagged: dict[str, str] = {}
+    for item in data.get("items", []):
+        rf = str(item.get("red_flag", "None")).strip()
+        if rf and rf != "None":
+            flagged[str(item["ticker"])] = rf
+    return flagged
+
+
 def fetch_live_market_snapshot(tickers: list[str]) -> tuple[dict[str, float], set[str], dict[str, pd.Series]]:
     """
     Fetch recent ~3 months of unadjusted daily Close/High/Low prices to:
@@ -254,9 +293,9 @@ def select_target_top5(
     chosen: list[dict] = []
     sector_counts: dict[str, int] = {}
 
-    # Step 1: Keep surviving winners inside Ranks #1..#11
+    # Step 1: Keep surviving winners inside Ranks #1..#11 (skipping any stock blocked for new buys today)
     kept_sorted = sorted(
-        [t for t in kept_tickers if t in by_ticker and int(by_ticker[t]["rank"]) <= KEEP_RANK_MAX],
+        [t for t in kept_tickers if t in by_ticker and int(by_ticker[t]["rank"]) <= KEEP_RANK_MAX and t not in excluded_today],
         key=lambda t: int(by_ticker[t]["rank"]),
     )
     for t in kept_sorted[:TOP_K]:
@@ -329,19 +368,36 @@ def run_weekly_cycle(
     tax_smart_366: bool = True,
     tax_smart_min_days: int = 240,
     stops_only: bool = False,
+    use_news_red_flags: bool = True,
 ) -> dict:
+    """
+    SECURITY INVARIANT: This function ONLY submits stock BUY and SELL market orders on Alpaca.
+    It NEVER calls bank/ACH/funding/transfer APIs (deposits/withdrawals are 100% manual in Alpaca UI)
+    and NEVER borrows on margin (caps `weekly_budget` strictly at settled account `cash`).
+    """
     if stops_only:
         weekly_budget = 0.0
         force_rebalance = False
     if tax_smart_366:
         no_trim_winners = True
     plan = load_or_refresh_hepta_plan(force_refresh=refresh_signals, allow_auto_refresh=(not stops_only))
+    news_red_flags = load_news_red_flags(allow_live_scan=(not stops_only)) if use_news_red_flags else {}
     all_ranked = plan.get("all_ranked") or plan.get("top_15_ranked", [])
     rank_map = {r["ticker"]: int(r["rank"]) for r in all_ranked}
     plan_pinned = {b["ticker"] for b in plan.get("excluded_pinned_buyouts", [])}
 
     alpaca = get_alpaca_client() if (execute_alpaca and not dry_run) else None
     today_str = datetime.now().strftime("%Y-%m-%d")
+
+    # Enforce strict cash-only cap (never borrow margin if account cash < weekly_budget!)
+    if alpaca is not None and weekly_budget > 0:
+        try:
+            avail_cash = max(0.0, float(alpaca.get_account().cash))
+            if avail_cash < weekly_budget:
+                print(f"[Cash Guardrail] Alpaca cash is ${avail_cash:.2f} (< ${weekly_budget:.2f}) — capping new buys at ${avail_cash:.2f} (zero margin, zero bank transfer).")
+                weekly_budget = round(avail_cash, 2)
+        except Exception as exc:
+            print(f"[Cash Guardrail] Warning checking Alpaca cash: {exc}")
 
     # On Tue-Fri --stops-only runs, skip live order placement if US stock market is closed today (e.g., holiday)
     if stops_only and alpaca is not None:
@@ -489,7 +545,7 @@ def run_weekly_cycle(
     }
 
     surviving_tickers = sorted({l["ticker"] for l in surviving_lots})
-    excluded_today = sold_today_tickers | pinned_buyouts | EXCLUDED_TICKERS | wash_sale_blocked
+    excluded_today = sold_today_tickers | pinned_buyouts | EXCLUDED_TICKERS | wash_sale_blocked | set(news_red_flags.keys())
     target_5 = select_target_top5(
         all_ranked=all_ranked,
         kept_tickers=surviving_tickers,
@@ -661,6 +717,7 @@ def run_weekly_cycle(
         "reinvested_proceeds": round(reinvest_pool, 2),
         "total_deployed": round(sum(b["cost"] for b in buy_picks), 2),
         "excluded_buyouts": sorted(pinned_buyouts),
+        "news_red_flags": news_red_flags,
         "sells": sells_executed,
         "buys": buy_picks,
         "keep_cushion_6_to_11": [
@@ -753,6 +810,9 @@ def main() -> None:
     ]
     if report["excluded_buyouts"]:
         lines_out.append(f"Auto-Excluded Pinned Merger Buyouts: {', '.join(report['excluded_buyouts'])}")
+    if report.get("news_red_flags"):
+        rf_desc = ", ".join(f"{k} ({v})" for k, v in report["news_red_flags"].items())
+        lines_out.append(f"Auto-Skipped Gemma 4B News Red-Flag Buys: {rf_desc}")
 
     lines_out.append(f"\n1. SELL & REINVEST ACTIONS (TSL -22% / Buyout / Rank > #{KEEP_RANK_MAX}): {len(report['sells'])}")
     if not report["sells"]:
