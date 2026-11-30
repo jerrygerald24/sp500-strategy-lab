@@ -120,6 +120,14 @@ def run(refresh_signals: bool = True) -> None:
     r_put = requests.put(url, headers=headers, json=payload, timeout=30)
     log(f"Pushed monday_picks.html to GitHub: {r_put.status_code}")
 
+    # Also run local Gemma 4B Yahoo News & Bombshell Sentiment scan for /portfolio (non-blocking if Ollama is off)
+    try:
+        from local_news_sentiment import run_news_radar
+        nd = run_news_radar(max_ranked=11)
+        log(f"Local Gemma 4B scanned {nd['stocks_scanned']} stocks in {nd['total_elapsed_sec']}s | Red flags: {nd['hard_red_flags']}")
+    except Exception as exc:
+        log(f"Local Gemma 4B news scan skipped: {exc}")
+
 
 if __name__ == "__main__":
     run(refresh_signals=False)
