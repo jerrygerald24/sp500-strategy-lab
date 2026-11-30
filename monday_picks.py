@@ -40,11 +40,28 @@ def run(refresh_signals: bool = True) -> None:
     as_of = plan.get("as_of_friday_close", "")
     for_mon = plan.get("for_monday_session", "")
     top15 = plan.get("top_15_ranked", [])
-    top5 = top15[:5]
-    keep_zone = top15[5:11]
+
+    # Step 2: Run Local Gemma 4B Yahoo News & Bombshell Scan across Top-12 candidates FIRST!
+    red_flag_map: dict[str, str] = {}
+    try:
+        from local_news_sentiment import run_news_radar
+        nd = run_news_radar(max_ranked=12)
+        for it in nd.get("items", []):
+            rf = str(it.get("red_flag", "None")).strip()
+            if rf and rf != "None":
+                red_flag_map[str(it["ticker"])] = rf
+        log(f"Local Gemma 4B scanned {nd['stocks_scanned']} stocks in {nd['total_elapsed_sec']}s | Red flags: {red_flag_map}")
+    except Exception as exc:
+        log(f"Local Gemma 4B news scan skipped: {exc}")
+
+    # Pick Top 5 Clean Stocks (without Hard Red Flags) from Top 12+ candidates!
+    clean_candidates = [p for p in top15 if p["ticker"] not in red_flag_map]
+    top5 = clean_candidates[:5]
+    keep_zone = [p for p in clean_candidates[5:] if int(p["rank"]) <= 11]
+    skipped_flags = [p for p in top15[:10] if p["ticker"] in red_flag_map]
     alloc = round(WEEKLY_BUDGET / max(1, len(top5)), 2)
 
-    log(f"Monday Top-5 Hepta Picks (As of {as_of} for {for_mon}): {[p['ticker'] for p in top5]}")
+    log(f"Monday Clean Top-5 Picks (As of {as_of} for {for_mon}): {[p['ticker'] for p in top5]} | Skipped Red Flags: {[p['ticker'] for p in skipped_flags]}")
 
     rows_html = "".join(
         f"""<tr>
@@ -59,6 +76,10 @@ def run(refresh_signals: bool = True) -> None:
     )
 
     keep_chips = " · ".join(f"<strong>#{k['rank']} {k['ticker']}</strong> (${k.get('close_price', k.get('close_price_2026_11_27', 0)):,.2f})" for k in keep_zone)
+    skip_banner = ""
+    if skipped_flags:
+        skip_txt = ", ".join(f"#{s['rank']} {s['ticker']} ({red_flag_map[s['ticker']]})" for s in skipped_flags)
+        skip_banner = f'<div style="margin-bottom:10px; padding:9px 12px; border-radius:8px; background:#450a0a; border:1px solid #991b1b; color:#fecaca; font-size:12.5px;"><strong>🚨 Skipped by Local Gemma 4B News Red-Flag Shield:</strong> {skip_txt} — automatically promoted next highest-ranked clean stock!</div>'
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -80,9 +101,10 @@ def run(refresh_signals: bool = True) -> None:
 </head>
 <body>
     <div class="card">
-        <div class="badge">Walk-Forward Ortho-Hepta [k=5, 42d, Keep 2.2x, TSL 22%]</div>
+        <div class="badge">Walk-Forward Ortho-Hepta + Gemma 4B News Shield [k=5, 42d, Keep 2.2x, TSL 22%]</div>
         <h1>Monday $500 Ranked Buy &amp; Sell Sheet</h1>
         <div class="sub">Signals Locked: <strong>{as_of}</strong> for Session <strong>{for_mon}</strong> | VIX: {plan.get('vix','—')} | S&amp;P Breadth200: {plan.get('breadth_200_pct','—')}%</div>
+        {skip_banner}
         <table>
             <thead>
                 <tr><th>Rank &amp; Stock</th><th>Last Close</th><th>7-Model Score</th><th>-22% Stop</th><th>Invest ($)</th><th>Est. Shares</th></tr>
@@ -119,14 +141,6 @@ def run(refresh_signals: bool = True) -> None:
         payload["sha"] = sha
     r_put = requests.put(url, headers=headers, json=payload, timeout=30)
     log(f"Pushed monday_picks.html to GitHub: {r_put.status_code}")
-
-    # Also run local Gemma 4B Yahoo News & Bombshell Sentiment scan for /portfolio (non-blocking if Ollama is off)
-    try:
-        from local_news_sentiment import run_news_radar
-        nd = run_news_radar(max_ranked=11)
-        log(f"Local Gemma 4B scanned {nd['stocks_scanned']} stocks in {nd['total_elapsed_sec']}s | Red flags: {nd['hard_red_flags']}")
-    except Exception as exc:
-        log(f"Local Gemma 4B news scan skipped: {exc}")
 
 
 if __name__ == "__main__":
