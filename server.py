@@ -364,7 +364,7 @@ def api_news_sentiment():
 def api_news_sentiment_refresh():
     try:
         from local_news_sentiment import run_news_radar
-        data = run_news_radar(max_ranked=11)
+        data = run_news_radar(max_ranked=12)
         data["ready"] = True
         return data
     except Exception as exc:
