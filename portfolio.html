@@ -93,23 +93,36 @@
 
 <script>
     async function loadPortfolio() {
-        const res = await fetch('/api/portfolio');
+        const [res, newsRes] = await Promise.all([fetch('/api/portfolio'), fetch('/api/news-sentiment')]);
         const data = await res.json();
+        const nd = await newsRes.json();
+        const redFlagMap = {};
+        if (nd && nd.items) {
+            nd.items.forEach(it => {
+                if (it.red_flag && it.red_flag !== 'None') redFlagMap[it.ticker] = it.red_flag;
+            });
+        }
         const s = data.summary;
         const rebText = s.last_rebalance_date ? `Last 42d Rebal: ${s.last_rebalance_date}` : 'Ready for Week 1 Monday Buy';
         document.getElementById('cards').innerHTML = `
             <div class="card"><div class="lbl">Total Cash Invested</div><div class="val">$${Number(s.total_invested || 0).toLocaleString()}</div><div class="sub">${rebText}</div></div>
             <div class="card"><div class="lbl">Current Open Value</div><div class="val">$${Number(s.open_value || 0).toLocaleString()}</div><div class="sub">Closed Proceeds: $${Number(s.sold_proceeds || 0).toLocaleString()}</div></div>
             <div class="card"><div class="lbl">Net Profit / ROI</div><div class="val ${s.profit >= 0 ? 'pos' : 'neg'}">$${Number(s.profit || 0).toLocaleString()} (${s.roi_pct}%)</div><div class="sub">Includes reinvested exits</div></div>
-            <div class="card"><div class="lbl">Open / Closed Lots</div><div class="val">${s.open_count} / ${s.sold_count}</div><div class="sub">Stop Parachute: -22% from peak</div></div>
+            <div class="card"><div class="lbl">Open / Closed Lots</div><div class="val">${s.open_count} / ${s.sold_count}</div><div class="sub">Daily -22% Stop + Gemma News Shield</div></div>
         `;
 
         const mp = data.monday_plan || {};
         if (mp.top_15_ranked && mp.top_15_ranked.length) {
-            const top5 = mp.top_15_ranked.slice(0, 5);
-            const keep6 = mp.top_15_ranked.slice(5, 11);
+            const cleanRanked = mp.top_15_ranked.filter(p => !redFlagMap[p.ticker]);
+            const skippedRanked = mp.top_15_ranked.slice(0, 10).filter(p => !!redFlagMap[p.ticker]);
+            const top5 = cleanRanked.slice(0, 5);
+            const keep6 = cleanRanked.slice(5).filter(p => Number(p.rank) <= 11);
+            const skipHtml = skippedRanked.length
+                ? `<div style="margin-bottom:8px; padding:7px 10px; border-radius:7px; background:#450a0a; border:1px solid #991b1b; color:#fecaca; font-size:12px;">🚨 <strong>Auto-Skipped by Gemma 4B News Shield:</strong> ${skippedRanked.map(p => `#${p.rank} ${p.ticker} (${redFlagMap[p.ticker]})`).join(', ')} → Promoted next clean Top-10 stock!</div>`
+                : '';
             document.getElementById('nextMondayBox').innerHTML = `
-                <div style="margin-bottom:8px; color:#94a3b8; font-size:12.5px;">Signals Locked: <strong>${mp.as_of_friday_close}</strong> for Session <strong>${mp.for_monday_session}</strong> | VIX: ${mp.vix} | Breadth200: ${mp.breadth_200_pct}%</div>
+                <div style="margin-bottom:8px; color:#94a3b8; font-size:12.5px;">Signals Locked: <strong>${mp.as_of_friday_close}</strong> for Session <strong>${mp.for_monday_session}</strong> | VIX: ${mp.vix} | Breadth200: ${mp.breadth_200_pct}% · <span style="color:#4ade80;">Stock Buy/Sell Only (Zero Bank Transfers)</span></div>
+                ${skipHtml}
                 <div style="margin-bottom:10px;">
                     ${top5.map(p => `<span class="chip" style="border-color:#22c55e66; color:#4ade80;">#${p.rank} ${p.ticker} ($${Number(p.close_price || p.close_price_2026_11_27).toFixed(2)} · Buy $100 · Stop $${Number(p.stop_loss_22pct_price).toFixed(2)})</span>`).join('')}
                 </div>
@@ -162,7 +175,7 @@
             `).join('')
             : `<tr><td colspan="8" style="color:#94a3b8; text-align:center; padding:14px;">No transactions recorded yet in clean Phase-3 ledger.</td></tr>`;
 
-        loadNewsSentiment();
+        renderNewsData(nd);
     }
 
     function renderNewsData(nd) {
@@ -223,8 +236,8 @@
         btn.disabled = true;
         btn.textContent = '⏳ Gemma 4B Reading Live Yahoo News (~30s)...';
         try {
-            const r = await fetch('/api/news-sentiment/refresh', { method: 'POST' });
-            renderNewsData(await r.json());
+            await fetch('/api/news-sentiment/refresh', { method: 'POST' });
+            await loadPortfolio();
         } finally {
             btn.disabled = false;
             btn.textContent = '🔄 Scan Live Yahoo News Now (Gemma 4B)';
