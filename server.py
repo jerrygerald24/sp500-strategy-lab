@@ -31,6 +31,7 @@ MONDAY_PLAN_PATH = BASE_DIR / "results" / "monday_500_live_plan.json"
 FORWARD_LEDGER_PATH = BASE_DIR / "results" / "live_forward_ledger.jsonl"
 ROLLING_EVO_PATH = BASE_DIR / "results" / "rolling_5yr_evolution.json"
 TAX_SMART_PATH = BASE_DIR / "results" / "tax_smart_study.json"
+NEWS_SENTIMENT_PATH = BASE_DIR / "results" / "news_sentiment_live.json"
 
 app = FastAPI(title="S&P 500 Strategy Lab & Autonomous Research Engine")
 
@@ -97,6 +98,14 @@ def serve_tax():
     if not tax_file.exists():
         return HTMLResponse("<h3>Tax-Smart 366-Day Visual Simulator is initializing...</h3>")
     return tax_file.read_text(encoding="utf-8")
+
+
+@app.get("/scripts", response_class=HTMLResponse)
+def serve_scripts_guide():
+    guide_file = BASE_DIR / "scripts_guide.html"
+    if not guide_file.exists():
+        return HTMLResponse("<h3>Python Scripts Guide is initializing...</h3>")
+    return guide_file.read_text(encoding="utf-8")
 
 
 @app.get("/api/dataset-info")
@@ -337,6 +346,29 @@ def api_lab_tax_smart():
         return data
     except Exception as exc:
         return {"ready": False, "error": str(exc)}
+
+
+@app.get("/api/news-sentiment")
+def api_news_sentiment():
+    if not NEWS_SENTIMENT_PATH.exists():
+        return {"ready": False, "items": []}
+    try:
+        data = json.loads(NEWS_SENTIMENT_PATH.read_text(encoding="utf-8"))
+        data["ready"] = True
+        return data
+    except Exception as exc:
+        return {"ready": False, "error": str(exc), "items": []}
+
+
+@app.post("/api/news-sentiment/refresh")
+def api_news_sentiment_refresh():
+    try:
+        from local_news_sentiment import run_news_radar
+        data = run_news_radar(max_ranked=11)
+        data["ready"] = True
+        return data
+    except Exception as exc:
+        return {"ready": False, "error": str(exc), "items": []}
 
 
 class StrategyExportItem(BaseModel):
