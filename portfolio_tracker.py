@@ -159,7 +159,7 @@ def _set_state(conn: sqlite3.Connection, key: str, value: str) -> None:
     )
 
 
-def load_or_refresh_hepta_plan(force_refresh: bool = False) -> dict:
+def load_or_refresh_hepta_plan(force_refresh: bool = False, allow_auto_refresh: bool = True) -> dict:
     """Load `results/monday_500_live_plan.json`, refreshing data + 7-expert rankings if requested or stale."""
     needs_score = force_refresh or (not PLAN_JSON.exists())
     plan = {}
@@ -167,7 +167,7 @@ def load_or_refresh_hepta_plan(force_refresh: bool = False) -> dict:
         plan = json.loads(PLAN_JSON.read_text(encoding="utf-8"))
         if "all_ranked" not in plan:
             needs_score = True
-        else:
+        elif allow_auto_refresh:
             as_of = pd.Timestamp(plan["as_of_friday_close"])
             age_days = (pd.Timestamp(datetime.now().date()) - as_of).days
             if age_days > 4:
@@ -184,17 +184,18 @@ def load_or_refresh_hepta_plan(force_refresh: bool = False) -> dict:
     return plan
 
 
-def fetch_live_market_snapshot(tickers: list[str]) -> tuple[dict[str, float], set[str]]:
+def fetch_live_market_snapshot(tickers: list[str]) -> tuple[dict[str, float], set[str], dict[str, pd.Series]]:
     """
-    Fetch recent ~45 trading days of unadjusted Close/High/Low prices to:
+    Fetch recent ~3 months of unadjusted daily Close/High/Low prices to:
       1. Get latest tradable price per ticker
       2. Detect any newly-pinned cash-buyout stocks (30d high-low range < 3.2% or 20d ann vol < 6.8%)
+      3. Return full daily close series per ticker so `max_price` tracks true daily high-water marks since `buy_date`!
     """
     if not tickers:
-        return {}, set()
+        return {}, set(), {}
     dl = yf.download(sorted(set(tickers)), period="3mo", interval="1d", progress=False, auto_adjust=False, threads=True)
     if dl.empty:
-        return {}, set()
+        return {}, set(), {}
 
     if isinstance(dl.columns, pd.MultiIndex):
         closes = dl["Close"]
@@ -207,6 +208,7 @@ def fetch_live_market_snapshot(tickers: list[str]) -> tuple[dict[str, float], se
 
     latest_prices: dict[str, float] = {}
     live_pinned_buyouts: set[str] = set()
+    close_history: dict[str, pd.Series] = {}
 
     for sym in tickers:
         if sym not in closes:
@@ -220,7 +222,10 @@ def fetch_live_market_snapshot(tickers: list[str]) -> tuple[dict[str, float], se
         last_p = float(s.iloc[-1])
         if last_p <= 0 or not math.isfinite(last_p):
             continue
+        s_clean = s.copy()
+        s_clean.index = pd.to_datetime(s_clean.index).tz_localize(None).normalize()
         latest_prices[sym] = last_p
+        close_history[sym] = s_clean
 
         if len(s) >= 30:
             h30 = float(highs[sym].dropna().iloc[-30:].max()) if sym in highs else float(s.iloc[-30:].max())
@@ -230,7 +235,7 @@ def fetch_live_market_snapshot(tickers: list[str]) -> tuple[dict[str, float], se
             if rng_30d < 0.032 or vol_20d < 0.068:
                 live_pinned_buyouts.add(sym)
 
-    return latest_prices, live_pinned_buyouts
+    return latest_prices, live_pinned_buyouts, close_history
 
 
 def select_target_top5(
@@ -323,25 +328,53 @@ def run_weekly_cycle(
     no_trim_winners: bool = True,
     tax_smart_366: bool = True,
     tax_smart_min_days: int = 240,
+    stops_only: bool = False,
 ) -> dict:
+    if stops_only:
+        weekly_budget = 0.0
+        force_rebalance = False
     if tax_smart_366:
         no_trim_winners = True
-    plan = load_or_refresh_hepta_plan(force_refresh=refresh_signals)
+    plan = load_or_refresh_hepta_plan(force_refresh=refresh_signals, allow_auto_refresh=(not stops_only))
     all_ranked = plan.get("all_ranked") or plan.get("top_15_ranked", [])
     rank_map = {r["ticker"]: int(r["rank"]) for r in all_ranked}
     plan_pinned = {b["ticker"] for b in plan.get("excluded_pinned_buyouts", [])}
 
     alpaca = get_alpaca_client() if (execute_alpaca and not dry_run) else None
+    today_str = datetime.now().strftime("%Y-%m-%d")
+
+    # On Tue-Fri --stops-only runs, skip live order placement if US stock market is closed today (e.g., holiday)
+    if stops_only and alpaca is not None:
+        try:
+            if not alpaca.get_clock().is_open:
+                print(f"[DailyStopLossGuard] US market is currently closed ({today_str}) — skipping live order execution.")
+                return {
+                    "date": today_str,
+                    "signal_as_of": plan.get("as_of_friday_close", ""),
+                    "stops_only": True,
+                    "market_closed": True,
+                    "is_rebalance_day": False,
+                    "bdays_since_rebalance": 0,
+                    "weekly_budget": 0.0,
+                    "reinvested_proceeds": 0.0,
+                    "total_deployed": 0.0,
+                    "excluded_buyouts": sorted(plan_pinned),
+                    "sells": [],
+                    "buys": [],
+                    "keep_cushion_6_to_11": [],
+                }
+        except Exception as exc:
+            print(f"[DailyStopLossGuard] Warning checking market clock: {exc}")
+
     conn = sqlite3.connect(DB_PATH)
     init_db(conn)
-    today_str = datetime.now().strftime("%Y-%m-%d")
 
     open_rows = conn.execute(
         "SELECT id, buy_date, bucket, ticker, shares, buy_price, max_price, current_price FROM lots WHERE status = 'OPEN' ORDER BY id ASC"
     ).fetchall()
     open_tickers = sorted({r[3] for r in open_rows})
     candidate_tickers = [r["ticker"] for r in all_ranked[:30]]
-    live_prices, live_pinned = fetch_live_market_snapshot(sorted(set(open_tickers) | set(candidate_tickers)))
+    live_prices, live_pinned, close_history = fetch_live_market_snapshot(sorted(set(open_tickers) | set(candidate_tickers)))
     pinned_buyouts = plan_pinned | live_pinned
 
     # Determine whether today is a scheduled 42-trading-day (~2-month) Rebalance Monday
@@ -349,7 +382,7 @@ def run_weekly_cycle(
     bdays_since_reb = 0
     if last_reb_str:
         bdays_since_reb = max(0, len(pd.bdate_range(pd.Timestamp(last_reb_str), pd.Timestamp(today_str))) - 1)
-    is_rebalance_day = bool(force_rebalance or (open_rows and bdays_since_reb >= REBALANCE_TRADING_DAYS))
+    is_rebalance_day = False if stops_only else bool(force_rebalance or (open_rows and bdays_since_reb >= REBALANCE_TRADING_DAYS))
 
     sells_executed: list[dict] = []
     sold_today_tickers: set[str] = set()
@@ -357,14 +390,21 @@ def run_weekly_cycle(
     surviving_lots: list[dict] = []
 
     # =========================================================================
-    # STEP 1: Check Weekly Emergency Exits (-22% Stop-Loss & Merger Buyout)
-    #         + 42-Day Rank-Decay Exit (Rank > #11)
+    # STEP 1: Check Daily Emergency Exits (-22% Stop-Loss & Merger Buyout)
+    #         + Monday 42-Day Rank-Decay / 366-Day Tax Graduation Exits
     # =========================================================================
     for lot_id, buy_date, bucket, ticker, shares, buy_price, max_price, last_known_p in open_rows:
         live_rk = rank_map.get(ticker, 999)
         has_live = ticker in live_prices
         curr_p = live_prices.get(ticker, float(last_known_p or buy_price))
-        new_max = max(float(max_price), curr_p)
+
+        # True Daily High-Water Mark: inspect all daily closes since `buy_date` so mid-week peaks are never missed!
+        hist_peak = curr_p
+        if ticker in close_history:
+            s_since = close_history[ticker].loc[pd.Timestamp(buy_date):]
+            if not s_since.empty:
+                hist_peak = max(hist_peak, float(s_since.max()))
+        new_max = max(float(max_price), curr_p, hist_peak)
         stop_22_p = round(new_max * (1.0 - TRAILING_STOP_PCT), 2)
         appr_pct = ((curr_p - buy_price) / buy_price * 100.0) if buy_price > 0 else 0.0
 
@@ -376,8 +416,8 @@ def run_weekly_cycle(
             sell_reason = "BUYOUT_EXIT"
         elif curr_p <= new_max * (1.0 - TRAILING_STOP_PCT):
             sell_reason = "TSL_22%"
-        elif tax_smart_366 and live_rk > KEEP_RANK_MAX and held_cal_days >= 366:
-            # Tax-Smart Graduation: Stale lot crossed 366+ calendar days -> Long-Term Capital Gains exit!
+        elif (not stops_only) and tax_smart_366 and live_rk > KEEP_RANK_MAX and held_cal_days >= 366:
+            # Tax-Smart Graduation (Mondays): Stale lot crossed 366+ calendar days -> Long-Term Capital Gains exit!
             sell_reason = f"LT_366D_STALE_#{live_rk}"
         elif is_rebalance_day and live_rk > KEEP_RANK_MAX:
             if tax_smart_366 and appr_pct > 0.0 and (tax_smart_min_days <= held_cal_days < 366):
@@ -549,7 +589,12 @@ def run_weekly_cycle(
         total_cash_to_deploy = weekly_budget + reinvest_pool
         if len(target_5) > 0 and total_cash_to_deploy >= MIN_ORDER_USD:
             per_stock = round(total_cash_to_deploy / len(target_5), 2)
-            reason_tag = "WEEKLY_DCA+REINVEST" if reinvest_pool > 0 else "WEEKLY_MONDAY_DCA"
+            if stops_only:
+                reason_tag = "DAILY_STOP_REINVEST"
+            elif reinvest_pool > 0:
+                reason_tag = "WEEKLY_DCA+REINVEST"
+            else:
+                reason_tag = "WEEKLY_MONDAY_DCA"
             for t_info in target_5:
                 if per_stock >= MIN_ORDER_USD:
                     buy_orders.append((t_info, per_stock, reason_tag))
@@ -592,12 +637,12 @@ def run_weekly_cycle(
                 )
 
     if not dry_run:
-        if is_rebalance_day or not last_reb_str:
+        if (not stops_only) and (is_rebalance_day or not last_reb_str):
             _set_state(conn, "last_rebalance_date", today_str)
         conn.commit()
     conn.close()
 
-    if not dry_run:
+    if (not dry_run) and (not stops_only):
         try:
             import quarterly_audit
             quarterly_audit.record_latest_plan()
@@ -608,6 +653,8 @@ def run_weekly_cycle(
     return {
         "date": today_str,
         "signal_as_of": plan.get("as_of_friday_close", ""),
+        "stops_only": stops_only,
+        "market_closed": False,
         "is_rebalance_day": is_rebalance_day,
         "bdays_since_rebalance": bdays_since_reb,
         "weekly_budget": round(weekly_budget, 2),
@@ -671,9 +718,10 @@ def main() -> None:
     parser.add_argument("--tax-smart-366", action="store_true", default=True, help="Default ON: keep -22% crash stop ON 24/7, shield mature profitable stale lots to 366+ days, cut losing stale lots at 42d")
     parser.add_argument("--tax-smart-min-days", type=int, default=240, help="Min days held before shielding a profitable stale lot to Day 366 (default: 240 = #1 Finish-Line 8m+ Shield; 0 = all profitable lots)")
     parser.add_argument("--ira-tax-blind", action="store_true", help="IRA/401k mode: disable 366d tax shield and enable 20%% winner trimming")
+    parser.add_argument("--stops-only", action="store_true", help="Daily Tue-Fri Crash-Stop Watchdog: $0 new cash, updates daily peak closes & executes ONLY -22%% stops / buyout exits + reinvests rescued cash")
     args = parser.parse_args()
 
-    eff_budget = (args.alloc * TOP_K) if (args.alloc is not None) else args.budget
+    eff_budget = 0.0 if args.stops_only else ((args.alloc * TOP_K) if (args.alloc is not None) else args.budget)
     eff_tax_smart = False if args.ira_tax_blind else args.tax_smart_366
     eff_no_trim = False if args.ira_tax_blind else args.no_trim_winners
 
@@ -687,10 +735,16 @@ def main() -> None:
         no_trim_winners=eff_no_trim,
         tax_smart_366=eff_tax_smart,
         tax_smart_min_days=args.tax_smart_min_days,
+        stops_only=args.stops_only,
     )
 
     mode_tag = "[DRY RUN PREVIEW]" if args.dry_run else "[LIVE RECORDED]"
-    reb_tag = "42-DAY REBALANCE + WEEKLY DCA" if report["is_rebalance_day"] else f"WEEKLY DCA ({report['bdays_since_rebalance']}/{REBALANCE_TRADING_DAYS} trading days since rebalance)"
+    if report.get("stops_only"):
+        reb_tag = "DAILY STOP-LOSS & PEAK WATCHDOG ($0 New Cash)"
+    elif report["is_rebalance_day"]:
+        reb_tag = "42-DAY REBALANCE + WEEKLY DCA"
+    else:
+        reb_tag = f"WEEKLY DCA ({report['bdays_since_rebalance']}/{REBALANCE_TRADING_DAYS} trading days since rebalance)"
     tax_tag = f"Tax-Smart 366d Shield ON (min_days={args.tax_smart_min_days}, 31d wash guard)" if eff_tax_smart else "IRA Tax-Blind Mode"
     lines_out = [
         f"\n=== WALK-FORWARD ORTHO-HEPTA MONDAY REPORT ({report['date']}) {mode_tag} ===",
