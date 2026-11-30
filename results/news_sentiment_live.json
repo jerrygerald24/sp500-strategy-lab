@@ -1,0 +1,420 @@
+{
+  "generated_at": "2026-11-29 19:51:46",
+  "model": "gemma4:e4b",
+  "think_mode": false,
+  "stocks_scanned": 11,
+  "total_elapsed_sec": 109.87,
+  "avg_sec_per_stock": 9.99,
+  "hard_red_flags": [
+    "PANW"
+  ],
+  "items": [
+    {
+      "ticker": "CRL",
+      "company": "Charles River Laboratories",
+      "sector": "Health Care",
+      "role": "Monday Buy #1",
+      "sentiment": "Bullish",
+      "score": 65,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "AI boosts drug discovery pipeline",
+      "plain_english_take": "Multiple sources point to strong growth drivers, including AI's impact on drug development and recent stock surges. No immediate red flags are visible in these headlines.",
+      "inference_sec": 10.47,
+      "headlines": [
+        {
+          "title": "Charles River Laboratories International (CRL) Positioned to Benefit as AI Accelerates Drug Discovery Pipelines",
+          "summary": "Baron Capital, an investment management company, released its third-quarter 2026 investor letter for its \u201cBaron Asset Fund\u201d. The letter can be downloaded here. During the third quarter, markets navigated the Federal Reserve\u2019s rate hike, ...",
+          "pub_date": "2026-11-27 15:26",
+          "provider": "Insider Monkey",
+          "url": "https://finance.yahoo.com/healthcare/articles/charles-river-laboratories-international-crl-152608033.html"
+        },
+        {
+          "title": "Are Wall Street Analysts Predicting Charles River Laboratories Stock Will Climb or Sink?",
+          "summary": "Charles River Laboratories has significantly outperformed the market, while raised guidance, earnings growth, and bullish analyst sentiment support continued optimism.",
+          "pub_date": "2026-11-26 13:21",
+          "provider": "Barchart",
+          "url": "https://www.barchart.com/story/news/9018975/are-wall-street-analysts-predicting-charles-river-laboratories-stock-will-climb-or-sink"
+        },
+        {
+          "title": "eBay Upgraded, Hilton Downgraded: Updated Rankings on Top Blue-Chip Stocks",
+          "summary": "During these busy times, it pays to stay on top of the latest profit opportunities. And today\u2019s blog post should be a great place to start. After taking a close look at the latest data on institutional buying pressure and each company\u2019s ...",
+          "pub_date": "2026-11-23 17:04",
+          "provider": "InvestorPlace",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/ebay-upgraded-hilton-downgraded-updated-170422599.html"
+        }
+      ],
+      "rank": 1
+    },
+    {
+      "ticker": "MRNA",
+      "company": "Moderna",
+      "sector": "Health Care",
+      "role": "Monday Buy #2",
+      "sentiment": "Bullish",
+      "score": 65,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "Biotech sector rally and vaccine trials",
+      "plain_english_take": "The stock is seeing positive momentum driven by general biotech sector interest and positive news about vaccine trials. No immediate red flags are apparent from these headlines.",
+      "inference_sec": 9.84,
+      "headlines": [
+        {
+          "title": "Goldman Sachs sends a strong signal on Moderna's 675% run",
+          "summary": "Here\u2019s what could happen to MRNA shares next.",
+          "pub_date": "2026-11-29 19:03",
+          "provider": "TheStreet",
+          "url": "https://www.thestreet.com/investing/stocks/mrna-moderna-goldman-sachs-maintains-modernas-12-month-price-target-after-analyst-day"
+        },
+        {
+          "title": "Moderna Soars 17% in a Week as Money Rotates Into Biotech. Now Comes the Kidney Cancer Test",
+          "summary": "Key TakeawaysModerna shares rose 17% in the past week, more than double the Nasdaq 100\u2019s gain, on a market rally and a rotation into biotech. Kidney cancer data on intismeran, the vaccine Moderna shares with Merck, could come as soon as ...",
+          "pub_date": "2026-11-28 21:20",
+          "provider": "TIKR",
+          "url": "https://www.tikr.com/blog/moderna-soars-17-in-a-week-as-money-rotates-into-biotech-now-comes-the-kidney-cancer-test?ref=yahoofinance&tlnk=yf-261128-8m38cq2w"
+        },
+        {
+          "title": "Have You Already Missed Moderna Stock's Run?",
+          "summary": "Today's big story: Anthropic Broke Its $83 IPO Price. What Did Facebook Do Next.",
+          "pub_date": "2026-11-27 20:36",
+          "provider": "Trefis",
+          "url": "https://www.trefis.com/stock/mrna/articles/629406/have-you-already-missed-moderna-stock-s-run/2026-11-27"
+        }
+      ],
+      "rank": 2
+    },
+    {
+      "ticker": "BBY",
+      "company": "Best Buy",
+      "sector": "Consumer Discretionary",
+      "role": "Monday Buy #3",
+      "sentiment": "Cautious",
+      "score": 15,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "Retail holiday spending and dividends",
+      "plain_english_take": "The focus is on holiday sales and which retailers are paying reliable dividends. Nothing in these headlines suggests an immediate, dangerous risk for long-term investors.",
+      "inference_sec": 9.4,
+      "headlines": [
+        {
+          "title": "Apple, Microsoft, and Google share their best Cyber Monday deals",
+          "summary": "What they\u2019re offering this year comes with a catch most shoppers will miss.",
+          "pub_date": "2026-11-29 19:17",
+          "provider": "TheStreet",
+          "url": "https://www.thestreet.com/retail/apple-microsoft-and-google-share-their-best-cyber-monday-deals"
+        },
+        {
+          "title": "Our Pick Of The Best Dividend Stocks In November 2026",
+          "summary": "Interest rate traders now expect central banks to keep policy tight for years, which makes dependable cash payouts far more valuable than distant growth stories. Reliable dividend income can help offset the drag of higher borrowing costs...",
+          "pub_date": "2026-11-28 19:08",
+          "provider": "Simply Wall St.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/pick-best-dividend-stocks-november-190813282.html"
+        },
+        {
+          "title": "3 Undervalued Stocks Trading Up To 36% Below Cash Flow Value",
+          "summary": "Interest rate futures now point to central bank policies staying tighter for longer, which puts a spotlight back on hard cash rather than hopeful stories. When borrowing stays expensive, businesses that generate solid cash and still trad...",
+          "pub_date": "2026-11-28 02:10",
+          "provider": "Simply Wall St.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/3-undervalued-stocks-trading-36-021020174.html"
+        }
+      ],
+      "rank": 3
+    },
+    {
+      "ticker": "REGN",
+      "company": "Regeneron Pharmaceuticals",
+      "sector": "Health Care",
+      "role": "Monday Buy #4",
+      "sentiment": "Neutral",
+      "score": 15,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "Industry sector rotation and analyst mentions",
+      "plain_english_take": "Regeneron was mentioned positively by an analyst list, but the overall headlines show mixed sector activity. There are no immediate red flags for the stock.",
+      "inference_sec": 9.66,
+      "headlines": [
+        {
+          "title": "Regeneron\u2019s Revenue Rose 36% With One Weak Spot in Jim Cramer\u2019s Biotech Pick",
+          "summary": "We just published the list of 10 Best Healthcare Stocks to Buy According to Jim Cramer and Hedge Funds, and Regeneron Pharmaceuticals, Inc. (NASDAQ:REGN) ranked 8th on this list. U.S. healthcare spending kept rising in 2026 as federal po...",
+          "pub_date": "2026-11-29 12:36",
+          "provider": "Insider Monkey",
+          "url": "https://finance.yahoo.com/healthcare/articles/regeneron-revenue-rose-36-one-123619033.html"
+        },
+        {
+          "title": "Tevogen (TVGN) Stock Is Down 15.8% Today Without Company News",
+          "summary": "Tevogen shares fell 15.8% on Friday, Nov. 27, with no company-specific news to explain the drop.",
+          "pub_date": "2026-11-27 15:15",
+          "provider": "GuruFocus.com",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/tevogen-tvgn-stock-down-15-151516196.html"
+        },
+        {
+          "title": "SNY Up Almost 29% in a Month: Should You Buy, Hold or Sell the Stock?",
+          "summary": "Sanofi's 28.8% rally is driven by strong earnings, Dupixent growth and the proposed Insmed deal, but can its momentum overcome key risks?",
+          "pub_date": "2026-11-27 12:06",
+          "provider": "Zacks",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/sny-almost-29-month-buy-120600409.html"
+        }
+      ],
+      "rank": 4
+    },
+    {
+      "ticker": "PANW",
+      "company": "Palo Alto Networks",
+      "sector": "Information Technology",
+      "role": "Monday Buy #5",
+      "sentiment": "Cautious",
+      "score": -15,
+      "red_flag": "Accounting_SEC_Fraud",
+      "action_signal": "HARD_RED_FLAG_REVIEW",
+      "key_catalyst": "Fraud claims and valuation concerns",
+      "plain_english_take": "There are serious allegations of fraud against the company, which is a major red flag. Additionally, some analysis suggests the stock might be fully valued despite recent positive news.",
+      "inference_sec": 9.39,
+      "headlines": [
+        {
+          "title": "Should You Buy SentinelOne Stock Before Dec. 3? Palo Alto Networks Just Gave You a Big Hint.",
+          "summary": "Cybersecurity demand is soaring as artificial intelligence transforms the threat landscape.",
+          "pub_date": "2026-11-29 12:25",
+          "provider": "Motley Fool",
+          "url": "https://www.fool.com/investing/2026/11/29/should-buy-sentinelone-stock-before-dec-3-palo-alto-networks-big-hint/"
+        },
+        {
+          "title": "Your Palo Alto Networks Thesis Has One Loose End",
+          "summary": "Today's big story: Anthropic Broke Its $83 IPO Price. What Did Facebook Do Next.",
+          "pub_date": "2026-11-27 20:46",
+          "provider": "Trefis",
+          "url": "https://www.trefis.com/stock/panw/articles/629398/your-palo-alto-networks-thesis-has-one-loose-end/2026-11-27"
+        },
+        {
+          "title": "Palo Alto Networks hit with fraud claims after blowout quarter",
+          "summary": "A former Palo Alto Networks insider says the timing of certain deals was no accident. The company calls his claims meritless and plans to fight.",
+          "pub_date": "2026-11-27 17:47",
+          "provider": "TheStreet",
+          "url": "https://www.thestreet.com/investing/palo-alto-networks-ex-vp-lawsuit-early-booked-deals-fraud-claims"
+        }
+      ],
+      "rank": 5
+    },
+    {
+      "ticker": "CDW",
+      "company": "CDW Corporation",
+      "sector": "Information Technology",
+      "role": "Keep Cushion #6",
+      "sentiment": "Neutral",
+      "score": 15,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "AI focus and dividend history",
+      "plain_english_take": "The company is highlighting new AI tools and has a long history of raising its dividend. Be aware of mentions regarding rising debt and shrinking margins.",
+      "inference_sec": 9.35,
+      "headlines": [
+        {
+          "title": "CDW Just Raised Its Dividend 8%. This Overlooked Tech Stock Deserves a Closer Look",
+          "summary": "A 1.5% yield rarely excites income hunters, yet this IT supplier has raised its payout twelve years running while its rivals pay nothing. Rising debt and shrinking margins complicate the story for anyone building a retirement paycheck.",
+          "pub_date": "2026-11-29 21:17",
+          "provider": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/11/29/cdw-just-raised-its-dividend-8-this-overlooked-tech-stock-deserves-a-closer-look/"
+        },
+        {
+          "title": "CDW Stock Earnings Beat Has The Bull Case Changed?",
+          "summary": "CDW Corporation recently reported solid Q3 results, including a 20.8% year over year rise in commercial net sales and new AI focused offerings such as CDW AI Control Plane, AI Elevate, and BuildIQ, aimed at helping customers manage and d...",
+          "pub_date": "2026-11-26 06:14",
+          "provider": "Simply Wall St.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/cdw-stock-earnings-beat-bull-061445024.html"
+        },
+        {
+          "title": "CDW (CDW) Stock Is Up 5.5% Today Alongside IT Services Peers",
+          "summary": "On Wednesday, Nov. 25, the shares rose 5.5% alongside IT services peers, without company-specific news",
+          "pub_date": "2026-11-25 19:15",
+          "provider": "GuruFocus.com",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/cdw-cdw-stock-5-5-191517348.html"
+        }
+      ],
+      "rank": 6
+    },
+    {
+      "ticker": "APA",
+      "company": "APA Corporation",
+      "sector": "Energy",
+      "role": "Keep Cushion #7",
+      "sentiment": "Bullish",
+      "score": 65,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "Analyst upgrades and strong earnings outlook",
+      "plain_english_take": "Analysts are issuing strong buy recommendations based on improving earnings and value metrics. The news is overwhelmingly positive, but be mindful of the stock's recent sharp price movements.",
+      "inference_sec": 10.34,
+      "headlines": [
+        {
+          "title": "APA Is Up 90%, But The Story Isn't Finished",
+          "summary": "APA spent much of the past year releasing upbeat earnings, lifting free cash flow guidance, and stepping up buybacks, even as its share price swung sharply around geopolitical headlines and gas curtailments. For APA shareholders, the ret...",
+          "pub_date": "2026-11-30 02:08",
+          "provider": "Simply Wall St.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/apa-90-story-isnt-finished-020816892.html"
+        },
+        {
+          "title": "How Strong Buy Upgrade Will Impact APA Stock Investors",
+          "summary": "APA Corporation has been highlighted for rising earnings estimates and a value profile supported by lower P/E, P/B, and P/S ratios relative to peers. The combination of stronger earnings expectations and an assessment that APA may be und...",
+          "pub_date": "2026-11-29 08:07",
+          "provider": "Simply Wall St.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/strong-buy-upgrade-impact-apa-080744555.html"
+        },
+        {
+          "title": "APA (APA) Upgrade Puts Its Fair Value Back In Focus",
+          "summary": "APA (APA) recently drew fresh attention after Zacks upgraded the stock to a Rank #1 Strong Buy, citing higher earnings estimates and a value score that points to potentially attractive pricing for patient investors. At a share price of $...",
+          "pub_date": "2026-11-29 07:09",
+          "provider": "Simply Wall St.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/apa-apa-upgrade-puts-fair-070948439.html"
+        }
+      ],
+      "rank": 7
+    },
+    {
+      "ticker": "CNC",
+      "company": "Centene Corporation",
+      "sector": "Health Care",
+      "role": "Keep Cushion #8",
+      "sentiment": "Cautious",
+      "score": -15,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "Industry consolidation and regulatory pressure",
+      "plain_english_take": "The sector faces regulatory scrutiny due to market concentration, and competitors are showing weakness. Keep monitoring regulatory developments for potential headwinds.",
+      "inference_sec": 9.26,
+      "headlines": [
+        {
+          "title": "Centene (CNC) Down 3.5% Since Last Earnings Report: Can It Rebound?",
+          "summary": "Centene (CNC) reported earnings 30 days ago. What's next for the stock? We take a look at earnings estimates for some clues.",
+          "pub_date": "2026-11-26 15:30",
+          "provider": "Zacks",
+          "url": "https://finance.yahoo.com/healthcare/articles/centene-cnc-down-3-5-153008836.html"
+        },
+        {
+          "title": "Just a handful of payers control US health insurance markets, AMA warns",
+          "summary": "New data from the physician lobby finds 95% of metro health insurance markets are still highly concentrated, fueling calls for regulatory scrutiny.",
+          "pub_date": "2026-11-25 13:50",
+          "provider": "Healthcare Dive",
+          "url": "https://www.healthcaredive.com/news/just-a-handful-of-payers-control-us-health-insurance-markets-ama-warns/875719/"
+        },
+        {
+          "title": "ACCA and Enterprise Uzbekistan partner to advance AI and finance skills",
+          "summary": "The collaboration will support talent development, business growth, investment readiness, and global market access.",
+          "pub_date": "2026-11-24 14:04",
+          "provider": "The Accountant",
+          "url": "https://www.theaccountant-online.com/news/acca-and-enterprise-uzbekistan-partner-to-advance-ai-and-finance-skills/"
+        }
+      ],
+      "rank": 8
+    },
+    {
+      "ticker": "SWK",
+      "company": "Stanley Black & Decker",
+      "sector": "Industrials",
+      "role": "Keep Cushion #9",
+      "sentiment": "Cautious",
+      "score": 10,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "Mixed signals on outlook and tariffs",
+      "plain_english_take": "The news presents a mix of positive signals (dividend strength, cash flow boosts) alongside general market caution and analyst downgrades. No immediate red flags are apparent from these headlines.",
+      "inference_sec": 10.82,
+      "headlines": [
+        {
+          "title": "These Backpedaling IBD 50 Stocks Grapple With Sell Signals",
+          "summary": "Stocks from a wide mix of industry groups are now underwater from their entries or getting close to wiping out all gains.",
+          "pub_date": "2026-11-27 19:25",
+          "provider": "Investor's Business Daily",
+          "url": "https://www.investors.com/stock-lists/ibd-50/stocks-to-sell-ibd-50-markets-trading-investing/?src=A00220&yptr=yahoo"
+        },
+        {
+          "title": "\u2018Businesses hate chaos\u2019: $166 billion in tariff refunds are flowing to companies, not the customers who paid",
+          "summary": "TJX, Acushnet and Stanley Black & Decker are steering part of their refunds to bonuses. A trade lawyer says consumers who paid higher prices have little legal recourse.",
+          "pub_date": "2026-11-26 08:03",
+          "provider": "Fortune",
+          "url": "https://finance.yahoo.com/economy/policy/articles/businesses-hate-chaos-166-billion-080300793.html"
+        },
+        {
+          "title": "Best Dividend Stocks to Buy for Dependable Dividend Growth",
+          "summary": "How do you find the best dividend stocks to buy? Income investors know there's no substitute for regular dividend increases over the long haul.",
+          "pub_date": "2026-11-24 17:48",
+          "provider": "Kiplinger",
+          "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+        }
+      ],
+      "rank": 9
+    },
+    {
+      "ticker": "VEEV",
+      "company": "Veeva Systems",
+      "sector": "Health Care",
+      "role": "Keep Cushion #10",
+      "sentiment": "Cautious",
+      "score": 15,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "Growth momentum vs. valuation concerns",
+      "plain_english_take": "The stock shows recent gains and strong growth potential from AI, but analysts are also pointing out potential valuation concerns and market weakness. Keep monitoring fundamentals against the recent price action.",
+      "inference_sec": 10.04,
+      "headlines": [
+        {
+          "title": "Is Trending Stock Veeva Systems Inc. (VEEV) a Buy Now?",
+          "summary": "Zacks.com users have recently been watching Veeva (VEEV) quite a bit. Thus, it is worth knowing the facts that could determine the stock's prospects.",
+          "pub_date": "2026-11-26 13:00",
+          "provider": "Zacks",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/trending-stock-veeva-systems-inc-130005462.html"
+        },
+        {
+          "title": "Veeva Systems (VEEV) Advances While Market Declines: Some Information for Investors",
+          "summary": "In the most recent trading session, Veeva Systems (VEEV) closed at $273.62, indicating a +1.85% shift from the previous trading day.",
+          "pub_date": "2026-11-24 21:45",
+          "provider": "Zacks",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/veeva-systems-veev-advances-while-214503295.html"
+        },
+        {
+          "title": "Veeva Systems' Gains 20% YTD: Can the Stock's Growth Momentum",
+          "summary": "Veeva Systems' strong CRM customer wins, expanding AI opportunities and next-generation R&D products are likely to help sustain its growth momentum.",
+          "pub_date": "2026-11-24 16:47",
+          "provider": "Zacks",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/veeva-systems-gains-20-ytd-164700334.html"
+        }
+      ],
+      "rank": 10
+    },
+    {
+      "ticker": "ACN",
+      "company": "Accenture",
+      "sector": "Information Technology",
+      "role": "Keep Cushion #11",
+      "sentiment": "Neutral",
+      "score": 5,
+      "red_flag": "None",
+      "action_signal": "SAFE_TO_BUY",
+      "key_catalyst": "Mixed ETF and analyst interest",
+      "plain_english_take": "Institutional buying and selling of ACN is mixed, with some ETFs buying and others selling. There are no immediate red flags from these headlines.",
+      "inference_sec": 9.06,
+      "headlines": [
+        {
+          "title": "Accenture vs. Intuit: Which Technology Stock Is a Better Buy for 2027?",
+          "summary": "Accenture serves about 75% of the Fortune Global 100, while Intuit's 93 million customers span TurboTax and QuickBooks. Valuation and growth tell very different stories.",
+          "pub_date": "2026-11-28 01:06",
+          "provider": "Motley Fool",
+          "url": "https://www.fool.com/coverage/better-buy/2026/11/27/accenture-vs-intuit-which-technology-stock-is-a-better-buy-for-2027/"
+        },
+        {
+          "title": "Invesco S&P 500 Equal Weight (RSP) Buys $2.7 Million More Moderna on Nov. 25",
+          "summary": "The fund added $817.9 million across all 503 positions, led by a $2.7 million purchase of Moderna.",
+          "pub_date": "2026-11-27 11:03",
+          "provider": "GuruFocus.com",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/invesco-p-500-equal-weight-110341275.html"
+        },
+        {
+          "title": "ETFs Are Net Sellers of Accenture (ACN) on Wednesday",
+          "summary": "ETFs sold a net $20.9 million of Accenture on Wednesday, Nov. 25.",
+          "pub_date": "2026-11-27 11:03",
+          "provider": "GuruFocus.com",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/etfs-net-sellers-accenture-acn-110302708.html"
+        }
+      ],
+      "rank": 11
+    }
+  ]
+}
